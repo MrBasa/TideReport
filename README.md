@@ -1,8 +1,7 @@
-# Tide Report Plugin
+# Tide Report Fish Shell Plugin
 
 A collection of simple, asynchronous, and configurable prompt sections for the [Tide][] Fish prompt.
-
-This plugin provides prompt items that display useful information (weather, moon phase, ocean tides, and GitHub repo stats) without slowing down your shell.
+This plugin provides prompt items that display **Weather**, **Moon Phase**, **Ocean Tides**, and **GitHub** data without slowing down your shell.
 
 ## ✨ Key Features
 
@@ -31,10 +30,10 @@ This plugin provides prompt items that display useful information (weather, moon
 Install with [Fisher][]:
 
 ```fish
-fisher install MrBasa/TideReport@v1.1.0
+fisher install MrBasa/TideReport@v1
 ```
 
-Or add `MrBasa/TideReportv.1.1.0` to `~/.config/fish/fish_plugins` and run `fisher update`. This is the recommended workflow when using a dotconfig manager.
+Or add `MrBasa/TideReport@v1` to `~/.config/fish/fish_plugins` and run `fisher update`. This is the recommended workflow when using a dotconfig manager.
 See the [Fisher][] and [Tide][] documentation for more details on installing plugins.
 
 ## 🚀 Available Prompt Sections
@@ -70,7 +69,7 @@ These modules use an asynchronous, file-based caching system with two timers:
 
 This means it is **expected behavior** to see the "unavailable" text for a few seconds when the cache is empty or has expired.
 
-The `weather` and `moon` modules are highly efficient, sharing a single API call and a single cache file (`~/.cache/tide-report/wttr.json`).
+The `weather` and `moon` modules share a single API call and a single cache file (`~/.cache/tide-report/wttr.json`).
 
 ### GitHub Module
 
@@ -101,7 +100,7 @@ The module displays stats for the current repository, with icons you can customi
 | --------------------------------------- | -------------------- |
 | `★` (Stars)                             | Total stargazer count|
 | `⑂` (Forks)                             | Total fork count     |
-| `👁` (Watchers)                          | Total watcher count  |
+| `` (Watchers)                          | Total watcher count  |
 | `!` (Issues)                            | Open issue count     |
 | `PR` (Pull Requests)                    | Open PR count        |
 | `!auth` (Error)                         | `gh` CLI is not authenticated |
@@ -113,7 +112,7 @@ The module displays stats for the current repository, with icons you can customi
 | `tide_report_weather_symbol_color`   | Color for symbols in weather ouput                              | `white`           |
 | `tide_report_github_icon_stars`      | Icon for stars.                                                 | `★`               |
 | `tide_report_github_icon_forks`      | Icon for forks.                                                 | `⑂`               |
-| `tide_report_github_icon_watchers`   | Icon for watchers.                                              | `👁`               |
+| `tide_report_github_icon_watchers`   | Icon for watchers.                                              | ``               |
 | `tide_report_github_icon_issues`     | Icon for open issues.                                           | `!`               |
 | `tide_report_github_icon_prs`        | Icon for open pull requests.                                    | `PR`              |
 | `tide_report_github_color_stars`     | Color for stargazers.                                           | `yellow`          |
