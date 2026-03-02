@@ -6,7 +6,7 @@ This plugin provides prompt items that display **Weather**, **Moon Phase**, **Oc
 ## ✨ Key Features
 
 * **Asynchronous**: Fetches data in the background to keep your prompt fast.
-* **Efficient**: Makes a single API call for both weather and moon data.
+* **Efficient**: With the default weather provider (Open-Meteo), weather is fetched in the background; moon uses a separate request when needed.
 * **Modular**: Provides independent prompt items. Use only the ones you want.
 * **Configurable**: Easily customize formats, units, location, and refresh rates.
 * **Helpful**: Provides succinct weather data, moon phase data, GitHub stats, or if you really want to lean into the maritime theme, tide data.
@@ -15,6 +15,13 @@ This plugin provides prompt items that display **Weather**, **Moon Phase**, **Oc
 ![Screenshot](https://github.com/user-attachments/assets/185f983b-7db9-4934-bf0b-202d19315613)
 ![Screenshot](https://github.com/user-attachments/assets/afa0b8a8-9ff4-47c8-ae64-e20f6093c16c)
 ![Screenshot](https://github.com/user-attachments/assets/2441a581-2925-44e9-8d13-e98e11b4c17a)
+
+## Quick start
+
+1. Install the plugin: `fisher install MrBasa/TideReport@v1`
+2. On a **fresh install**, the plugin adds **weather**, **moon**, and **github** to your prompt automatically. The **tide** item is not added by default.
+3. Run `tide reload` or open a new terminal to see the prompt.
+4. If weather shows as unavailable at first, the plugin may still be detecting your location in the background; wait a moment or set [weather location](#weather-location) manually.
 
 ## 🔗 Dependencies
 
@@ -39,16 +46,16 @@ See the [Fisher][] and [Tide][] documentation for more details on installing plu
 ## 🚀 Available Prompt Sections
 
 * `github`: Displays stars, forks, watchers, issues, and PRs for the current `gh` repo.
-* `weather`: Displays the current weather from `wttr.in`.
-* `moon`: Displays the current moon phase from `wttr.in`.
+* `weather`: Displays the current weather (from Open-Meteo or wttr.in).
+* `moon`: Displays the current moon phase (from wttr.in; when weather provider is wttr, one request fills both).
 * `tide`: Displays the next high/low tide from NOAA (US-based).
 
 ## 🔧 Usage
 
-Add any of the module items to your Tide prompt. For example:
+On a fresh install, **weather**, **moon**, and **github** are added to your prompt for you. To add **tide** or change the order of items, edit the Tide prompt lists and reload:
 
 ```fish
-set -Ua tide_right_prompt_items weather moon tide github
+set -Ua tide_right_prompt_items tide
 tide reload
 ```
 
@@ -57,7 +64,7 @@ Set any of the following variables universally or add them to your `config.fish`
 
 ## ⚡ Caching Behavior
 
-To keep your prompt fast, this plugin fetches data in the background and relies on cached data. This is done to prevent slow network requests from blocking your shell.
+To keep your prompt fast, this plugin fetches data in the background and relies on cached data. This is done to prevent slow network requests from blocking your shell. Background fetch jobs are disowned so the shell does not wait for them when drawing the prompt (avoiding a 3–6 second delay on new shells when cache is empty or expired).
 
 All file-based caches are stored in `~/.cache/tide-report/`.
 
@@ -69,7 +76,7 @@ These modules use an asynchronous, file-based caching system with two timers:
 
 This means it is **expected behavior** to see the "unavailable" text for a few seconds when the cache is empty or has expired.
 
-The `weather` and `moon` modules share a single API call and a single cache file (`~/.cache/tide-report/wttr.json`).
+With the **wttr** weather provider, one API call fills both weather and moon (cache file `~/.cache/tide-report/wttr.json`). With **Open-Meteo** (the default), weather and moon use separate requests and caches.
 
 ### GitHub Module
 
@@ -85,8 +92,9 @@ These settings apply to all modules in this plugin.
 
 | Variable                             | Description                                                | Default            |
 | ------------------------------------ | ---------------------------------------------------------- | ------------------ |
-| `tide_report_service_timeout_millis` | Timeout for all web requests, in milliseconds.             | `3000`             |
-| `tide_report_wttr_url`               | URL for [wttr.in][], for self-hosted options.              | `https://wttr.in`  |
+| `tide_report_service_timeout_millis` | Timeout for all web requests, in milliseconds.             | `6000`             |
+| `tide_report_wttr_url`               | URL for [wttr.in][], used for weather (wttr) and moon.     | `https://wttr.in`  |
+| `tide_report_weather_provider`       | Weather backend: `wttr` or `openmeteo`.                    | `openmeteo`        |
 | `tide_report_units`                  | Units for weather and tide: `m` (Metric), `u` (USCS)       | `m`                |
 | `tide_time_format`                   | Time format string for Tide Prompt times (e.g. `"%H:%M"`). | From Tide         |
 
@@ -107,9 +115,8 @@ The module displays stats for the current repository, with icons you can customi
 
 | Variable                             | Description                                                     | Default           |
 | ------------------------------------ | --------------------------------------------------------------- | ----------------- |
-| `tide_github_color`                  | Prompt item color                                               | `(theme default)` |
+| `tide_github_color`                  | Prompt item color                                               | `white`           |
 | `tide_github_bg_color`               | Prompt item background color                                    | `(theme default)` |
-| `tide_report_weather_symbol_color`   | Color for symbols in weather ouput                              | `white`           |
 | `tide_report_github_icon_stars`      | Icon for stars.                                                 | `★`               |
 | `tide_report_github_icon_forks`      | Icon for forks.                                                 | `⑂`               |
 | `tide_report_github_icon_watchers`   | Icon for watchers.                                              | ``               |
@@ -121,6 +128,8 @@ The module displays stats for the current repository, with icons you can customi
 | `tide_report_github_color_issues`    | Color for issues (defaults to `..._color_stars`).               | `yellow`          |
 | `tide_report_github_color_prs`       | Color for PRs (defaults to `..._color_stars`).                  | `yellow`          |
 | `tide_report_github_refresh_seconds` | GitHub data cache time for a given repository.                  | `30`              |
+| `tide_report_github_unavailable_text`  | Text to display when GitHub data is not available.            | `...`            |
+| `tide_report_github_unavailable_color` | Color for the unavailable text.                               | `red`             |
 
 ### ☔ Weather Module (`weather`)
 
@@ -134,9 +143,9 @@ The weather format is a string with custom specifiers.
 | `%C`      | Condition text                                | `Clear`     |
 | `%c`      | Condition emoji                               | `☀️`        |
 | `%w`      | Wind speed and unit                           | `15km/h`    |
-| `%d`      | Wind direction arrow                          | `⬆`         |
+| `%d`      | Wind direction arrow (direction wind is blowing *to*; matches wttr.in) | `⬇` etc.   |
 | `%h`      | Humidity                                      | `80%`       |
-| `%f`      | 'Feels like' temperature                      | `Overcast`  |
+| `%f`      | 'Feels like' temperature                      | `+8°`       |
 | `%u`      | UV Index                                      | `42`        |
 | `%S`      | Sunrise time                                  | `06:37`     |
 | `%s`      | Sunset time                                   | `19:46`     |
@@ -145,17 +154,37 @@ The weather format is a string with custom specifiers.
 | --------------------------------------- | ----------------------------------------------------------------------- | ----------------- |
 | `tide_weather_color`                    | Prompt item color                                                       | `(theme default)` |
 | `tide_weather_bg_color`                 | Prompt item background color                                            | `(theme default)` |
-| `tide_report_weather_format`            | Format string (see table above).                                        | `"%t %c"`         |
-| `tide_report_weather_location`          | Any location `wttr.in` accepts (e.g., `Paris`, `90210`).                | `""` (IP-based)   |
+| `tide_report_weather_format`            | Format string (see table above).                                        | `"%c %t %d%w"`    |
+| `tide_report_weather_symbol_color`      | Color for symbols in weather output.                                    | `white`           |
+| `tide_report_weather_location`          | Location for weather. See [Weather location](#weather-location) below.  | `""`              |
 | `tide_report_weather_refresh_seconds`   | How old data can be before a background refresh is triggered.           | `300`             |
-| `tide_report_weather_expire_seconds`    | How old data can be before it's considered invalid.                     | `600`             |
+| `tide_report_weather_expire_seconds`    | How old data can be before it's considered invalid.                     | `900`             |
 | `tide_report_weather_language`          | Two-letter language code (e.g., `de`, `fr`, `zh-cn`).                   | `en`              |
-| `tide_report_weather_unavailable_text`  | Text to display when weather data is not available.                     | ``               |
+| `tide_report_weather_unavailable_text`  | Text to display when weather data is not available.                     | `...`            |
 | `tide_report_weather_unavailable_color` | Color for the unavailable text.                                         | `red`             |
+
+#### Weather location
+
+`tide_report_weather_location` controls where weather is fetched for. Valid values depend on the weather provider (`tide_report_weather_provider`). **Both providers accept GPS coordinates** as `latitude,longitude` (e.g. `-78.46,106.79`). No spaces.
+
+**When provider is `openmeteo` (default):**
+
+- **Empty string `""`** (default): Your location is detected from your IP in the background and cached per shell session (file under `~/.cache/tide-report/`). A new terminal in a new place will detect again. No need to set anything for IP-based weather.
+- **Place name or postal code:** The value is sent to the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api). Use a city name, region, or postal code (e.g. `Berlin`, `London`, `90210`). At least three characters are recommended for fuzzy matching.
+- **GPS coordinates:** Use `latitude,longitude` to skip geocoding.
+
+**When provider is `wttr`:**
+
+- **Empty string `""`**: wttr.in uses your IP address to guess your location.
+- **City or place name:** Use a single word or hyphenated name (e.g. `Paris`, `Saint-Petersburg`, `New-York`). Unicode is supported. For spaces use hyphens or `+` (e.g. `Eiffel+tower`).
+- **3-letter airport code:** e.g. `muc`, `lhr`, `jfk`.
+- **Postal or area code:** e.g. `90210`, `94107`.
+- **GPS coordinates:** `latitude,longitude` (e.g. `-78.46,106.79`).
+- **Domain name:** Prefix with `@` (e.g. `@stackoverflow.com`) for location derived from the domain.
 
 ### 🌕 Moon Module (`moon`)
 
-**This module requires `jq` and shares a cache with the `weather` module.** It simply displays the moon phase emoji provided by `wttr.in`.
+**This module requires `jq`.** It uses its own cache file (`~/.cache/tide-report/moon.json`). When the weather provider is **wttr**, one wttr.in request fills both weather and moon; when the provider is **openmeteo** (default), the moon item fetches moon data separately from wttr.in. It displays the moon phase emoji.
 
 | Variable                              | Description                                                     | Default           |
 | ------------------------------------- | --------------------------------------------------------------- | ----------------- |
@@ -163,7 +192,7 @@ The weather format is a string with custom specifiers.
 | `tide_moon_bg_color`                  | Prompt item background color                                    | `(theme default)` |
 | `tide_report_moon_refresh_seconds`    | How old data can be before a background refresh is triggered.   | `14400`           |
 | `tide_report_moon_expire_seconds`     | How old data can be before it's considered invalid.             | `28800`           |
-| `tide_report_moon_unavailable_text`   | Text to display when moon data is not available.                | ``               |
+| `tide_report_moon_unavailable_text`   | Text to display when moon data is not available.                | `...`            |
 | `tide_report_moon_unavailable_color`  | Color for the unavailable text.                                 | `red`             |
 
 ### 🌊 Tide Module (`tide`)
@@ -182,11 +211,38 @@ To find your nearest station, use the [**NOAA Tides and Currents Map**](https://
 | `tide_report_tide_symbol_high`       | Symbol to show for an upcoming high tide.                       | `⇞`                |
 | `tide_report_tide_symbol_low`        | Symbol to show for an upcoming low tide.                        | `⇟`                |
 | `tide_report_tide_symbol_color`      | Color for the high/low tide symbol.                             | `white`            |
-| `tide_report_tide_unavailable_text`  | Text to display when tide data is not available.                | `🌊`                |
+| `tide_report_tide_unavailable_text`  | Text to display when tide data is not available.                | `🌊...`            |
 | `tide_report_tide_unavailable_color` | Color for the unavailable text.                                 | `red`              |
 | `tide_report_tide_show_level`        | Set to `"true"` to show the height of the next tide.            | `"true"`           |
 
+## Testing
 
+The project uses [Fishtape](https://github.com/jorgebucaran/fishtape) for unit and integration tests. Install it with Fisher:
+
+**CI:** GitHub Actions runs the test suite on **Ubuntu** (GNU `date`) and **macOS** (BSD `date`) on every push and PR so that date-formatting and cache logic stay compatible with both.
+
+```fish
+fisher install jorgebucaran/fishtape
+```
+
+From the repo root, run all tests:
+
+```fish
+fishtape test/unit/*.fish test/integration/*.fish
+```
+
+Run only unit tests or only integration tests:
+
+```fish
+fishtape test/unit/*.fish
+fishtape test/integration/*.fish
+```
+
+Tests use fixture data under `test/fixtures/` and do not require network access or Tide to be installed.
+
+## Troubleshooting
+
+- **Weather shows as unavailable:** With the default provider (Open-Meteo) and empty location, the plugin detects your location from your IP in the background. Wait a few seconds for the first fetch to complete, or open a new terminal to trigger a fresh lookup. You can also set [weather location](#weather-location) explicitly.
 
 ## Acknowledgements
 * [Jorge Bucaran](https://github.com/jorgebucaran) and [Ilan Cosman](https://github.com/IlanCosman) for making [Fisher][] and [Tide][].
