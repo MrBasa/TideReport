@@ -1,6 +1,6 @@
-# TideReport :: Weather Prompt Item
-#
-# This is the main function that Tide calls to display the weather.
+## TideReport :: Weather Prompt Item
+##
+## This is the main function that Tide calls to display the weather.
 
 function _tide_item_weather --description "Displays weather, fetches asynchronously from JSON"
     set -l item_name "weather"
@@ -26,43 +26,20 @@ function _tide_item_weather --description "Displays weather, fetches asynchronou
     end
 end
 
-# --- Parser Function (reads normalized weather.json) ---
-function __tide_report_parse_weather --argument-names cache_file
-    set -l temp_field "temp_c"
-    set -l feels_like_field "feels_like_c"
-    set -l wind_field "wind_speed_kmh"
-    set -l wind_unit "km/h"
-    if test "$tide_report_units" = "u" # USCS
-        set temp_field "temp_f"
-        set feels_like_field "feels_like_f"
-        set wind_field "wind_speed_mph"
-        set wind_unit "mph"
-    end
+## --- Render: display inputs → formatted string (no I/O). Uses tide_report_weather_format and symbol color from globals. ---
+function __tide_report_render_weather --description "Render weather segment from format placeholder values" --argument-names temp_str feels_like_str cond_emoji cond_text wind_str wind_arrow humidity_str uv_str sunrise_str sunset_str
+    set -q temp_str || set temp_str ""
+    set -q feels_like_str || set feels_like_str ""
+    set -q cond_emoji || set cond_emoji ""
+    set -q cond_text || set cond_text ""
+    set -q wind_str || set wind_str ""
+    set -q wind_arrow || set wind_arrow ""
+    set -q humidity_str || set humidity_str ""
+    set -q uv_str || set uv_str ""
+    set -q sunrise_str || set sunrise_str ""
+    set -q sunset_str || set sunset_str ""
 
-    set -l jq_query "[.$temp_field, .$feels_like_field, .condition_text, .condition_code, .$wind_field, .wind_dir_16, .humidity, .uv_index, .sunrise_utc, .sunset_utc] | join(\";\")"
-    jq -r "$jq_query" "$cache_file" 2>/dev/null | read -l -d \; temp feels_like cond_text code wind wind_dir humidity uv_index sunrise_utc sunset_utc
-
-    if test -z "$temp"
-        _tide_print_item weather (set_color $tide_report_weather_unavailable_color)$tide_report_weather_unavailable_text
-        return
-    end
-
-    # --- Format String Replacements ---
-    set -l temp_val (math "floor($temp + 0.5)")
-    set -l temp_str (printf "%+d°" $temp_val)
-    set cond_text (string replace -a '\t' ' ' -- $cond_text | string replace -ra ' {2,}' ' ')
-    set -l cond_emoji (__tide_report_get_weather_emoji "$code")
-    set -l wind_val (math "floor($wind + 0.5)")
-    set -l wind_str "$wind_val$wind_unit"
-    set -l humidity_str "$humidity%"
-    set -l feels_like_val (math "floor($feels_like + 0.5)")
-    set -l feels_like_str (printf "%+d°" $feels_like_val)
-    set -l wind_arrow (__tide_report_get_wind_arrow "$wind_dir")
-    set -l uv_str $uv_index
-    set -l sunrise_str (__tide_report_format_unix_time "$sunrise_utc" $tide_time_format)
-    set -l sunset_str (__tide_report_format_unix_time "$sunset_utc" $tide_time_format)
-
-    # --- Build the final output string ---
+    ## --- Build the final output string ---
     # Normalize to a single string so replacements always run on one value (handles format set as multiple elements).
     set -l output (string join ' ' $tide_report_weather_format)
     set -l pairs '%t' $temp_str '%C' $cond_text '%c' $cond_emoji '%w' $wind_str '%h' $humidity_str '%f' $feels_like_str '%d' $wind_arrow '%u' $uv_str '%S' $sunrise_str '%s' $sunset_str
@@ -91,21 +68,56 @@ function __tide_report_parse_weather --argument-names cache_file
            󱪈 󱪉 󰖝 󱗺 \
         # Feel like
          
-
     # Apply symbol color
     set -l symbol_color (set_color $tide_report_weather_symbol_color)
     set -l text_color (set_color $tide_weather_color)
-    # for sym in $colorable_symbols
-    #     set output (string replace -a -- $sym "$symbol_color$sym$text_color" $output)
-    # end
     set -l pattern (string join '|' -- $colorable_symbols)
     set output (string replace -a -r "($pattern)" "$symbol_color\$1$text_color" "$output")
-
-    _tide_print_item weather $output
+    echo "$output"
 end
 
-# --- Map wttr.in weatherCode to emoji ---
-function __tide_report_get_weather_emoji --argument-names code
+## --- Parser Function (reads normalized weather.json) ---
+function __tide_report_parse_weather --description "Parse normalized weather.json and build formatted prompt string" --argument-names cache_file
+    set -l temp_field "temp_c"
+    set -l feels_like_field "feels_like_c"
+    set -l wind_field "wind_speed_kmh"
+    set -l wind_unit "km/h"
+    if test "$tide_report_units" = "u" # USCS
+        set temp_field "temp_f"
+        set feels_like_field "feels_like_f"
+        set wind_field "wind_speed_mph"
+        set wind_unit "mph"
+    end
+
+    set -l jq_query "[.$temp_field, .$feels_like_field, .condition_text, .condition_code, .$wind_field, .wind_dir_16, .humidity, .uv_index, .sunrise_utc, .sunset_utc] | join(\";\")"
+    jq -r "$jq_query" "$cache_file" 2>/dev/null | read -l -d \; temp feels_like cond_text code wind wind_dir humidity uv_index sunrise_utc sunset_utc
+
+    if test -z "$temp"
+        _tide_print_item weather (set_color $tide_report_weather_unavailable_color)$tide_report_weather_unavailable_text
+        return
+    end
+
+    ## --- Format String Replacements ---
+    set -l temp_val (math "floor($temp + 0.5)")
+    set -l temp_str (printf "%+d°" $temp_val)
+    set cond_text (string replace -a '\t' ' ' -- $cond_text | string replace -ra ' {2,}' ' ')
+    set -l cond_emoji (__tide_report_get_weather_emoji "$code")
+    set -l wind_val (math "floor($wind + 0.5)")
+    set -l wind_str "$wind_val$wind_unit"
+    set -l humidity_str "$humidity%"
+    set -l feels_like_val (math "floor($feels_like + 0.5)")
+    set -l feels_like_str (printf "%+d°" $feels_like_val)
+    set -l wind_arrow (__tide_report_get_wind_arrow "$wind_dir")
+    set -l uv_str $uv_index
+    set -l sunrise_str (__tide_report_format_unix_time "$sunrise_utc" $tide_time_format)
+    set -l sunset_str (__tide_report_format_unix_time "$sunset_utc" $tide_time_format)
+
+    set -l out (__tide_report_render_weather "$temp_str" "$feels_like_str" "$cond_emoji" "$cond_text" "$wind_str" "$wind_arrow" "$humidity_str" "$uv_str" "$sunrise_str" "$sunset_str")
+    _tide_print_item weather "$out"
+end
+
+## --- Map wttr.in weatherCode to emoji ---
+function __tide_report_get_weather_emoji --description "Map wttr.in weatherCode to a weather emoji" --argument-names code
     switch "$code"
         case 113; echo "☀️"; # Sunny / Clear
         case 116; echo "🌤️"; # Partly cloudy
@@ -120,10 +132,10 @@ function __tide_report_get_weather_emoji --argument-names code
     end
 end
 
-# --- Map wttr.in wind direction to an arrow (direction wind is blowing TO) ---
+## --- Map wttr.in wind direction to an arrow (direction wind is blowing TO) ---
 # wttr.in gives wind FROM (meteorological); we show arrow where wind is blowing TO,
 # to match wttr.in's one-line format (e.g. format=2) and most weather UIs.
-function __tide_report_get_wind_arrow --argument-names direction
+function __tide_report_get_wind_arrow --description "Convert wttr.in wind direction string to an arrow glyph" --argument-names direction
     switch "$direction"
         case "N"; echo "⬇"   # from N → to S
         case "NNE" "NE"; echo "⬋"   # from NE → to SW
@@ -137,8 +149,8 @@ function __tide_report_get_wind_arrow --argument-names direction
     end
 end
 
-# --- Parse "07:30 AM" (today local) to Unix timestamp ---
-function __tide_report_time_string_to_unix --argument-names time_str
+## --- Parse "07:30 AM" (today local) to Unix timestamp ---
+function __tide_report_time_string_to_unix --description "Parse a local time string like \"07:30 AM\" to a Unix timestamp" --argument-names time_str
     if test -z "$time_str"
         echo ""
         return
@@ -153,8 +165,8 @@ function __tide_report_time_string_to_unix --argument-names time_str
     end
 end
 
-# --- Return GNU date command name (gdate or date) or empty for BSD ---
-function __tide_report_gnu_date_cmd
+## --- Return GNU date command name (gdate or date) or empty for BSD ---
+function __tide_report_gnu_date_cmd --description "Detect GNU date command name (gdate/date) or echo nothing on BSD"
     if command -q gdate
         echo gdate
     else if command date --version 2>/dev/null >/dev/null
@@ -162,8 +174,8 @@ function __tide_report_gnu_date_cmd
     end
 end
 
-# --- Format Unix timestamp for display ---
-function __tide_report_format_unix_time --argument-names epoch_str time_format
+## --- Format Unix timestamp for display ---
+function __tide_report_format_unix_time --description "Format a Unix timestamp using the given time format" --argument-names epoch_str time_format
     if test -z "$epoch_str"; or test "$epoch_str" = "null"
         echo ""
         return
@@ -182,8 +194,8 @@ function __tide_report_format_unix_time --argument-names epoch_str time_format
     end
 end
 
-# --- Re-format wttr.in time strings (legacy; used only if needed) ---
-function __tide_report_format_wttr_time --argument-names time_str time_format
+## --- Re-format wttr.in time strings (legacy; used only if needed) ---
+function __tide_report_format_wttr_time --description "Re-format wttr.in time strings using the given time format" --argument-names time_str time_format
     if test -z "$time_str"
         echo ""
         return

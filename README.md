@@ -1,4 +1,4 @@
-# Tide Report Fish Shell Plugin
+# TideReport Fish Shell Plugin
 
 A collection of simple, asynchronous, and configurable prompt sections for the [Tide][] Fish prompt.
 This plugin provides prompt items that display **Weather**, **Moon Phase**, **Ocean Tides**, and **GitHub** data without slowing down your shell.
@@ -19,8 +19,8 @@ This plugin provides prompt items that display **Weather**, **Moon Phase**, **Oc
 ## Quick start
 
 1. Install the plugin: `fisher install MrBasa/TideReport@v1`
-2. On a **fresh install**, the plugin adds **weather**, **moon**, and **github** to your prompt automatically. The **tide** item is not added by default.
-3. Run `tide reload` or open a new terminal to see the prompt.
+2. In an **interactive** session you are asked whether to **run the install wizard** or **use defaults**. Use defaults to add the default prompt items (github, weather, moon) without prompts; run the wizard to choose units (metric/US), which items to add, weather format and location, etc. The wizard first asks metric or US (`tide_report_units`), then shows a single-line preview of all items and, for each item (GitHub, Weather, Moon, Tide), a sample before asking whether to add it. If you add weather, you can pick a format preset and set location (IP-based or city/postal/coordinates validated via Open-Meteo).
+3. The installer runs `tide reload` when Tide is available, so your prompt updates immediately. If it doesn’t, run `tide reload` or open a new terminal.
 4. If weather shows as unavailable at first, the plugin may still be detecting your location in the background; wait a moment or set [weather location](#weather-location) manually.
 
 ## 🔗 Dependencies
@@ -40,39 +40,39 @@ Install with [Fisher][]:
 fisher install MrBasa/TideReport@v1
 ```
 
-If you install from a **local path** (e.g. during development) and the prompt items do not appear, run:
-```fish
-tide_report_install
-```
+Both **`fisher install`** and **`fisher update`** run the same install logic. In an **interactive** session you are asked whether to **run the install wizard** or **use defaults**. Use defaults to add the default prompt items (github, weather, moon) without the wizard; run the wizard to choose units, which items to add, weather format and location, etc. Non-interactive installs and updates (e.g. in CI) always use defaults: no prompt, no wizard. When install or update completes, the plugin runs `tide reload` (if the Tide prompt is installed) so your prompt refreshes immediately.
 
-Or add `MrBasa/TideReport@v1` to `~/.config/fish/fish_plugins` and run `fisher update`. This is the recommended workflow when using a dotconfig manager.
+You can add `MrBasa/TideReport@v1` to `~/.config/fish/fish_plugins` and run `fisher update`; this is the recommended workflow when using a dotconfig manager. After `fisher update`, the same interactive prompt (wizard or use defaults) appears when the session is interactive.
+
 See the [Fisher][] and [Tide][] documentation for more details on installing plugins.
 
 ### Clean reinstall
 
 If the installer did not run (e.g. prompt items never appeared after install) or you see odd behavior after repeated installs/uninstalls, do a clean reinstall:
 
-1. Remove the plugin: `fisher remove MrBasa/TideReport` (or the path you used, e.g. `fisher remove /path/to/TideReport`).
+1. Remove the plugin: `fisher remove MrBasa/TideReport` (or the path you used, e.g. `fisher remove /path/to/TideReport`). The uninstaller runs `tide reload` when Tide is available so the prompt updates without the TideReport items.
 2. Optionally start a new Fish session so universals are reloaded.
-3. Install again: `fisher install MrBasa/TideReport@v1` (or your path).
+3. Install again: `fisher install MrBasa/TideReport@v1` (or your path). The installer will run `tide reload` when done.
 
-If items still do not appear, run `tide_report_install` once to apply configuration and add prompt items, then `tide reload`.
+If the installer never ran (e.g. you installed non-interactively), run `fisher update` in an interactive session and choose "run wizard" or "use defaults" to apply configuration and add prompt items.
 
 ## 🚀 Available Prompt Sections
 
-* `github`: Displays stars, forks, watchers, issues, and PRs for the current `gh` repo.
+* `github`: Displays stars, forks, watchers, issues, and PRs for the current `gh` repo, and optionally the latest CI run status for the current branch.
 * `weather`: Displays the current weather (from Open-Meteo or wttr.in).
 * `moon`: Displays the current moon phase (from a local offline model by default, or wttr.in when moon provider is wttr).
 * `tide`: Displays the next high/low tide from NOAA (US-based).
 
 ## 🔧 Usage
 
-On a fresh install, **weather**, **moon**, and **github** are added to your prompt for you. To add **tide** or change the order of items, edit the Tide prompt lists and reload:
+After the install wizard (or on a non-interactive install), **weather**, **moon**, and **github** are added by default; **tide** is not. To add **tide** or change the order of items, edit the Tide prompt lists and reload:
 
 ```fish
 set -Ua tide_right_prompt_items tide
 tide reload
 ```
+
+If you manage these in `config.fish` with `set -g`, install and uninstall will show a message with the updated list so you can sync; you can keep using either universal or global.
 
 ## ⚙️ Configuration
 Set any of the following variables universally or add them to your `config.fish` to override defaults.
@@ -95,11 +95,9 @@ With the **wttr** weather provider, one API call fills both weather and moon. Wi
 
 ### GitHub Module
 
-The `github` module's caching is simpler and based on Fish's universal variables (not files).
-* It caches data per-repository.
-* Data is fetched *synchronously* if:
-    1.  You change to a new directory that is a git repository.
-    2.  You are in the same repository, but the cache is older than `tide_report_github_refresh_seconds`.
+The `github` module caches repo stats and (when CI is enabled) workflow run status in `~/.cache/tide-report/github/`. Repo data is stored per repository; CI data is stored per repository and branch (e.g. `Owner-Repo-main-ci.json`).
+* Repo and CI data are fetched in the background when the cache is missing or older than their refresh timers. The prompt is never blocked.
+* When **Show CI status** is enabled, the item shows the latest GitHub Actions workflow run for the current branch (✓ pass, ✗ fail, ⋯ pending), using `gh run list`.
 
 ### Global Settings
 
@@ -112,6 +110,14 @@ These settings apply to all modules in this plugin.
 | `tide_report_weather_provider`       | Weather backend: `wttr` or `openmeteo`.                    | `openmeteo`        |
 | `tide_report_units`                  | Units for weather and tide: `m` (Metric), `u` (USCS)       | `m`                |
 | `tide_time_format`                   | Time format string for Tide Prompt times (e.g. `"%H:%M"`). | From Tide         |
+| `tide_report_log_expected`          | Set to `0`, `false`, or `no` to disable diagnostic logging.| `1`               |
+
+### Diagnostic log
+
+Expected issues (missing dependency, bad GitHub credentials, service API unavailable, invalid weather location, etc.) are written to a log file so the prompt is never delayed by I/O.
+
+- **Location**: `$XDG_STATE_HOME/tide-report/tide-report.log` (or `~/.local/state/tide-report/tide-report.log` if `XDG_STATE_HOME` is not set).
+- **When to look**: If a prompt item consistently shows its "unavailable" text (e.g. … or 🌊…), examine this log file for the cause. Log lines are tab-separated: timestamp, TideReport version, category (`dependency`, `github`, `weather`, `tide`, `moon`), and message. Disable logging by setting `tide_report_log_expected` to `0`, `false`, or `no`.
 
 ### 🤖 GitHub Module (`github`)
 
@@ -126,6 +132,7 @@ The module displays stats for the current repository, with icons you can customi
 | `` (Watchers)                          | Total watcher count  |
 | `!` (Issues)                            | Open issue count     |
 | `PR` (Pull Requests)                    | Open PR count        |
+| `✓` / `✗` / `⋯` (CI)                    | Latest workflow run: pass / fail / pending |
 | `!auth` (Error)                         | `gh` CLI is not authenticated |
 
 | Variable                             | Description                                                     | Default           |
@@ -143,14 +150,22 @@ The module displays stats for the current repository, with icons you can customi
 | `tide_report_github_color_issues`    | Color for issues (defaults to `..._color_stars`).               | `yellow`          |
 | `tide_report_github_color_prs`       | Color for PRs (defaults to `..._color_stars`).                  | `yellow`          |
 | `tide_report_github_refresh_seconds` | GitHub data cache time for a given repository.                  | `30`              |
-| `tide_report_github_unavailable_text`  | Text to display when GitHub data is not available.            | `...`            |
+| `tide_report_github_show_ci`         | Whether to show CI status (latest workflow run) in the GitHub item. | `true`        |
+| `tide_report_github_icon_ci_pass`    | Icon when the latest workflow run succeeded.                   | `✔`               |
+| `tide_report_github_icon_ci_fail`     | Icon when the latest workflow run failed or was cancelled.     | `✗`               |
+| `tide_report_github_icon_ci_pending`  | Icon when the workflow is queued or in progress.               | `⋯`               |
+| `tide_report_github_color_ci_pass`   | Color for the CI pass icon.                                    | `green`           |
+| `tide_report_github_color_ci_fail`   | Color for the CI fail icon.                                    | `red`             |
+| `tide_report_github_color_ci_pending`| Color for the CI pending icon.                                 | `yellow`          |
+| `tide_report_github_ci_refresh_seconds` | How long to cache CI status before refetching.               | `60`              |
+| `tide_report_github_unavailable_text`  | Text to display when GitHub data is not available.            | `…`              |
 | `tide_report_github_unavailable_color` | Color for the unavailable text.                               | `red`             |
 
 ### ☔ Weather Module (`weather`)
 
 **This module requires `jq` for parsing JSON.**
 
-The weather format is a string with custom specifiers.
+The weather format is a string with custom specifiers. When you add the weather item in the install wizard, you can choose one of three presets: **concise** (emoji + temp), **medium** (emoji + temp + wind), or **detailed** (thermometer + temp, feels-like in parentheses, humidity + wind).
 
 | Specifier | Description                                   | Example     |
 | :---      | :---                                          | :---        |
@@ -175,12 +190,12 @@ The weather format is a string with custom specifiers.
 | `tide_report_weather_refresh_seconds`   | How old data can be before a background refresh is triggered.           | `300`             |
 | `tide_report_weather_expire_seconds`    | How old data can be before it's considered invalid.                     | `900`             |
 | `tide_report_weather_language`          | Two-letter language code (e.g., `de`, `fr`, `zh-cn`).                   | `en`              |
-| `tide_report_weather_unavailable_text`  | Text to display when weather data is not available.                     | `...`            |
+| `tide_report_weather_unavailable_text`  | Text to display when weather data is not available.                     | `…`              |
 | `tide_report_weather_unavailable_color` | Color for the unavailable text.                                         | `red`             |
 
 #### Weather location
 
-`tide_report_weather_location` controls where weather is fetched for. Valid values depend on the weather provider (`tide_report_weather_provider`). **Both providers accept GPS coordinates** as `latitude,longitude` (e.g. `-78.46,106.79`). No spaces.
+`tide_report_weather_location` controls where weather is fetched for. The install wizard can configure it (validated via Open-Meteo). Valid values depend on the weather provider (`tide_report_weather_provider`). **Both providers accept GPS coordinates** as `latitude,longitude` (e.g. `-78.46,106.79`). No spaces.
 
 **When provider is `openmeteo` (default):**
 
@@ -208,7 +223,7 @@ The weather format is a string with custom specifiers.
 | `tide_report_moon_provider`          | Moon backend: `local` (offline model) or `wttr`.                | `local`           |
 | `tide_report_moon_refresh_seconds`   | How old data can be before a background refresh is triggered.   | `14400`           |
 | `tide_report_moon_expire_seconds`    | How old data can be before it's considered invalid.             | `28800`           |
-| `tide_report_moon_unavailable_text`  | Text to display when moon data is not available.                | `...`            |
+| `tide_report_moon_unavailable_text`  | Text to display when moon data is not available.                | `…`              |
 | `tide_report_moon_unavailable_color`  | Color for the unavailable text.                                 | `red`             |
 
 ### 🌊 Tide Module (`tide`)
@@ -227,7 +242,7 @@ To find your nearest station, use the [**NOAA Tides and Currents Map**](https://
 | `tide_report_tide_symbol_high`       | Symbol to show for an upcoming high tide.                       | `⇞`                |
 | `tide_report_tide_symbol_low`        | Symbol to show for an upcoming low tide.                        | `⇟`                |
 | `tide_report_tide_symbol_color`      | Color for the high/low tide symbol.                             | `white`            |
-| `tide_report_tide_unavailable_text`  | Text to display when tide data is not available.                | `🌊...`            |
+| `tide_report_tide_unavailable_text`  | Text to display when tide data is not available.                | `🌊…`              |
 | `tide_report_tide_unavailable_color` | Color for the unavailable text.                                 | `red`              |
 | `tide_report_tide_show_level`        | Set to `"true"` to show the height of the next tide.            | `"true"`           |
 
@@ -253,6 +268,14 @@ Run only unit tests or only integration tests:
 fishtape test/unit/*.fish
 fishtape test/integration/*.fish
 ```
+
+**Pre-push hook (gated check-in):** To run the test suite automatically before every push to `main` or `master` (and block the push if tests fail), install the pre-push hook from the repo root:
+
+```sh
+cp scripts/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+```
+
+You need Fish and Fishtape available (same as running the tests manually). The hook only runs when the push updates `main` or `master`; pushes to other branches are not gated.
 
 Tests use fixture data under `test/fixtures/` and do not require network access or Tide to be installed.
 

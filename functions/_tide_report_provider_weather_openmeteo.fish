@@ -1,8 +1,8 @@
-# TideReport :: Open-Meteo weather provider
-# Resolved location can come from: env TIDE_REPORT_RESOLVED_LOCATION (lat,lon),
-# IP geo when location empty, lat,lon pattern in tide_report_weather_location, or geocoding API.
+## TideReport :: Open-Meteo weather provider
+## Resolved location can come from: env TIDE_REPORT_RESOLVED_LOCATION (lat,lon),
+## IP geo when location empty, lat,lon pattern in tide_report_weather_location, or geocoding API.
 
-function __tide_report_provider_openmeteo --argument-names weather_cache timeout_sec lock_var
+function __tide_report_provider_openmeteo --description "Fetch weather from Open-Meteo, normalize, and write weather.json" --argument-names weather_cache timeout_sec lock_var
     set -l lat ""
     set -l lon ""
     set -l tz "auto"
@@ -35,6 +35,7 @@ function __tide_report_provider_openmeteo --argument-names weather_cache timeout
         set -l geo_url "https://geocoding-api.open-meteo.com/v1/search?name=$location_escaped&count=1"
         set -l geo_data (curl -s -A "$tide_report_user_agent" --max-time $timeout_sec "$geo_url")
         if test $status -ne 0; or test -z "$geo_data"
+            functions -q __tide_report_log_expected && __tide_report_log_expected weather "geocoding failed or invalid location"
             return
         end
         set lat (printf "%s" "$geo_data" | jq -r '.results[0].latitude // empty')
@@ -43,15 +44,18 @@ function __tide_report_provider_openmeteo --argument-names weather_cache timeout
     end
 
     if test -z "$lat"; or test -z "$lon"
+        functions -q __tide_report_log_expected && __tide_report_log_expected weather "geocoding failed or invalid location"
         return
     end
     set -l tz_escaped (string escape --style url "$tz")
     set -l forecast_url "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,uv_index,apparent_temperature&daily=sunrise,sunset&timezone=$tz_escaped"
     set -l forecast_data (curl -s -A "$tide_report_user_agent" --max-time $timeout_sec "$forecast_url")
     if test $status -ne 0; or test -z "$forecast_data"
+        functions -q __tide_report_log_expected && __tide_report_log_expected weather "API unavailable or invalid response"
         return
     end
     if not printf "%s" "$forecast_data" | jq -e '.current.temperature_2m != null' 2>/dev/null >/dev/null
+        functions -q __tide_report_log_expected && __tide_report_log_expected weather "API unavailable or invalid response"
         return
     end
     set -l tc (printf "%s" "$forecast_data" | jq -r '.current.temperature_2m')
@@ -94,8 +98,8 @@ function __tide_report_provider_openmeteo --argument-names weather_cache timeout
     end
 end
 
-# --- WMO weather code → our condition_code (WWO 113, 116, ...) ---
-function __tide_report_wmo_to_condition_code --argument-names wmo
+## --- WMO weather code → our condition_code (WWO 113, 116, ...) ---
+function __tide_report_wmo_to_condition_code --description "Map Open-Meteo WMO code to our condition_code" --argument-names wmo
     switch "$wmo"
         case 0; echo 113
         case 1 2; echo 116
@@ -108,8 +112,8 @@ function __tide_report_wmo_to_condition_code --argument-names wmo
     end
 end
 
-# --- WMO → short condition text ---
-function __tide_report_wmo_to_condition_text --argument-names wmo
+## --- WMO → short condition text ---
+function __tide_report_wmo_to_condition_text --description "Map Open-Meteo WMO code to a short condition text" --argument-names wmo
     switch "$wmo"
         case 0; echo "Clear"
         case 1; echo "Mainly clear"
@@ -129,8 +133,8 @@ function __tide_report_wmo_to_condition_text --argument-names wmo
     end
 end
 
-# --- Wind direction degrees → 16-point compass ---
-function __tide_report_degrees_to_16point --argument-names deg
+## --- Wind direction degrees → 16-point compass ---
+function __tide_report_degrees_to_16point --description "Convert wind direction in degrees to 16-point compass value" --argument-names deg
     set -l d (math "floor($deg + 11.25) % 360 / 22.5")
     switch $d
         case 0; echo "N"
@@ -153,8 +157,8 @@ function __tide_report_degrees_to_16point --argument-names deg
     end
 end
 
-# --- ISO8601 string → Unix timestamp ---
-function __tide_report_iso8601_to_unix --argument-names iso
+## --- ISO8601 string → Unix timestamp ---
+function __tide_report_iso8601_to_unix --description "Convert ISO8601 date-time string to Unix timestamp" --argument-names iso
     if test -z "$iso"
         echo ""
         return
