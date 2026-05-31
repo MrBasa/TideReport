@@ -2,7 +2,7 @@
 ## Pins intended behavior for phase-1 BSD fix (see docs/backlog/phase-01-critical-bugs.md).
 
 source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_item_tide.fish"
+source "$REPO_ROOT/functions/_tide_report_tide_helpers.fish"
 
 set -l fixture "$REPO_ROOT/test/fixtures/tide/predictions.json"
 set -l now (command date +%s)
@@ -14,7 +14,7 @@ set -g tide_report_tide_show_level false
 
 function __tide_report_test_tide_time_only --argument-names parse_out
     set -l plain (string replace -r '\e\[[0-9;]*m' '' -- "$parse_out")
-    string replace -a -r ' .*' '' -- "$plain"
+    string match -r '[0-9]{1,2}:[0-9]{2}' -- "$plain"
 end
 
 @test "parse_tide converts NOAA GMT to America/New_York local time" (
