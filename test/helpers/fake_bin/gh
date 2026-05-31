@@ -8,6 +8,10 @@ if contains -- auth $argv; and contains -- status $argv
     exit 0
 end
 
+if set -q TIDE_REPORT_TEST_GH_SLEEP_SECONDS
+    sleep $TIDE_REPORT_TEST_GH_SLEEP_SECONDS
+end
+
 set -l response "$TIDE_REPORT_TEST_GH_RESPONSE"
 set -l st 0
 if set -q TIDE_REPORT_TEST_GH_STATUS

@@ -249,6 +249,32 @@ Run `fish -n path/to/file.fish` on every touched file ([fish-scripts-lint.mdc](f
 
 **Good:** `tide-report nosuch >/dev/null 2>/dev/null`; assert `$status`, not uncontrolled stdout.
 
+**Also:** `@test` blocks must end with **only** `echo $status` on stdout—no debug `echo` lines—or Fishtape mis-parses the assertion.
+
+### `printf` with an empty list still yields one command-substitution line
+
+**Symptom:** `_tide_report_enabled_items` looks non-empty when no items are enabled; `count (func)` is 1.
+
+**Cause:** `printf "%s\n" $empty_list` with no elements still produces a blank line in `( … )`.
+
+**Good:** `test (count $enabled) -gt 0; and printf "%s\n" $enabled`
+
+### Test setup `-g` defaults vs `set -U` in Fishtape
+
+**Symptom:** Doctor/health tests pass in a manual shell but fail under Fishtape; provider checks see `openmeteo` instead of `typo`.
+
+**Cause:** `test/helpers/setup.fish` applies defaults with `set -g`; a later `set -U` in the same process may not override what the check reads in a Fishtape subprocess.
+
+**Good:** In tests, `set -e -g/-U tide_report_*` then `set -g tide_report_*` to the value under test (see `test/unit/core/health_checks.fish`).
+
+### Fake `gh` sleep must not run on `auth status`
+
+**Symptom:** `prompt github returns before slow fetch completes` fails on `elapsed -le 1` while weather/tide pass.
+
+**Cause:** Missing-cache path calls `__tide_report_github_unavailable_display` → `__tide_report_github_auth_ok` → `gh auth status`. If [`test/helpers/fake_bin/gh`](../test/helpers/fake_bin/gh) sleeps before parsing argv, the prompt blocks for `TIDE_REPORT_TEST_GH_SLEEP_SECONDS`.
+
+**Good:** Handle `auth status` first (no sleep); apply `TIDE_REPORT_TEST_GH_SLEEP_SECONDS` only for fetch-shaped `gh` invocations (`repo view`, `run list`, etc.).
+
 ### Background work vs “no I/O on second call”
 
 **Symptom:** `jq`/`git` in log after clearing between two synchronous calls.
@@ -256,6 +282,30 @@ Run `fish -n path/to/file.fish` on every touched file ([fish-scripts-lint.mdc](f
 **Cause:** Background fetch from wrong/missing cache path or held lock under `~/.cache/tide-report/locks/`.
 
 **Good:** Fix branch/path/policy first; do not assume only foreground code runs.
+
+### `function &` does not background network fetches (Fish 4.x)
+
+**Symptom:** Prompt hangs for several seconds on missing/stale cache when fake `curl`/`gh` sleeps; `_tide_item_*` takes as long as the fetch.
+
+**Cause:** Fish documents that **functions cannot be started in the background**; `my_function &` and `begin; …; end &` run synchronously. `disown` may report “no suitable jobs”.
+
+**Bad:**
+
+```fish
+__tide_report_fetch_github "$slug" "$cache" $timeout "$lock" &
+disown 2>/dev/null
+```
+
+**Good:** Use spawn helpers or an external fish subprocess:
+
+```fish
+__tide_report_spawn_github_fetch "$slug" "$cache" $timeout "$lock"
+# or: command fish $spawn_script >/dev/null 2>&1 &
+```
+
+**Exception:** `__tide_report_provider_moon_local` (offline, no network) may run inline on the prompt path.
+
+**Reference:** [Fish job control](https://fishshell.com/docs/current/language.html#job-control); [`functions/_tide_report_spawn_helpers.fish`](functions/_tide_report_spawn_helpers.fish).
 
 ---
 
@@ -279,4 +329,5 @@ Run `fish -n path/to/file.fish` on every touched file ([fish-scripts-lint.mdc](f
 - [ ] GitHub tests reset session context globals when asserting zero subprocesses
 - [ ] CI/cache fixtures use actual branch after `git init`
 - [ ] CLI tests redirect stdout when checking exit codes
+- [ ] Network fetch on prompt path uses `__tide_report_spawn_*`, not `function &`
 - [ ] New footgun this session → entry added above (rule to make rules)
