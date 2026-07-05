@@ -154,6 +154,42 @@ end
 
 **Good:** `set -l c (set_color red); set -l out "$c$unavailable_text"`
 
+### `(set_color)` before `"(..."` runs command substitution on the parenthetical
+
+**Symptom:** Install wizard shows ghost text (`(set_color normal)`, `(city, postal code…)`, empty location prompts); `read -P` prints raw fragments.
+
+**Cause:** `(set_color brwhite)"(city, …)"` parses as `(set_color brwhite)` plus an empty `""` string plus `(city, …)` as **command substitution**, not literal parentheses.
+
+**Bad:** `set -l prompt (set_color brcyan)"Enter "(set_color brwhite)"(city, postal code)"(set_color normal)`
+
+**Good:** `set -l loc_hint '(city, postal code)'`; `set -l c (set_color brwhite)`; `set -l prompt (string join '' $c_cyan 'Enter ' $c_white $loc_hint $c_norm)`
+
+### `gh auth status` writes to stdout — redirect both streams when checking only exit status
+
+**Symptom:** After install or on the prompt, `github.com` / `Logged in to…` lines overlap the Tide prompt; health checks appear twice if wizard and install both run them.
+
+**Cause:** `gh auth status -h github.com 2>/dev/null` hides stderr only; auth details still print to stdout. Wizard and `_tide_report_do_install` both called `_tide_report_run_health_checks`.
+
+**Good:** `gh auth status -h github.com >/dev/null 2>&1`; run health checks once from the install orchestrator (or `tide-report configure`), not from wizard and install.
+
+### Do not name a parameter `argv` when using `--argument-names`
+
+**Symptom:** GitHub prompt stuck on `…`; background `gh repo view` / spawn workers never write cache; real `gh` prints subcommand help.
+
+**Cause:** `--argument-names timeout_sec argv` binds only **one** positional to `argv` (`repo`). In Fish 4.x, `$argv` inside functions still holds **all** positionals, so you must forward `$argv[2..-1]` (or similar), not a named `argv` parameter.
+
+**Bad:** `function __tide_report_run_gh --argument-names timeout_sec argv` then `gh $argv`
+
+**Good:** `function __tide_report_run_gh --argument-names timeout_sec` then `set -l gh_argv $argv[2..-1]; gh $gh_argv`
+
+### Validate HTTP bodies before piping to `jq`
+
+**Symptom:** Wizard or doctor prints `jq: parse error: Invalid numeric literal…` during “Retrieving location…”.
+
+**Cause:** `ipapi.co` (and similar) may return HTTP 429/403 **plain text** on rate limits; `curl -s` still captures the body and bare `jq` on non-JSON spews errors to the terminal.
+
+**Good:** `curl -s -f …` (fail on HTTP errors), `jq -e 'type == "object"'` gate, HTTPS fallback provider, and `jq … 2>/dev/null` on parse lines.
+
 ### `read -l` from lock timestamp file can fail silently
 
 **Symptom:** Prompt handler or test appears stuck after calling a helper that echoes several lines; direct calls to the helper return instantly.
@@ -214,6 +250,26 @@ end
 # or
 command -q gh; and gh version
 ```
+
+### `set -n` lists variable names (not a non-empty test)
+
+**Symptom:** Preview or helper output explodes to megabytes when a function result is captured in `"$()"` .
+
+**Cause:** `set -n name` prints variable **names** to stdout. It is not `test -n`.
+
+**Bad:** `set -q var; and set -n var; and set fg $var`
+
+**Good:** `set -q var; and test -n "$var"; and set fg $var`
+
+### `rm` aliases block non-interactive cleanup
+
+**Symptom:** Agent or script hangs on “Use trash-put instead?” when deleting temp dirs under `/tmp` or in tests.
+
+**Cause:** User config wraps `rm` (e.g. trash-put training wheels). Fish resolves bare `rm` to the alias/function, not the binary.
+
+**Bad:** `rm -rf "$tmp"`, `rm -rf /tmp/my-test-dir` in scripts or agent shell one-liners
+
+**Good:** `command rm -rf "$tmp"` — same pattern as [`scripts/run_tests_isolated.fish`](scripts/run_tests_isolated.fish) and [`scripts/generate_prompt_previews.fish`](scripts/generate_prompt_previews.fish)
 
 ### Interactive-only features
 
@@ -307,6 +363,31 @@ __tide_report_spawn_github_fetch "$slug" "$cache" $timeout "$lock"
 
 **Reference:** [Fish job control](https://fishshell.com/docs/current/language.html#job-control); [`functions/_tide_report_spawn_helpers.fish`](functions/_tide_report_spawn_helpers.fish).
 
+### `string match -r` on a pipe emits regex capture groups as extra lines
+
+**Symptom:** After `fisher remove`, `tide` is “Unknown command”; prompt errors for erased `_tide_item_*` until a new session.
+
+**Cause:** `functions --all | string match -r '…(github|weather|moon|tide)'` prints each **capture group** as a separate stdout line (`tide`, `github`, …). Those spurious names get passed to `functions --erase`, deleting Tide’s `tide` command. `tide reload` also ran after the erase, so `$_tide_left_items` stayed stale.
+
+**Bad:**
+
+```fish
+set -l funcs (builtin functions --all | string match --entire -r '^(_*tide_report|_tide_item_(github|weather|moon|tide))')
+builtin functions --erase $funcs
+type -q tide && tide reload
+```
+
+**Good:** Iterate function names; reload Tide **before** erasing plugin functions:
+
+```fish
+for f in (builtin functions --all)
+    string match -q --entire -r '^(_*tide_report|_tide_item_(github|weather|moon|tide))' -- $f
+    and set -a funcs $f
+end
+type -q tide; and tide reload 2>/dev/null
+builtin functions --erase $funcs
+```
+
 ---
 
 ## Quick checklist for agents
@@ -323,6 +404,7 @@ __tide_report_spawn_github_fetch "$slug" "$cache" $timeout "$lock"
 - [ ] Optional positionals: `-` sentinel, not `""`
 - [ ] `functions/name.fish` defines `function name` only at top level
 - [ ] `fish -n` on all modified `.fish` files
+- [ ] Temp cleanup: `command rm -rf`, not bare `rm` (aliases may prompt)
 
 **TideReport**
 

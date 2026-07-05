@@ -11,9 +11,11 @@ TideReport provides rich prompt items that display **Weather**, **Moon Phase**, 
 - 💁 **Helpful**: Provides succinct weather data, moon phase data, GitHub stats, or if you really want to lean into the maritime theme, tide data.
 
 ## 👀 Previews
-![Screenshot](https://github.com/user-attachments/assets/185f983b-7db9-4934-bf0b-202d19315613)
-![Screenshot](https://github.com/user-attachments/assets/afa0b8a8-9ff4-47c8-ae64-e20f6093c16c)
-![Screenshot](https://github.com/user-attachments/assets/2441a581-2925-44e9-8d13-e98e11b4c17a)
+![Full prompt — metric units](docs/assets/prompt-previews/all-medium-metric.png)
+![GitHub module](docs/assets/prompt-previews/github.png)
+![Weather module — detailed format](docs/assets/prompt-previews/weather-detailed-metric.png)
+
+_Maintainers: regenerate committed preview PNGs with `fish scripts/generate_prompt_previews.fish` (default ANSI→PNG). Pass `--vhs` for color emoji and reliable Powerline glyphs ([Charm VHS](https://github.com/charmbracelet/vhs) + `ttyd` + `ffmpeg` + [Noto Color Emoji](https://github.com/googlefonts/noto-emoji)); pass `--termtosvg` for the optional termtosvg path. Tune styling in `scripts/prompt_preview_appearance.fish`. Requires a [Nerd Font](https://www.nerdfonts.com/) and ImageMagick or rsvg-convert for the default backend. Not installed by Fisher and not run in CI._
 
 ## ⚡ Quick Start
 ### 1. Requirements
@@ -241,7 +243,11 @@ set -x RUN_NETWORK_TESTS 1; and fish --no-config scripts/run_tests_isolated.fish
 set -x RUN_SLOW_TESTS 1; and fish --no-config scripts/run_tests_isolated.fish
 # To regenerate the canonical SunCalc moon fixture:
 fish scripts/fetch_moon_phase_fixture.fish
+# To regenerate README prompt preview PNGs (maintainer-only; not shipped by Fisher):
+fish scripts/generate_prompt_previews.fish
 ```
+
+**Prompt preview images:** `scripts/generate_prompt_previews.fish` sources `_tide_report_install_show_preview` in an isolated temp `HOME`, applies Tide styling from `scripts/prompt_preview_appearance.fish`, and writes PNGs to `docs/assets/prompt-previews/`. The **default** path captures ANSI and converts with `scripts/ansi_preview_to_png.py` (fast, no browser). **`--vhs`** runs [Charm VHS](https://github.com/charmbracelet/vhs) for color emoji and Nerd Font Powerline (install `vhs`, `ttyd`, `ffmpeg`, a Nerd Font, and Noto Color Emoji; run `fc-cache -fv` after installing fonts). **`--termtosvg`** uses termtosvg instead (auto-creates `scripts/.preview-venv`). Use `--open` to reveal the output folder. Maintainer-only — not shipped by Fisher and not run in CI.
 
 The VS Code **Test** task and the optional pre-push hook also run tests through `scripts/run_tests_isolated.fish`, which uses a temporary `HOME` / `XDG_CONFIG_HOME` so any `set -U` inside tests does **not** modify your real Fish universals or prompt configuration.
 
