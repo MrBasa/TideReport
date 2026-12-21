@@ -51,7 +51,7 @@ set -l tmp (mktemp -d)
         > "$tmp/repo/.git/config"
     set -l found (__tide_report_github_discover_repo "$tmp/repo/src")
     test (count $found) -eq 2
-    and test (path normalize "$found[1]") = (path normalize "$tmp/repo")
+    and test (path resolve "$found[1]") = (path resolve "$tmp/repo")
     echo $status
 ) -eq 0
 
