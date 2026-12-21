@@ -4,7 +4,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
 
 @test "render_github includes icon and stats" (
     set -l out (__tide_report_render_github 42 3 10 2 1 none | string collect)
-    string match -q '**⭐42*3*👀10*2*1*' "$out"
+    string match -q '**⭐42*3*👀10*󰃤2*1*' "$out"
     echo $status
 ) -eq 0
 

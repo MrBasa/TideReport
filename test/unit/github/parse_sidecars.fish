@@ -10,7 +10,7 @@ set -g TIDE_REPORT_TEST 1
     printf '%s\n' '42 3 10 2 1' > "$cache.stats"
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache"
-    string match -q '*⭐42*3*👀10*2*1*' "$_tide_print_item_last_argv[2]"
+    string match -q '*⭐42*3*👀10*󰃤2*1*' "$_tide_print_item_last_argv[2]"
     echo $status
 ) -eq 0
 

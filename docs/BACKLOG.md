@@ -42,6 +42,11 @@ Single source of truth for active modernization work and deferred ideas.
 - [x] Add regression tests for `TERM=dumb`, background worker env propagation, zero-fork warm renders, `local` moon first render, `bug-report` stdout, wizard deselection, Nerd Font detection/migration, and `README.md` config table parity.
 - [x] Update `.github/workflows/test.yml` to lint with `fish -n`, run `RUN_SLOW_TESTS: 1` on push/PR, and move live network checks to scheduled/manual runs.
 
+### v2.0.0 Polish & Release Prep
+- [x] Switch default open-issues icon to compact Material Design bug (`󰃤`) and add three selectable icon themes (`hybrid`, `nerd`, `unicode`) synced via `tide_report_icon_theme`.
+- [x] Revamp interactive wizard with state-aware Enter-to-keep defaults, icon theme selector, inline dep/auth badges, NOAA tide station setup/validation, `configure` quick-edit menu, and atomic save after final live preview.
+- [x] Replace bare single-line preview strips with 5 framed multi-state showcase cards (`hero-prompt`, `github-states`, `weather-formats`, `moon-and-tide`, `icon-themes`) and revamp `README.md` with collapsible config tables.
+
 ---
 
 ## Future / Icebox (Unscheduled)

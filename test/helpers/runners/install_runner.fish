@@ -24,6 +24,12 @@ source $root/conf.d/tide_report.fish
 function _install_test_prepare_wizard --argument-names root
     set -l fakebin $root/test/helpers/fake_bin
     set -gx PATH "$fakebin" $PATH
+    # Clear -g defaults applied by test/helpers/setup.fish so -U writes from the wizard are visible.
+    for v in (set -g --names | string match -r '^tide_report_')
+        test "$v" = tide_report_user_agent; and continue
+        test "$v" = tide_report_log_expected; and continue
+        set -e -g $v
+    end
     set -U tide_left_prompt_items git pwd
     set -U tide_right_prompt_items time
     set -U tide_report_weather_location "OldTown"
@@ -64,6 +70,47 @@ switch $test_name
         emit tide_report_install
         if not contains -- weather $tide_right_prompt_items; exit 1; end
         if test -n "$tide_report_weather_location"; exit 1; end
+    case "wizard_nerd_theme_and_tide"
+        _install_test_prepare_wizard "$root"
+        set -gx TIDE_REPORT_TEST_SKIP_DOCTOR_NETWORK 1
+        emit tide_report_install
+        if test "$tide_report_icon_theme" != nerd; exit 1; end
+        if test "$tide_report_github_icon_issues" != "󰃤"; exit 1; end
+        if test "$tide_report_github_icon_stars" != ""; exit 1; end
+        if not contains -- tide $tide_right_prompt_items; exit 1; end
+        if test "$tide_report_tide_station_id" != "9414290"; exit 1; end
+        if test "$tide_report_tide_show_level" != false; exit 1; end
+    case "wizard_configure_quick_edit"
+        _install_test_prepare_wizard "$root"
+        set -U tide_report_units u
+        set -U tide_report_icon_theme hybrid
+        set -U tide_report_weather_location "Portland"
+        set -U tide_right_prompt_items weather moon time
+        set -U tide_left_prompt_items git github pwd
+        _tide_report_run_wizard white normal configure
+        if test "$tide_report_units" != u; exit 1; end
+        if test "$tide_report_icon_theme" != nerd; exit 1; end
+        if test "$tide_report_weather_location" != "Portland"; exit 1; end
+    case "wizard_configure_cancel"
+        _install_test_prepare_wizard "$root"
+        set -U tide_report_units u
+        set -U tide_report_icon_theme hybrid
+        set -U tide_report_weather_location "Portland"
+        _tide_report_run_wizard white normal configure
+        if test "$tide_report_units" != u; exit 1; end
+        if test "$tide_report_icon_theme" != hybrid; exit 1; end
+        if test "$tide_report_weather_location" != "Portland"; exit 1; end
+    case "wizard_state_aware_keep"
+        _install_test_prepare_wizard "$root"
+        set -U tide_report_units u
+        set -U tide_report_icon_theme unicode
+        set -U tide_report_weather_location "Denver"
+        set -U tide_left_prompt_items git github pwd
+        set -U tide_right_prompt_items weather moon time
+        emit tide_report_install
+        if test "$tide_report_units" != u; exit 1; end
+        if test "$tide_report_icon_theme" != unicode; exit 1; end
+        if test "$tide_report_weather_location" != "Denver"; exit 1; end
     case "*"
         echo "Unknown test: $test_name" >&2
         exit 2

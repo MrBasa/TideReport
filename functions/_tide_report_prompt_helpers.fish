@@ -32,7 +32,7 @@ function __tide_report_powerline_sep --description "set_color for a Powerline se
     echo "$c$sep_glyph"
 end
 
-function _tide_report_install_show_preview --description "Echo sample output for one item or all items with separators" --argument-names which_item weather_format default_bg_color
+function _tide_report_install_show_preview --description "Echo sample output for one item or all items with separators" --argument-names which_item weather_format default_bg_color items_csv theme_override
     set -l _dir (status dirname)
     if not functions -q __tide_report_render_github
         source "$_dir/_tide_report_github_parse.fish"
@@ -46,9 +46,68 @@ function _tide_report_install_show_preview --description "Echo sample output for
     if not functions -q __tide_report_render_tide
         source "$_dir/_tide_report_tide_helpers.fish"
     end
-    set -q which_item || set which_item all
-    set -q weather_format || set weather_format medium
-    set -q default_bg_color || set default_bg_color (set -q tide_time_bg_color && echo $tide_time_bg_color || echo "normal")
+    set -q which_item[1]; and test -n "$which_item"; or set which_item all
+    set -q weather_format[1]; and test -n "$weather_format"; or set weather_format medium
+    set -q default_bg_color[1]; and test -n "$default_bg_color"; or set default_bg_color (set -q tide_time_bg_color && echo $tide_time_bg_color || echo "normal")
+
+    # Optional theme override: save/restore -g vars (Fish set -l is lexically scoped, not dynamic,
+    # so child render helpers read -g/-U). Never touches -U universal variables.
+    set -l active_theme hybrid
+    set -l _theme_vars \
+        tide_report_icon_theme tide_report_use_nerd_font \
+        tide_report_github_icon tide_report_github_icon_stars tide_report_github_color_stars \
+        tide_report_github_icon_forks tide_report_github_icon_watchers tide_report_github_icon_issues \
+        tide_report_github_icon_prs tide_report_github_icon_ci_pass tide_report_github_icon_ci_fail \
+        tide_report_github_icon_ci_pending tide_report_tide_icon tide_report_tide_symbol_high \
+        tide_report_tide_symbol_low
+    set -l _saved_theme_state
+    set -l _did_override_theme false
+    if set -q theme_override[1]; and contains -- "$theme_override" hybrid nerd unicode
+        set _did_override_theme true
+        set active_theme "$theme_override"
+        for tv in $_theme_vars
+            if set -q -g $tv
+                set -a _saved_theme_state "1|$$tv"
+            else
+                set -a _saved_theme_state "0|"
+            end
+        end
+        set -g tide_report_icon_theme "$active_theme"
+        set -g tide_report_use_nerd_font true
+        test "$active_theme" = unicode; and set -g tide_report_use_nerd_font false
+        set -g tide_report_github_icon ""
+        set -g tide_report_github_icon_stars "⭐"
+        set -g tide_report_github_color_stars white
+        set -g tide_report_github_icon_forks ""
+        set -g tide_report_github_icon_watchers "👀"
+        set -g tide_report_github_icon_issues "󰃤"
+        set -g tide_report_github_icon_prs ""
+        set -g tide_report_github_icon_ci_pass "✅"
+        set -g tide_report_github_icon_ci_fail "❌"
+        set -g tide_report_github_icon_ci_pending "⏳"
+        set -g tide_report_tide_icon "🌊"
+        set -g tide_report_tide_symbol_high "󰁞"
+        set -g tide_report_tide_symbol_low "󰁆"
+        switch "$active_theme"
+            case nerd
+                set -g tide_report_github_icon_stars ""
+                set -g tide_report_github_color_stars F1FA8C
+                set -g tide_report_github_icon_watchers ""
+                set -g tide_report_github_icon_ci_pass ""
+                set -g tide_report_github_icon_ci_fail ""
+                set -g tide_report_github_icon_ci_pending ""
+                set -g tide_report_tide_icon "󰞍"
+            case unicode
+                set -g tide_report_github_icon "📦"
+                set -g tide_report_github_icon_forks "🔱"
+                set -g tide_report_github_icon_issues "🐛"
+                set -g tide_report_github_icon_prs "⇄"
+                set -g tide_report_tide_symbol_high "▲"
+                set -g tide_report_tide_symbol_low "▼"
+        end
+    else if set -q tide_report_icon_theme; and test -n "$tide_report_icon_theme"
+        set active_theme "$tide_report_icon_theme"
+    end
 
     set -q tide_github_bg_color || set -l tide_github_bg_color $default_bg_color
     set -q tide_weather_bg_color || set -l tide_weather_bg_color $default_bg_color
@@ -79,7 +138,6 @@ function _tide_report_install_show_preview --description "Echo sample output for
     test -z "$rsep" && set rsep " "
     set -l conn_icon "$tide_prompt_icon_connection"
     test -z "$conn_icon" && set conn_icon "─"
-    set -l sep_color "$tide_color_separator_same_color"
     set -l conn_color "$tide_prompt_color_frame_and_connection"
 
     set -l temp_sample "+22°"
@@ -91,135 +149,192 @@ function _tide_report_install_show_preview --description "Echo sample output for
         set wind_sample "7mph"
     end
 
-    set -l wind_arrow (__tide_report_get_wind_arrow N)
-    if test "$which_item" = "all"
-        set -l gh_out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
-        set -l w_fmt "%c %t %d%w"
-        test "$weather_format" = "concise" && set w_fmt "%c %t"
-        test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) 💧%h %d%w"
-        set -l weather_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
-        set -l moon_out (__tide_report_get_moon_emoji "Full Moon")
-        set -l tide_out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
-
-        set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
-        set -l c_gh (set_color $tide_github_color -b $tide_github_bg_color)
-        set -l c_conn (set_color $conn_color -b 000000)
-        set -l c_w (set_color $tide_weather_color -b $tide_weather_bg_color)
-        set -l c_m (set_color $tide_moon_color -b $tide_moon_bg_color)
-        set -l c_t (set_color $tide_tide_color -b $tide_tide_bg_color)
-        set -l c_norm (set_color normal)
-        set -l c_brw (set_color brwhite)
-
-        set -l left_part ""
-        if __tide_report_preview_show_leading_ellipsis
-            set left_part "$c_time … "
-            if test -n "$lsep"
-                set left_part "$left_part"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
-            end
-        end
-        set left_part "$left_part$c_gh $gh_out "
-        if test -n "$left_suffix"
-            set left_part "$left_part"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color 000000)
-        end
-
-        set -l mid "$c_conn$conn_icon$c_norm"
-
-        set -l right_parts ""
-        if test -n "$right_prefix"
-            set right_parts "$right_parts"(__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color 000000)
-        end
-        if __tide_report_preview_show_leading_ellipsis
-            set -l c_rtime (set_color $tide_time_color -b $tide_weather_bg_color)
-            set right_parts "$right_parts$c_rtime … "
-            if test -n "$rsep"
-                set right_parts "$right_parts"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
-            end
-        end
-        set right_parts "$right_parts$c_w $weather_out"
-        if test -n "$rsep"
-            set right_parts "$right_parts"(__tide_report_powerline_sep " $rsep " $tide_moon_bg_color $tide_weather_bg_color)
-        end
-        set right_parts "$right_parts$c_m$moon_out"
-        if test -n "$rsep"
-            set right_parts "$right_parts"(__tide_report_powerline_sep " $rsep " $tide_tide_bg_color $tide_moon_bg_color)
-        end
-        set right_parts "$right_parts$c_t$tide_out $c_norm"
-
-        echo "$c_brw$left_part$mid$right_parts$c_norm"
-        return
+    set -l humidity_icon "💧"
+    test "$active_theme" = nerd; and set humidity_icon "󰖌"
+    set -l w_fmt "%c %t %d%w"
+    switch "$weather_format"
+        case concise
+            set w_fmt "%c %t"
+        case detailed
+            set w_fmt "%c %t (%f) $humidity_icon%h %d%w"
+        case medium
+            set w_fmt "%c %t %d%w"
+        case '*'
+            string match -q '*%*' -- "$weather_format"; and set w_fmt "$weather_format"
     end
+
+    set -l cond_glyph (__tide_report_get_weather_emoji 113 "$active_theme")
+    set -l wind_arrow (__tide_report_get_wind_arrow N "$active_theme")
+    set -l moon_out (__tide_report_get_moon_emoji "Full Moon" "$active_theme")
 
     set -l c_norm (set_color normal)
     set -l c_brw (set_color brwhite)
-    switch "$which_item"
-        case github
-            set -l out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
-            set -l line ""
-            if __tide_report_preview_show_leading_ellipsis
-                set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
-                set line "$c_time … "
-                if test -n "$lsep"
-                    set line "$line"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
-                end
-            end
+
+    set -l canvas_bg 000000
+    set -q _tide_report_preview_canvas_bg; and test -n "$_tide_report_preview_canvas_bg"; and set canvas_bg "$_tide_report_preview_canvas_bg"
+    set -l rendered_line ""
+
+    if test "$which_item" = "all"
+        set -l show_items github weather moon tide
+        if set -q items_csv[1]; and test -n "$items_csv"
+            set show_items (string split "," -- "$items_csv")
+        end
+
+        set -l left_part ""
+        if contains -- github $show_items
+            set -l gh_out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
+            set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
             set -l c_gh (set_color $tide_github_color -b $tide_github_bg_color)
-            set line "$line$c_gh $out "
+            if __tide_report_preview_show_leading_ellipsis
+                set left_part "$c_time … "
+                if test -n "$lsep"
+                    set left_part "$left_part"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
+                end
+            end
+            set left_part "$left_part$c_gh $gh_out "
             if test -n "$left_suffix"
-                set line "$line"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color 000000)
+                set left_part "$left_part"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color $canvas_bg)
             end
-            echo "$c_brw$line$c_norm"
-        case weather
-            set -l w_fmt "%c %t %d%w"
-            test "$weather_format" = "concise" && set w_fmt "%c %t"
-            test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) 💧%h %d%w"
-            set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
-            set -l line ""
+        end
+
+        set -l right_items
+        for ri in weather moon tide
+            contains -- $ri $show_items; and set -a right_items $ri
+        end
+
+        set -l right_parts ""
+        if test (count $right_items) -gt 0
+            set -l first_bg $tide_weather_bg_color
+            test "$right_items[1]" = moon; and set first_bg $tide_moon_bg_color
+            test "$right_items[1]" = tide; and set first_bg $tide_tide_bg_color
             if test -n "$right_prefix"
-                set line (__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color 000000)
+                set right_parts "$right_parts"(__tide_report_powerline_sep "$right_prefix" $first_bg $canvas_bg)
             end
             if __tide_report_preview_show_leading_ellipsis
-                set -l c_time (set_color $tide_time_color -b $tide_weather_bg_color)
-                set line "$line$c_time … "
+                set -l c_rtime (set_color $tide_time_color -b $first_bg)
+                set right_parts "$right_parts$c_rtime … "
                 if test -n "$rsep"
-                    set line "$line"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
+                    set right_parts "$right_parts"(__tide_report_powerline_sep "$rsep " $first_bg $first_bg)
                 end
             end
-            set -l c_w (set_color $tide_weather_color -b $tide_weather_bg_color)
-            set line "$line$c_w $out $c_norm"
-            echo "$c_brw$line$c_norm"
-        case moon
-            set -l out (__tide_report_get_moon_emoji "Full Moon")
-            set -l line ""
-            if test -n "$right_prefix"
-                set line (__tide_report_powerline_sep "$right_prefix" $tide_moon_bg_color 000000)
-            end
-            if __tide_report_preview_show_leading_ellipsis
-                set -l c_time (set_color $tide_time_color -b $tide_moon_bg_color)
-                set line "$line$c_time … "
-                if test -n "$rsep"
-                    set line "$line"(__tide_report_powerline_sep "$rsep " $tide_moon_bg_color $tide_moon_bg_color)
+
+            set -l prev_bg ""
+            for ri in $right_items
+                set -l cur_bg $tide_weather_bg_color
+                set -l cur_fg $tide_weather_color
+                set -l cur_out ""
+                switch "$ri"
+                    case weather
+                        set cur_bg $tide_weather_bg_color
+                        set cur_fg $tide_weather_color
+                        set cur_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "$cond_glyph" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
+                    case moon
+                        set cur_bg $tide_moon_bg_color
+                        set cur_fg $tide_moon_color
+                        set cur_out "$moon_out"
+                    case tide
+                        set cur_bg $tide_tide_bg_color
+                        set cur_fg $tide_tide_color
+                        set cur_out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
                 end
-            end
-            set -l c_m (set_color $tide_moon_color -b $tide_moon_bg_color)
-            set line "$line$c_m $out $c_norm"
-            echo "$c_brw$line$c_norm"
-        case tide
-            set -l out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
-            set -l line ""
-            if test -n "$right_prefix"
-                set line (__tide_report_powerline_sep "$right_prefix" $tide_tide_bg_color 000000)
-            end
-            if __tide_report_preview_show_leading_ellipsis
-                set -l c_time (set_color $tide_time_color -b $tide_tide_bg_color)
-                set line "$line$c_time … "
-                if test -n "$rsep"
-                    set line "$line"(__tide_report_powerline_sep "$rsep " $tide_tide_bg_color $tide_tide_bg_color)
+                set -l c_seg (set_color $cur_fg -b $cur_bg)
+                if test -n "$prev_bg"; and test -n "$rsep"
+                    set right_parts "$right_parts"(__tide_report_powerline_sep " $rsep " $cur_bg $prev_bg)"$c_seg$cur_out"
+                else
+                    set right_parts "$right_parts$c_seg $cur_out"
                 end
+                set prev_bg "$cur_bg"
             end
-            set -l c_t (set_color $tide_tide_color -b $tide_tide_bg_color)
-            set line "$line$c_t $out $c_norm"
-            echo "$c_brw$line$c_norm"
+            set right_parts "$right_parts $c_norm"
+        end
+
+        set -l mid ""
+        if test -n "$left_part"; and test -n "$right_parts"
+            set -l c_conn (set_color $conn_color -b $canvas_bg)
+            set mid "$c_conn$conn_icon$c_norm"
+        end
+        set rendered_line "$c_brw$left_part$mid$right_parts$c_norm"
+    else
+        switch "$which_item"
+            case github
+                set -l out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
+                set -l line ""
+                if __tide_report_preview_show_leading_ellipsis
+                    set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
+                    set line "$c_time … "
+                    if test -n "$lsep"
+                        set line "$line"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
+                    end
+                end
+                set -l c_gh (set_color $tide_github_color -b $tide_github_bg_color)
+                set line "$line$c_gh $out "
+                if test -n "$left_suffix"
+                    set line "$line"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color $canvas_bg)
+                end
+                set rendered_line "$c_brw$line$c_norm"
+            case weather
+                set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "$cond_glyph" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
+                set -l line ""
+                if test -n "$right_prefix"
+                    set line (__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color $canvas_bg)
+                end
+                if __tide_report_preview_show_leading_ellipsis
+                    set -l c_time (set_color $tide_time_color -b $tide_weather_bg_color)
+                    set line "$line$c_time … "
+                    if test -n "$rsep"
+                        set line "$line"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
+                    end
+                end
+                set -l c_w (set_color $tide_weather_color -b $tide_weather_bg_color)
+                set line "$line$c_w $out $c_norm"
+                set rendered_line "$c_brw$line$c_norm"
+            case moon
+                set -l line ""
+                if test -n "$right_prefix"
+                    set line (__tide_report_powerline_sep "$right_prefix" $tide_moon_bg_color $canvas_bg)
+                end
+                if __tide_report_preview_show_leading_ellipsis
+                    set -l c_time (set_color $tide_time_color -b $tide_moon_bg_color)
+                    set line "$line$c_time … "
+                    if test -n "$rsep"
+                        set line "$line"(__tide_report_powerline_sep "$rsep " $tide_moon_bg_color $tide_moon_bg_color)
+                    end
+                end
+                set -l c_m (set_color $tide_moon_color -b $tide_moon_bg_color)
+                set line "$line$c_m $moon_out $c_norm"
+                set rendered_line "$c_brw$line$c_norm"
+            case tide
+                set -l out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
+                set -l line ""
+                if test -n "$right_prefix"
+                    set line (__tide_report_powerline_sep "$right_prefix" $tide_tide_bg_color $canvas_bg)
+                end
+                if __tide_report_preview_show_leading_ellipsis
+                    set -l c_time (set_color $tide_time_color -b $tide_tide_bg_color)
+                    set line "$line$c_time … "
+                    if test -n "$rsep"
+                        set line "$line"(__tide_report_powerline_sep "$rsep " $tide_tide_bg_color $tide_tide_bg_color)
+                    end
+                end
+                set -l c_t (set_color $tide_tide_color -b $tide_tide_bg_color)
+                set line "$line$c_t $out $c_norm"
+                set rendered_line "$c_brw$line$c_norm"
+        end
     end
+
+    if $_did_override_theme
+        for idx in (seq 1 (count $_theme_vars))
+            set -l tv $_theme_vars[$idx]
+            set -l entry (string split -m 1 '|' -- "$_saved_theme_state[$idx]")
+            if test "$entry[1]" = 1
+                set -g $tv "$entry[2]"
+            else
+                set -e -g $tv 2>/dev/null
+            end
+        end
+    end
+
+    echo "$rendered_line"
 end
 
 function _tide_report_sync_prompt_items --description "Sync TideReport items to exact selected left/right sets (removing deselected ones)" --argument-names left_add right_add

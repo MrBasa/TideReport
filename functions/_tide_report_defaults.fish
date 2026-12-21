@@ -69,65 +69,104 @@ function __tide_report_set_symbol_default --description "Set a symbol/color var 
     end
 end
 
-function __tide_report_sync_default_symbols --description "Apply Nerd Font or Unicode fallback symbol defaults, migrating unmodified legacy values" --argument-names scope use_nf
-    set -q use_nf[1]; or set use_nf true
+function __tide_report_sync_default_symbols --description "Apply icon theme defaults (hybrid|nerd|unicode), migrating unmodified legacy values" --argument-names scope theme_or_nf
+    set -q theme_or_nf[1]; or set theme_or_nf true
+    set -l theme "hybrid"
+    switch "$theme_or_nf"
+        case hybrid nerd unicode
+            set theme "$theme_or_nf"
+        case false
+            set theme "unicode"
+        case '*'
+            if set -q tide_report_icon_theme; and contains -- "$tide_report_icon_theme" hybrid nerd
+                set theme "$tide_report_icon_theme"
+            else
+                set theme "hybrid"
+            end
+    end
+
     set -l nf_flag true
-    test "$use_nf" = false; and set nf_flag false
+    test "$theme" = unicode; and set nf_flag false
 
     switch "$scope"
         case U
+            set -U tide_report_icon_theme "$theme"
             set -U tide_report_use_nerd_font "$nf_flag"
         case g
+            set -g tide_report_icon_theme "$theme"
             set -g tide_report_use_nerd_font "$nf_flag"
     end
 
-    # GitHub (Row 1 Hybrid: Nerd Font Octicons when available, Unicode/Emoji fallback otherwise)
+    # Theme defaults (hybrid is default; md-bug \U000F00E4 for open issues in hybrid & nerd)
     set -l gh_icon ""
+    set -l gh_stars "⭐"
+    set -l gh_stars_color white
     set -l gh_forks ""
-    set -l gh_issues ""
+    set -l gh_watchers "👀"
+    set -l gh_issues "󰃤"
     set -l gh_prs ""
+    set -l gh_ci_pass "✅"
+    set -l gh_ci_fail "❌"
+    set -l gh_ci_pending "⏳"
     set -l gh_unavail "…"
+    set -l weather_unavail "🌦️…"
+    set -l moon_unavail "🌙…"
+    set -l tide_icon "🌊"
     set -l tide_high "󰁞"
     set -l tide_low "󰁆"
-    if test "$nf_flag" = false
-        set gh_icon "📦"
-        set gh_forks "🔱"
-        set gh_issues "🐛"
-        set gh_prs "⇄"
-        set gh_unavail "📦…"
-        set tide_high "▲"
-        set tide_low "▼"
+    set -l tide_unavail "🌊…"
+
+    switch "$theme"
+        case nerd
+            set gh_stars ""
+            set gh_stars_color F1FA8C
+            set gh_watchers ""
+            set gh_ci_pass ""
+            set gh_ci_fail ""
+            set gh_ci_pending ""
+            set weather_unavail "󰖐…"
+            set moon_unavail "…"
+            set tide_icon "󰞍"
+            set tide_unavail "󰞍…"
+        case unicode
+            set gh_icon "📦"
+            set gh_forks "🔱"
+            set gh_issues "🐛"
+            set gh_prs "⇄"
+            set gh_unavail "📦…"
+            set tide_high "▲"
+            set tide_low "▼"
     end
 
     __tide_report_set_symbol_default "$scope" tide_report_github_icon "$gh_icon" "" "📦" "🐙"
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_stars "⭐" "★"
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_stars "$gh_stars" "⭐" "" "★"
     __tide_report_set_symbol_default "$scope" tide_report_github_icon_forks "$gh_forks" "⑂" "" "🔱" "🍴"
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_watchers "👀" ""
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_issues "$gh_issues" "!" "" "🐛" "❗"
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_watchers "$gh_watchers" "👀" "" ""
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_issues "$gh_issues" "!" "" "󰃤" "" "🐛" "❗"
     __tide_report_set_symbol_default "$scope" tide_report_github_icon_prs "$gh_prs" "PR" "" "⇄" "🔀"
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_pass "✅" "✔" "✓"
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_fail "❌" "✗"
-    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_pending "⏳"
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_pass "$gh_ci_pass" "✅" "" "✔" "✓"
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_fail "$gh_ci_fail" "❌" "" "✗"
+    __tide_report_set_symbol_default "$scope" tide_report_github_icon_ci_pending "$gh_ci_pending" "⏳" ""
     __tide_report_set_symbol_default "$scope" tide_report_github_unavailable_text "$gh_unavail" "…" "..." "📦…" "🐙…"
 
-    __tide_report_set_symbol_default "$scope" tide_report_github_color_stars white yellow
+    __tide_report_set_symbol_default "$scope" tide_report_github_color_stars "$gh_stars_color" white F1FA8C yellow
     __tide_report_set_symbol_default "$scope" tide_report_github_color_forks 8BE9FD yellow
     __tide_report_set_symbol_default "$scope" tide_report_github_color_watchers white yellow
     __tide_report_set_symbol_default "$scope" tide_report_github_color_issues FFB86C yellow
     __tide_report_set_symbol_default "$scope" tide_report_github_color_prs BD93F9 yellow
 
     # Weather / Moon unavailable + high-contrast Option A arrows
-    __tide_report_set_symbol_default "$scope" tide_report_weather_unavailable_text "🌦️…" "…" "..."
-    __tide_report_set_symbol_default "$scope" tide_report_moon_unavailable_text "🌙…" "…" "..."
+    __tide_report_set_symbol_default "$scope" tide_report_weather_unavailable_text "$weather_unavail" "🌦️…" "󰖐…" "…" "..."
+    __tide_report_set_symbol_default "$scope" tide_report_moon_unavailable_text "$moon_unavail" "🌙…" "…" "…" "..."
     __tide_report_set_if_missing "$scope" tide_report_weather_wind_color F1FA8C
 
     # Tide (Option A: high-contrast green High / warm orange Low vector arrows)
-    __tide_report_set_symbol_default "$scope" tide_report_tide_icon "🌊"
+    __tide_report_set_symbol_default "$scope" tide_report_tide_icon "$tide_icon" "🌊" "󰞍"
     __tide_report_set_symbol_default "$scope" tide_report_tide_symbol_high "$tide_high" "⇞" "󰁞" "▲" "⬆" "⬆️"
     __tide_report_set_symbol_default "$scope" tide_report_tide_symbol_low "$tide_low" "⇟" "󰁆" "▼" "⬇" "⬇️"
     __tide_report_set_if_missing "$scope" tide_report_tide_color_high 50FA7B
     __tide_report_set_if_missing "$scope" tide_report_tide_color_low FFB86C
-    __tide_report_set_symbol_default "$scope" tide_report_tide_unavailable_text "🌊…" "🌊..."
+    __tide_report_set_symbol_default "$scope" tide_report_tide_unavailable_text "$tide_unavail" "🌊…" "🌊..." "󰞍…"
 end
 
 function __tide_report_apply_defaults --description "Apply TideReport defaults for the requested variable scope" --argument-names scope default_color default_bg_color use_nf

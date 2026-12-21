@@ -11,7 +11,7 @@ function _tide_report_do_install --description "Install TideReport defaults and 
     set -l default_color $tide_time_color
     set -l default_bg_color $tide_time_bg_color
     ## --- Check for Dev Branch Install ---
-    ## Dev = TideReport entry has no @version (e.g. local path or MrBasa/TideReport without @v1).
+    ## Dev = TideReport entry has no @version (e.g. local path or MrBasa/TideReport without @v2).
     set -l _is_dev_install false
     if set -q _fisher_plugins
         for _p in $_fisher_plugins
@@ -24,21 +24,29 @@ function _tide_report_do_install --description "Install TideReport defaults and 
         end
     end
     if test "$_is_dev_install" = true
-        echo (set_color --bold bryellow)"WARNING: This is a development branch! Please install from a release tag:"(set_color normal)
-        echo "  fisher install MrBasa/TideReport"(set_color cyan --bold)"@v1"(set_color normal)
+        set -l cy (set_color --bold bryellow)
+        set -l cc (set_color cyan --bold)
+        set -l cn (set_color normal)
+        echo "$cy""WARNING: This is a development branch! Please install from a release tag:""$cn"
+        echo "  fisher install MrBasa/TideReport""$cc""@v2""$cn"
     end
 
-    echo (set_color --bold brwhite)"Installing TideReport v$_tide_report_version..."(set_color normal)
+    set -l cw_b (set_color --bold brwhite)
+    set -l cn (set_color normal)
+    echo "$cw_b""Installing TideReport v$_tide_report_version...""$cn"
 
     set -U tide_report_user_agent "tide-report/$_tide_report_version"
     set -l use_nf true
+    set -l init_theme hybrid
     if not _tide_report_has_nerd_font
         set use_nf false
+        set init_theme unicode
         set -l cy (set_color bryellow)
-        set -l cn (set_color normal)
-        echo "$cy""Note:$cn Nerd Font not detected — Nerd Fonts are preferred for richer icons, but TideReport has configured Unicode fallbacks and will work without one."
+        echo "$cy""Note:""$cn"" Nerd Font not detected — Nerd Fonts are preferred for richer icons, but TideReport has configured Unicode fallbacks and will work without one."
+    else if set -q tide_report_icon_theme; and contains -- "$tide_report_icon_theme" nerd unicode
+        set init_theme "$tide_report_icon_theme"
     end
-    __tide_report_apply_defaults U "$default_color" "$default_bg_color" "$use_nf"
+    __tide_report_apply_defaults U "$default_color" "$default_bg_color" "$init_theme"
 
     set -q tide_report_weather_units && set -U -e tide_report_weather_units
     set -q tide_report_tide_units && set -U -e tide_report_tide_units
@@ -99,7 +107,7 @@ function _tide_report_do_install --description "Install TideReport defaults and 
                 echo (set_color brwhite)"TideReport: added github (left), weather, moon (right). Run "(set_color cyan)"'tide reload'"(set_color brwhite)" if they don't appear."(set_color normal)
             end
         else
-            _tide_report_run_wizard "$default_color" "$default_bg_color"
+            _tide_report_run_wizard "$default_color" "$default_bg_color" "$context"
         end
     end
 

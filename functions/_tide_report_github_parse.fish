@@ -84,7 +84,7 @@ function __tide_report_render_github --description "Render GitHub segment from s
     set -q tide_report_github_icon_stars; or set -l tide_report_github_icon_stars "⭐"
     set -q tide_report_github_icon_forks; or set -l tide_report_github_icon_forks ""
     set -q tide_report_github_icon_watchers; or set -l tide_report_github_icon_watchers "👀"
-    set -q tide_report_github_icon_issues; or set -l tide_report_github_icon_issues ""
+    set -q tide_report_github_icon_issues; or set -l tide_report_github_icon_issues "󰃤"
     set -q tide_report_github_icon_prs; or set -l tide_report_github_icon_prs ""
     set -q tide_report_github_color_stars; or set -l tide_report_github_color_stars white
     set -q tide_report_github_color_forks; or set -l tide_report_github_color_forks 8BE9FD

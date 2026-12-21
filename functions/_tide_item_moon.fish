@@ -54,8 +54,28 @@ function __tide_report_parse_moon --description "Parse moon.json and print the c
     _tide_print_item moon $moon_emoji
 end
 
-## --- Map moon phase text to emoji ---
-function __tide_report_get_moon_emoji --description "Map a moon phase name to its emoji representation" --argument-names phase_text
+## --- Map moon phase text to emoji or Nerd Font icon based on tide_report_icon_theme ---
+function __tide_report_get_moon_emoji --description "Map a moon phase name to its emoji or Nerd Font glyph" --argument-names phase_text theme_override
+    set -l theme hybrid
+    if set -q theme_override[1]; and test -n "$theme_override"
+        set theme "$theme_override"
+    else if set -q tide_report_icon_theme; and test -n "$tide_report_icon_theme"
+        set theme "$tide_report_icon_theme"
+    end
+    if test "$theme" = nerd
+        switch "$phase_text"
+            case "New Moon"; echo ""
+            case "Waxing Crescent"; echo ""
+            case "First Quarter"; echo ""
+            case "Waxing Gibbous"; echo ""
+            case "Full Moon"; echo ""
+            case "Waning Gibbous"; echo ""
+            case "Last Quarter"; echo ""
+            case "Waning Crescent"; echo ""
+            case "*"; echo "󰋗"
+        end
+        return
+    end
     switch "$phase_text"
         case "New Moon"; echo "🌑"
         case "Waxing Crescent"; echo "🌒"

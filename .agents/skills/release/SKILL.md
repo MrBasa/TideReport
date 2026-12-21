@@ -35,15 +35,15 @@ Follow these steps whenever the user asks to release, publish, or cut a new vers
      gh release create vX.Y.Z --title "Version X.Y.Z - <short description>" --notes-file <notes.md>
      ```
    - Never leave a release with only the default changelog link.
-7. **Repoint the rolling `v1` tag** (so `fisher install MrBasa/TideReport@v1` installs the new release):
+7. **Repoint the rolling `v2` tag** (so `fisher install MrBasa/TideReport@v2` installs the new release; leave `v1` at `v1.7.0` for Fish 3.x users):
    ```fish
-   git tag -f v1 vX.Y.Z
-   git push origin v1 --force
+   git tag -f v2 vX.Y.Z
+   git push origin v2 --force
    ```
 
-## One-off `v1` repoint only
+## One-off `v2` repoint only
 
 ```fish
-git tag -f v1 <commit-or-version-tag>
-git push origin v1 --force
+git tag -f v2 <commit-or-version-tag>
+git push origin v2 --force
 ```

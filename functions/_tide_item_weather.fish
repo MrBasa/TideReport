@@ -176,8 +176,30 @@ function __tide_report_parse_weather --description "Parse normalized weather.jso
     _tide_print_item weather "$out"
 end
 
-## --- Map wttr.in weatherCode to emoji ---
-function __tide_report_get_weather_emoji --description "Map wttr.in weatherCode to a weather emoji" --argument-names code
+## --- Map wttr.in weatherCode to emoji or Nerd Font icon based on tide_report_icon_theme ---
+function __tide_report_get_weather_emoji --description "Map wttr.in weatherCode to a weather emoji or Nerd Font glyph" --argument-names code theme_override
+    set -l theme hybrid
+    if set -q theme_override[1]; and test -n "$theme_override"
+        set theme "$theme_override"
+    else if set -q tide_report_icon_theme; and test -n "$tide_report_icon_theme"
+        set theme "$tide_report_icon_theme"
+    end
+    if test "$theme" = nerd
+        switch "$code"
+            case 113; echo "󰖙" # Sunny / Clear
+            case 116; echo "󰖕" # Partly cloudy
+            case 119; echo "󰖐" # Cloudy
+            case 122; echo "󰖔" # Overcast
+            case 143 248 260; echo "󰖑" # Mist / Fog
+            case 176 263 266 293 296 299 302 353 356; echo "󰖗" # Light Rain / Drizzle / Showers
+            case 305 308 359; echo "󰖖" # Heavy Rain
+            case 179 182 185 281 284 311 314 317 320 323 326 329 332 335 350 362 365 368 371 374 377; echo "󰖘" # Sleet / Snow
+            case 227 230 338; echo "󰜗" # Heavy Snow / Blizzard
+            case 200 386 389 392 395; echo "󰙾" # Thunderstorm
+            case '*'; echo "󰋗" # Default
+        end
+        return
+    end
     switch "$code"
         case 113; echo "☀️" # Sunny / Clear
         case 116; echo "🌤️" # Partly cloudy
@@ -194,10 +216,16 @@ function __tide_report_get_weather_emoji --description "Map wttr.in weatherCode 
 end
 
 ## --- Map wttr.in wind direction to a vector arrow (direction wind is blowing TO) ---
-# Uses bold Material Design Nerd Font arrows when available, plain Unicode arrows otherwise.
-function __tide_report_get_wind_arrow --description "Convert wttr.in wind direction string to an arrow glyph" --argument-names direction
+# Uses bold Material Design Nerd Font arrows for hybrid/nerd themes, plain Unicode arrows for unicode.
+function __tide_report_get_wind_arrow --description "Convert wttr.in wind direction string to an arrow glyph" --argument-names direction theme_override
     set -l use_nf true
-    set -q tide_report_use_nerd_font; and test "$tide_report_use_nerd_font" = false; and set use_nf false
+    if set -q theme_override[1]; and test -n "$theme_override"
+        test "$theme_override" = unicode; and set use_nf false
+    else if set -q tide_report_icon_theme; and test "$tide_report_icon_theme" = unicode
+        set use_nf false
+    else if set -q tide_report_use_nerd_font; and test "$tide_report_use_nerd_font" = false
+        set use_nf false
+    end
     if $use_nf
         switch "$direction"
             case "N"; echo "󰁆" # from N -> to S

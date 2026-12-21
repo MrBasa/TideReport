@@ -1,4 +1,4 @@
-## Unit: Nerd Font detection, Unicode fallback defaults, and legacy migration.
+## Unit: Nerd Font detection, 3 icon themes (hybrid/nerd/unicode), and legacy migration.
 
 source (dirname (dirname (status filename)))/../helpers/setup.fish
 
@@ -13,39 +13,70 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     echo $status
 ) -eq 0
 
-@test "sync_default_symbols applies Nerd Font glyphs when available" (
-    set -e tide_report_github_icon tide_report_github_icon_forks tide_report_github_icon_issues tide_report_github_icon_prs tide_report_tide_symbol_high tide_report_tide_symbol_low
-    __tide_report_sync_default_symbols g true
-    test "$tide_report_github_icon" = ""
+@test "sync_default_symbols applies hybrid theme (default) with md-bug" (
+    set -e tide_report_icon_theme tide_report_github_icon tide_report_github_icon_stars tide_report_github_icon_forks tide_report_github_icon_watchers tide_report_github_icon_issues tide_report_github_icon_prs tide_report_github_icon_ci_pass tide_report_tide_icon tide_report_tide_symbol_high tide_report_tide_symbol_low
+    __tide_report_sync_default_symbols g hybrid
+    test "$tide_report_icon_theme" = hybrid
+    and test "$tide_report_use_nerd_font" = true
+    and test "$tide_report_github_icon" = ""
+    and test "$tide_report_github_icon_stars" = "⭐"
     and test "$tide_report_github_icon_forks" = ""
-    and test "$tide_report_github_icon_issues" = ""
+    and test "$tide_report_github_icon_issues" = "󰃤"
     and test "$tide_report_github_icon_prs" = ""
+    and test "$tide_report_github_icon_ci_pass" = "✅"
+    and test "$tide_report_tide_icon" = "🌊"
     and test "$tide_report_tide_symbol_high" = "󰁞"
     and test "$tide_report_tide_symbol_low" = "󰁆"
     echo $status
 ) -eq 0
 
-@test "sync_default_symbols applies Unicode fallbacks without Nerd Font" (
-    __tide_report_sync_default_symbols g false
-    test "$tide_report_github_icon" = "📦"
+@test "sync_default_symbols applies nerd vector theme across all modules" (
+    __tide_report_sync_default_symbols g nerd
+    test "$tide_report_icon_theme" = nerd
+    and test "$tide_report_use_nerd_font" = true
+    and test "$tide_report_github_icon" = ""
+    and test "$tide_report_github_icon_stars" = ""
+    and test "$tide_report_github_color_stars" = F1FA8C
+    and test "$tide_report_github_icon_watchers" = ""
+    and test "$tide_report_github_icon_issues" = "󰃤"
+    and test "$tide_report_github_icon_ci_pass" = ""
+    and test "$tide_report_github_icon_ci_fail" = ""
+    and test "$tide_report_github_icon_ci_pending" = ""
+    and test "$tide_report_tide_icon" = "󰞍"
+    and test (__tide_report_get_weather_emoji 113) = "󰖙"
+    and test (__tide_report_get_moon_emoji "Full Moon") = ""
+    echo $status
+) -eq 0
+
+@test "sync_default_symbols applies unicode fallback theme without Nerd Font" (
+    __tide_report_sync_default_symbols g unicode
+    test "$tide_report_icon_theme" = unicode
+    and test "$tide_report_use_nerd_font" = false
+    and test "$tide_report_github_icon" = "📦"
     and test "$tide_report_github_icon_forks" = "🔱"
     and test "$tide_report_github_icon_issues" = "🐛"
     and test "$tide_report_github_icon_prs" = "⇄"
+    and test "$tide_report_tide_icon" = "🌊"
     and test "$tide_report_tide_symbol_high" = "▲"
     and test "$tide_report_tide_symbol_low" = "▼"
+    and test (__tide_report_get_weather_emoji 113) = "☀️"
+    and test (__tide_report_get_moon_emoji "Full Moon") = "🌕"
+    and test (__tide_report_get_wind_arrow N) = "↓"
     echo $status
 ) -eq 0
 
 @test "sync_default_symbols migrates unmodified v1.x defaults and preserves custom user icons" (
     set -g tide_report_github_icon_stars "★"
     set -g tide_report_github_icon_forks "⑂"
+    set -g tide_report_github_icon_issues ""
     set -g tide_report_weather_unavailable_text "…"
     set -g tide_report_tide_symbol_high "⇞"
     set -g tide_report_tide_symbol_low "⇟"
     set -g tide_report_github_icon_watchers "👁custom"
-    __tide_report_sync_default_symbols g true
+    __tide_report_sync_default_symbols g hybrid
     test "$tide_report_github_icon_stars" = "⭐"
     and test "$tide_report_github_icon_forks" = ""
+    and test "$tide_report_github_icon_issues" = "󰃤"
     and test "$tide_report_weather_unavailable_text" = "🌦️…"
     and test "$tide_report_tide_symbol_high" = "󰁞"
     and test "$tide_report_tide_symbol_low" = "󰁆"

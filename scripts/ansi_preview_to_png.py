@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Render a single line of ANSI SGR terminal output directly to PNG via PangoCairo.
+"""Render single- or multi-line ANSI SGR terminal output directly to PNG via PangoCairo.
 
 Maintainer-only helper for scripts/generate_prompt_previews.fish. Uses Pango's
 HarfBuzz/Fontconfig font fallback so Nerd Font Powerline glyphs and full-color
-Unicode emojis render accurately in one pass with exact measured dimensions.
+Unicode emojis render accurately in one pass with optional rounded terminal frame.
 """
 
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
@@ -112,40 +113,98 @@ def _hex_to_rgb(hex_color: str) -> tuple[float, float, float]:
     return tuple(int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4))  # type: ignore[return-value]
 
 
+def _rounded_rect(ctx: cairo.Context, x: float, y: float, w: float, h: float, r: float) -> None:
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="File containing one ANSI line")
+    parser.add_argument("input", type=Path, help="File containing ANSI lines")
     parser.add_argument("output", type=Path, help="Output PNG path")
     parser.add_argument("--font", default="FiraCode Nerd Font Mono, Noto Color Emoji")
-    parser.add_argument("--font-size", type=int, default=16)
-    parser.add_argument("--bg", default="#000000")
-    parser.add_argument("--pad-x", type=int, default=8)
-    parser.add_argument("--pad-y", type=int, default=8)
+    parser.add_argument("--font-size", type=int, default=15)
+    parser.add_argument("--bg", default="#12151B")
+    parser.add_argument("--outer-bg", default="", help="Optional outer canvas background behind rounded frame")
+    parser.add_argument("--pad-x", type=int, default=18)
+    parser.add_argument("--pad-y", type=int, default=14)
+    parser.add_argument("--line-spacing", type=int, default=8)
+    parser.add_argument("--frame", action="store_true", help="Draw rounded dark terminal window frame")
+    parser.add_argument("--title", default="", help="Optional window title bar text (requires --frame)")
     args = parser.parse_args()
 
     canvas_bg = args.bg if args.bg.startswith("#") else f"#{args.bg}"
-    raw = args.input.read_text(encoding="utf-8", errors="replace").rstrip("\n")
-    markup = _ansi_to_pango_markup(raw, "#d0d0d0", canvas_bg)
+    raw_text = args.input.read_text(encoding="utf-8", errors="replace").rstrip("\n")
+    lines = raw_text.split("\n")
+    markup = "\n".join(_ansi_to_pango_markup(line, "#d8dee9", canvas_bg) for line in lines)
     font_desc = Pango.FontDescription(f"{args.font} {args.font_size}")
 
     probe = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1)
     probe_layout = PangoCairo.create_layout(cairo.Context(probe))
     probe_layout.set_font_description(font_desc)
+    probe_layout.set_spacing(args.line_spacing * Pango.SCALE)
     probe_layout.set_markup(markup)
     _, logical = probe_layout.get_pixel_extents()
 
-    width = max(1, logical.width + args.pad_x * 2)
-    height = max(1, logical.height + args.pad_y * 2)
+    header_h = 34 if args.frame else 0
+    margin = 1 if args.frame else 0
+    width = max(1, logical.width + args.pad_x * 2 + margin * 2)
+    height = max(1, logical.height + args.pad_y * 2 + header_h + margin * 2)
+    if args.frame:
+        width = max(width, 320)
+
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
     ctx = cairo.Context(surface)
-    ctx.set_source_rgb(*_hex_to_rgb(canvas_bg))
-    ctx.paint()
+
+    if args.frame:
+        # Transparent outer corners by default (looks great on both light & dark GitHub READMEs)
+        if args.outer_bg:
+            ctx.set_source_rgb(*_hex_to_rgb(args.outer_bg))
+            ctx.paint()
+        _rounded_rect(ctx, 0.5, 0.5, width - 1, height - 1, 11.0)
+        ctx.set_source_rgb(*_hex_to_rgb(canvas_bg))
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*_hex_to_rgb("#30363D"))
+        ctx.set_line_width(1.0)
+        ctx.stroke()
+
+        # Subtle title bar divider
+        ctx.move_to(1, header_h + 0.5)
+        ctx.line_to(width - 1, header_h + 0.5)
+        ctx.set_source_rgba(0.188, 0.212, 0.239, 0.65)
+        ctx.set_line_width(1.0)
+        ctx.stroke()
+
+        # Traffic-light dots
+        for idx, dot_hex in enumerate(("#FF5F56", "#FFBD2E", "#27C93F")):
+            ctx.arc(18 + idx * 18, header_h / 2 + 0.5, 5.2, 0, 2 * math.pi)
+            ctx.set_source_rgb(*_hex_to_rgb(dot_hex))
+            ctx.fill()
+
+        if args.title:
+            title_layout = PangoCairo.create_layout(ctx)
+            title_layout.set_font_description(Pango.FontDescription("Sans Bold 10"))
+            title_layout.set_markup(f'<span foreground="#8B949E">{escape(args.title)}</span>')
+            _, t_ext = title_layout.get_pixel_extents()
+            tx = max(76, (width - t_ext.width) / 2)
+            ty = (header_h - t_ext.height) / 2
+            ctx.move_to(tx, ty)
+            PangoCairo.show_layout(ctx, title_layout)
+    else:
+        ctx.set_source_rgb(*_hex_to_rgb(canvas_bg))
+        ctx.paint()
 
     layout = PangoCairo.create_layout(ctx)
     layout.set_font_description(font_desc)
+    layout.set_spacing(args.line_spacing * Pango.SCALE)
     layout.set_markup(markup)
-    ctx.move_to(args.pad_x - logical.x, args.pad_y - logical.y)
+    ctx.move_to(args.pad_x + margin - logical.x, header_h + args.pad_y + margin - logical.y)
     PangoCairo.show_layout(ctx, layout)
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
     surface.write_to_png(str(args.output))
     return 0
