@@ -1,17 +1,17 @@
 #!/usr/bin/env fish
-## Generate moon phase reference fixture from canonical SunCalc equations.
+## Generate moon phase reference fixture from high-precision Jean Meeus equations.
 ##
-## Historical note: this script previously fetched wttr.in. That source is intentionally
-## retired for test fixtures because of flaky availability and provider discrepancies.
+## Historical note: this script previously fetched wttr.in and later used SunCalc.
+## It now generates an independent high-precision Meeus Ch. 25/47/48 reference.
 ##
 ## Usage: fish scripts/fetch_moon_phase_fixture.fish
-## Output: test/fixtures/moon/suncalc_reference.json
+## Output: test/fixtures/moon/meeus_reference.json
 
 set -l script_dir (status dirname)
-set -l generator "$script_dir/generate_moon_suncalc_fixture.mjs"
+set -l generator "$script_dir/generate_moon_meeus_fixture.mjs"
 
 if not command -sq node
-    echo "fetch_moon_phase_fixture.fish: node is required to generate the SunCalc fixture" >&2
+    echo "fetch_moon_phase_fixture.fish: node is required to generate the Meeus fixture" >&2
     exit 1
 end
 

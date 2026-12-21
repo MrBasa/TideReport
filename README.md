@@ -29,7 +29,7 @@ Displays current weather via **Open-Meteo** (default, no API key) or **wttr.in**
 ![Weather formats in Metric and US units](docs/assets/prompt-previews/weather-formats.png)
 
 ### Moon (`moon`) & Tide (`tide`)
-`moon` computes lunar phase offline using a pure-Fish SunCalc model (no network, `curl`, or `jq` needed). `tide` shows the next high or low tide and water level from NOAA (US stations).
+`moon` computes lunar phase offline using a pure-Fish Meeus ecliptic model (no network, `curl`, or `jq` needed). `tide` shows the next high or low tide and water level from NOAA (US stations).
 
 ![Moon phases and NOAA tide predictions](docs/assets/prompt-previews/moon-and-tide.png)
 
@@ -260,7 +260,7 @@ env RUN_SLOW_TESTS=1 fish --no-config scripts/run_tests_isolated.fish
 env RUN_NETWORK_TESTS=1 fish --no-config scripts/run_tests_isolated.fish
 # Regenerate README showcase PNGs (requires Python 3 + PangoCairo + pycairo + Nerd Font + Noto Color Emoji):
 fish scripts/generate_prompt_previews.fish
-# Regenerate SunCalc moon fixture:
+# Regenerate Meeus moon fixture:
 fish scripts/fetch_moon_phase_fixture.fish
 # Optional pre-push hook:
 cp scripts/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
@@ -272,7 +272,7 @@ cp scripts/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 
 - [Jorge Bucaran](https://github.com/jorgebucaran) & [Ilan Cosman](https://github.com/IlanCosman) for [Fisher](https://github.com/jorgebucaran/fisher) and [Tide](https://github.com/IlanCosman/tide).
 - [Open-Meteo](https://open-meteo.com/), [wttr.in](https://github.com/chubin/wttr.in), and [NOAA](https://www.noaa.gov/) for open weather and tide data.
-- [SunCalc](https://github.com/mourner/suncalc) by Vladimir Agafonkin for the local offline lunar model equations.
+- Jean Meeus, *Astronomical Algorithms* (2nd ed.), for the local offline lunar ephemeris equations.
 - _Moby Dick_, and the sweet air of the ocean breeze.
 
 <details>

@@ -1,0 +1,902 @@
+{
+  "source": "U.S. Naval Observatory (USNO) Astronomical Applications API",
+  "endpoint": "https://aa.usno.navy.mil/api/moon/phases/year?year=YYYY",
+  "apiversion": "4.0.1",
+  "years": [
+    2025,
+    2026,
+    2027
+  ],
+  "timezone": "UT",
+  "notes": "Official USNO primary moon phases (New Moon, First Quarter, Full Moon, Last Quarter) in Universal Time.",
+  "phases": [
+    {
+      "utc": "2025-01-06T23:56Z",
+      "unix": 1736207760,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-01-13T22:27Z",
+      "unix": 1736807220,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-01-21T20:31Z",
+      "unix": 1737491460,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-01-29T12:36Z",
+      "unix": 1738154160,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-02-05T08:02Z",
+      "unix": 1738742520,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-02-12T13:53Z",
+      "unix": 1739368380,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-02-20T17:32Z",
+      "unix": 1740072720,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-02-28T00:45Z",
+      "unix": 1740703500,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-03-06T16:31Z",
+      "unix": 1741278660,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-03-14T06:55Z",
+      "unix": 1741935300,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-03-22T11:29Z",
+      "unix": 1742642940,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-03-29T10:58Z",
+      "unix": 1743245880,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-04-05T02:15Z",
+      "unix": 1743819300,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-04-13T00:22Z",
+      "unix": 1744503720,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-04-21T01:35Z",
+      "unix": 1745199300,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-04-27T19:31Z",
+      "unix": 1745782260,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-05-04T13:52Z",
+      "unix": 1746366720,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-05-12T16:56Z",
+      "unix": 1747068960,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-05-20T11:59Z",
+      "unix": 1747742340,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-05-27T03:02Z",
+      "unix": 1748314920,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-06-03T03:41Z",
+      "unix": 1748922060,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-06-11T07:44Z",
+      "unix": 1749627840,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-06-18T19:19Z",
+      "unix": 1750274340,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-06-25T10:31Z",
+      "unix": 1750847460,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-07-02T19:30Z",
+      "unix": 1751484600,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-07-10T20:37Z",
+      "unix": 1752179820,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-07-18T00:38Z",
+      "unix": 1752799080,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-07-24T19:11Z",
+      "unix": 1753384260,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-08-01T12:41Z",
+      "unix": 1754052060,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-08-09T07:55Z",
+      "unix": 1754726100,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-08-16T05:12Z",
+      "unix": 1755321120,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-08-23T06:06Z",
+      "unix": 1755929160,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-08-31T06:25Z",
+      "unix": 1756621500,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-09-07T18:09Z",
+      "unix": 1757268540,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-09-14T10:33Z",
+      "unix": 1757845980,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-09-21T19:54Z",
+      "unix": 1758484440,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-09-29T23:54Z",
+      "unix": 1759190040,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-10-07T03:47Z",
+      "unix": 1759808820,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-10-13T18:13Z",
+      "unix": 1760379180,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-10-21T12:25Z",
+      "unix": 1761049500,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-10-29T16:21Z",
+      "unix": 1761754860,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-11-05T13:19Z",
+      "unix": 1762348740,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-11-12T05:28Z",
+      "unix": 1762925280,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-11-20T06:47Z",
+      "unix": 1763621220,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-11-28T06:59Z",
+      "unix": 1764313140,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2025-12-04T23:14Z",
+      "unix": 1764890040,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2025-12-11T20:52Z",
+      "unix": 1765486320,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2025-12-20T01:43Z",
+      "unix": 1766194980,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2025-12-27T19:10Z",
+      "unix": 1766862600,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-01-03T10:03Z",
+      "unix": 1767434580,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-01-10T15:48Z",
+      "unix": 1768060080,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-01-18T19:52Z",
+      "unix": 1768765920,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-01-26T04:47Z",
+      "unix": 1769402820,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-02-01T22:09Z",
+      "unix": 1769983740,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-02-09T12:43Z",
+      "unix": 1770640980,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-02-17T12:01Z",
+      "unix": 1771329660,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-02-24T12:27Z",
+      "unix": 1771936020,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-03-03T11:38Z",
+      "unix": 1772537880,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-03-11T09:38Z",
+      "unix": 1773221880,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-03-19T01:23Z",
+      "unix": 1773883380,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-03-25T19:18Z",
+      "unix": 1774466280,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-04-02T02:12Z",
+      "unix": 1775095920,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-04-10T04:51Z",
+      "unix": 1775796660,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-04-17T11:52Z",
+      "unix": 1776426720,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-04-24T02:32Z",
+      "unix": 1776997920,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-05-01T17:23Z",
+      "unix": 1777656180,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-05-09T21:10Z",
+      "unix": 1778361000,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-05-16T20:01Z",
+      "unix": 1778961660,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-05-23T11:11Z",
+      "unix": 1779534660,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-05-31T08:45Z",
+      "unix": 1780217100,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-06-08T10:00Z",
+      "unix": 1780912800,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-06-15T02:54Z",
+      "unix": 1781492040,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-06-21T21:55Z",
+      "unix": 1782078900,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-06-29T23:56Z",
+      "unix": 1782777360,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-07-07T19:29Z",
+      "unix": 1783452540,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-07-14T09:43Z",
+      "unix": 1784022180,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-07-21T11:05Z",
+      "unix": 1784631900,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-07-29T14:36Z",
+      "unix": 1785335760,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-08-06T02:21Z",
+      "unix": 1785982860,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-08-12T17:37Z",
+      "unix": 1786556220,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-08-20T02:46Z",
+      "unix": 1787193960,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-08-28T04:18Z",
+      "unix": 1787890680,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-09-04T07:51Z",
+      "unix": 1788508260,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-09-11T03:27Z",
+      "unix": 1789097220,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-09-18T20:44Z",
+      "unix": 1789764240,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-09-26T16:49Z",
+      "unix": 1790441340,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-10-03T13:25Z",
+      "unix": 1791033900,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-10-10T15:50Z",
+      "unix": 1791647400,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-10-18T16:12Z",
+      "unix": 1792339920,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-10-26T04:12Z",
+      "unix": 1792987920,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-11-01T20:28Z",
+      "unix": 1793564880,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-11-09T07:02Z",
+      "unix": 1794207720,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-11-17T11:48Z",
+      "unix": 1794916080,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-11-24T14:53Z",
+      "unix": 1795531980,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-12-01T06:08Z",
+      "unix": 1796105280,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2026-12-09T00:52Z",
+      "unix": 1796777520,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2026-12-17T05:42Z",
+      "unix": 1797486120,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2026-12-24T01:28Z",
+      "unix": 1798075680,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2026-12-30T18:59Z",
+      "unix": 1798657140,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-01-07T20:24Z",
+      "unix": 1799353440,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-01-15T20:34Z",
+      "unix": 1800045240,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-01-22T12:17Z",
+      "unix": 1800620220,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-01-29T10:55Z",
+      "unix": 1801220100,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-02-06T15:56Z",
+      "unix": 1801929360,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-02-14T07:58Z",
+      "unix": 1802591880,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-02-20T23:23Z",
+      "unix": 1803165780,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-02-28T05:16Z",
+      "unix": 1803791760,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-03-08T09:29Z",
+      "unix": 1804498140,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-03-15T16:25Z",
+      "unix": 1805127900,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-03-22T10:44Z",
+      "unix": 1805712240,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-03-30T00:54Z",
+      "unix": 1806368040,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-04-06T23:51Z",
+      "unix": 1807055460,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-04-13T22:56Z",
+      "unix": 1807656960,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-04-20T22:27Z",
+      "unix": 1808260020,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-04-28T20:18Z",
+      "unix": 1808943480,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-05-06T10:58Z",
+      "unix": 1809601080,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-05-13T04:44Z",
+      "unix": 1810183440,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-05-20T10:59Z",
+      "unix": 1810810740,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-05-28T13:58Z",
+      "unix": 1811512680,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-06-04T19:40Z",
+      "unix": 1812138000,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-06-11T10:56Z",
+      "unix": 1812711360,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-06-19T00:44Z",
+      "unix": 1813365840,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-06-27T04:54Z",
+      "unix": 1814072040,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-07-04T03:02Z",
+      "unix": 1814670120,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-07-10T18:39Z",
+      "unix": 1815244740,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-07-18T15:45Z",
+      "unix": 1815925500,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-07-26T16:55Z",
+      "unix": 1816620900,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-08-02T10:05Z",
+      "unix": 1817201100,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-08-09T04:54Z",
+      "unix": 1817787240,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-08-17T07:29Z",
+      "unix": 1818487740,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-08-25T02:27Z",
+      "unix": 1819160820,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-08-31T17:41Z",
+      "unix": 1819734060,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-09-07T18:31Z",
+      "unix": 1820341860,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-09-15T23:03Z",
+      "unix": 1821049380,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-09-23T10:20Z",
+      "unix": 1821694800,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-09-30T02:36Z",
+      "unix": 1822271760,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-10-07T11:47Z",
+      "unix": 1822909620,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-10-15T13:47Z",
+      "unix": 1823608020,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-10-22T17:29Z",
+      "unix": 1824226140,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-10-29T13:36Z",
+      "unix": 1824816960,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-11-06T08:00Z",
+      "unix": 1825488000,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-11-14T03:26Z",
+      "unix": 1826162760,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-11-21T00:48Z",
+      "unix": 1826758080,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-11-28T03:24Z",
+      "unix": 1827372240,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    },
+    {
+      "utc": "2027-12-06T05:22Z",
+      "unix": 1828070520,
+      "phase": "First Quarter",
+      "expected_fraction": 0.25
+    },
+    {
+      "utc": "2027-12-13T16:09Z",
+      "unix": 1828714140,
+      "phase": "Full Moon",
+      "expected_fraction": 0.5
+    },
+    {
+      "utc": "2027-12-20T09:11Z",
+      "unix": 1829293860,
+      "phase": "Last Quarter",
+      "expected_fraction": 0.75
+    },
+    {
+      "utc": "2027-12-27T20:12Z",
+      "unix": 1829938320,
+      "phase": "New Moon",
+      "expected_fraction": 0.0
+    }
+  ]
+}

@@ -4,9 +4,17 @@
 ##   { "phase": "Full Moon" }
 ## Phase names are chosen to match __tide_report_get_moon_emoji.
 
-## Map phase fraction [0,1) to phase name (bucket 0–7). Used by __tide_report_moon_phase_from_unix.
+## Map phase fraction [0,1) to phase name using centered 8-phase buckets (0–7).
+## Primary phases are centered on 0.00 (New), 0.25 (First Quarter), 0.50 (Full),
+## and 0.75 (Last Quarter), each spanning ±1/16 (±0.0625) of a lunation.
 function __tide_report_moon_phase_name_from_fraction --description "Map phase fraction to phase name" --argument-names phase_fraction
-    set -l bucket (math "floor($phase_fraction * 8)")
+    if test -z "$phase_fraction"
+        return 1
+    end
+    set -l bucket (math "(floor(($phase_fraction) * 8 + 0.5) % 8 + 8) % 8" 2>/dev/null)
+    if test $status -ne 0; or test -z "$bucket"
+        return 1
+    end
     switch $bucket
         case 0
             echo "New Moon"
@@ -22,8 +30,10 @@ function __tide_report_moon_phase_name_from_fraction --description "Map phase fr
             echo "Waning Gibbous"
         case 6
             echo "Last Quarter"
-        case 7 '*'
+        case 7
             echo "Waning Crescent"
+        case '*'
+            return 1
     end
 end
 

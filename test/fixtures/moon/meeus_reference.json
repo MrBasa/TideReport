@@ -1,0 +1,3725 @@
+{
+  "source": "Jean Meeus, Astronomical Algorithms (2nd ed.), Ch. 25, 47 (27 lon / 10 lat terms), 48",
+  "generated_at_utc": "2026-12-21T19:44:45.042Z",
+  "cadence_hours": 6,
+  "timezone": "UTC",
+  "notes": "Independent high-precision astronomical reference (~0.01 deg / <1 min). Centered 8-phase buckets.",
+  "samples": [
+    {
+      "unix": 1735689600,
+      "phase_fraction": 0.036368183,
+      "illumination": 1.464748,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1735711200,
+      "phase_fraction": 0.045016108,
+      "illumination": 2.144749,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1735732800,
+      "phase_fraction": 0.053699047,
+      "illumination": 2.969772,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1735754400,
+      "phase_fraction": 0.062414952,
+      "illumination": 3.939003,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1735776000,
+      "phase_fraction": 0.071161755,
+      "illumination": 5.051024,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735797600,
+      "phase_fraction": 0.079937398,
+      "illumination": 6.303808,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735819200,
+      "phase_fraction": 0.088739854,
+      "illumination": 7.694718,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735840800,
+      "phase_fraction": 0.097567154,
+      "illumination": 9.220513,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735862400,
+      "phase_fraction": 0.106417407,
+      "illumination": 10.877358,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735884000,
+      "phase_fraction": 0.115288818,
+      "illumination": 12.660838,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735905600,
+      "phase_fraction": 0.12417971,
+      "illumination": 14.565983,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735927200,
+      "phase_fraction": 0.133088535,
+      "illumination": 16.587286,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735948800,
+      "phase_fraction": 0.142013885,
+      "illumination": 18.718736,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735970400,
+      "phase_fraction": 0.150954496,
+      "illumination": 20.953847,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1735992000,
+      "phase_fraction": 0.159909258,
+      "illumination": 23.285687,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1736013600,
+      "phase_fraction": 0.168877206,
+      "illumination": 25.706919,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1736035200,
+      "phase_fraction": 0.177857523,
+      "illumination": 28.20983,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1736056800,
+      "phase_fraction": 0.186849523,
+      "illumination": 30.786367,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1736078400,
+      "phase_fraction": 0.195852645,
+      "illumination": 33.428178,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736100000,
+      "phase_fraction": 0.20486643,
+      "illumination": 36.126637,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736121600,
+      "phase_fraction": 0.213890508,
+      "illumination": 38.872887,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736143200,
+      "phase_fraction": 0.222924569,
+      "illumination": 41.657868,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736164800,
+      "phase_fraction": 0.231968345,
+      "illumination": 44.472354,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736186400,
+      "phase_fraction": 0.241021576,
+      "illumination": 47.306982,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736208000,
+      "phase_fraction": 0.250083985,
+      "illumination": 50.152285,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736229600,
+      "phase_fraction": 0.259155255,
+      "illumination": 52.998725,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736251200,
+      "phase_fraction": 0.26823499,
+      "illumination": 55.836725,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736272800,
+      "phase_fraction": 0.277322698,
+      "illumination": 58.656704,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736294400,
+      "phase_fraction": 0.286417761,
+      "illumination": 61.44911,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736316000,
+      "phase_fraction": 0.295519409,
+      "illumination": 64.204455,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736337600,
+      "phase_fraction": 0.304626707,
+      "illumination": 66.913357,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1736359200,
+      "phase_fraction": 0.313738529,
+      "illumination": 69.566577,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736380800,
+      "phase_fraction": 0.322853551,
+      "illumination": 72.155058,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736402400,
+      "phase_fraction": 0.331970241,
+      "illumination": 74.669975,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736424000,
+      "phase_fraction": 0.341086853,
+      "illumination": 77.102773,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736445600,
+      "phase_fraction": 0.350201426,
+      "illumination": 79.445216,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736467200,
+      "phase_fraction": 0.359311793,
+      "illumination": 81.689433,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736488800,
+      "phase_fraction": 0.368415587,
+      "illumination": 83.827964,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736510400,
+      "phase_fraction": 0.377510255,
+      "illumination": 85.853803,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736532000,
+      "phase_fraction": 0.386593077,
+      "illumination": 87.760444,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736553600,
+      "phase_fraction": 0.395661192,
+      "illumination": 89.541919,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736575200,
+      "phase_fraction": 0.404711615,
+      "illumination": 91.192836,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736596800,
+      "phase_fraction": 0.413741273,
+      "illumination": 92.708411,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736618400,
+      "phase_fraction": 0.422747031,
+      "illumination": 94.084495,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736640000,
+      "phase_fraction": 0.43172573,
+      "illumination": 95.317594,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1736661600,
+      "phase_fraction": 0.440674211,
+      "illumination": 96.404888,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736683200,
+      "phase_fraction": 0.449589362,
+      "illumination": 97.344233,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736704800,
+      "phase_fraction": 0.458468139,
+      "illumination": 98.134167,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736726400,
+      "phase_fraction": 0.467307608,
+      "illumination": 98.7739,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736748000,
+      "phase_fraction": 0.476104975,
+      "illumination": 99.263303,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736769600,
+      "phase_fraction": 0.484857612,
+      "illumination": 99.602886,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736791200,
+      "phase_fraction": 0.493563092,
+      "illumination": 99.793774,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736812800,
+      "phase_fraction": 0.502219207,
+      "illumination": 99.837675,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736834400,
+      "phase_fraction": 0.510823996,
+      "illumination": 99.736842,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736856000,
+      "phase_fraction": 0.51937576,
+      "illumination": 99.49403,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736877600,
+      "phase_fraction": 0.52787308,
+      "illumination": 99.112458,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736899200,
+      "phase_fraction": 0.536314831,
+      "illumination": 98.595756,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736920800,
+      "phase_fraction": 0.544700188,
+      "illumination": 97.947919,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736942400,
+      "phase_fraction": 0.553028635,
+      "illumination": 97.173262,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736964000,
+      "phase_fraction": 0.561299964,
+      "illumination": 96.276366,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1736985600,
+      "phase_fraction": 0.569514279,
+      "illumination": 95.262032,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737007200,
+      "phase_fraction": 0.577671992,
+      "illumination": 94.135238,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737028800,
+      "phase_fraction": 0.585773814,
+      "illumination": 92.901093,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737050400,
+      "phase_fraction": 0.593820753,
+      "illumination": 91.564798,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737072000,
+      "phase_fraction": 0.601814099,
+      "illumination": 90.131608,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737093600,
+      "phase_fraction": 0.609755416,
+      "illumination": 88.606796,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737115200,
+      "phase_fraction": 0.617646529,
+      "illumination": 86.995628,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737136800,
+      "phase_fraction": 0.625489509,
+      "illumination": 85.303334,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737158400,
+      "phase_fraction": 0.63328666,
+      "illumination": 83.535085,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737180000,
+      "phase_fraction": 0.641040501,
+      "illumination": 81.695978,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737201600,
+      "phase_fraction": 0.648753754,
+      "illumination": 79.791021,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737223200,
+      "phase_fraction": 0.656429325,
+      "illumination": 77.825123,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737244800,
+      "phase_fraction": 0.664070291,
+      "illumination": 75.803085,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737266400,
+      "phase_fraction": 0.671679882,
+      "illumination": 73.729602,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737288000,
+      "phase_fraction": 0.679261467,
+      "illumination": 71.609258,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737309600,
+      "phase_fraction": 0.686818537,
+      "illumination": 69.446534,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1737331200,
+      "phase_fraction": 0.694354691,
+      "illumination": 67.24581,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737352800,
+      "phase_fraction": 0.701873621,
+      "illumination": 65.011375,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737374400,
+      "phase_fraction": 0.7093791,
+      "illumination": 62.747438,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737396000,
+      "phase_fraction": 0.716874962,
+      "illumination": 60.458142,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737417600,
+      "phase_fraction": 0.724365093,
+      "illumination": 58.147572,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737439200,
+      "phase_fraction": 0.731853414,
+      "illumination": 55.819779,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737460800,
+      "phase_fraction": 0.73934387,
+      "illumination": 53.478791,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737482400,
+      "phase_fraction": 0.746840414,
+      "illumination": 51.128633,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737504000,
+      "phase_fraction": 0.754346992,
+      "illumination": 48.773346,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737525600,
+      "phase_fraction": 0.761867531,
+      "illumination": 46.417003,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737547200,
+      "phase_fraction": 0.769405923,
+      "illumination": 44.063731,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737568800,
+      "phase_fraction": 0.776966008,
+      "illumination": 41.717729,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737590400,
+      "phase_fraction": 0.784551564,
+      "illumination": 39.383285,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737612000,
+      "phase_fraction": 0.792166283,
+      "illumination": 37.064798,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737633600,
+      "phase_fraction": 0.799813762,
+      "illumination": 34.766788,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737655200,
+      "phase_fraction": 0.807497481,
+      "illumination": 32.493919,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1737676800,
+      "phase_fraction": 0.815220787,
+      "illumination": 30.251007,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737698400,
+      "phase_fraction": 0.822986874,
+      "illumination": 28.043035,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737720000,
+      "phase_fraction": 0.830798768,
+      "illumination": 25.875162,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737741600,
+      "phase_fraction": 0.838659302,
+      "illumination": 23.752726,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737763200,
+      "phase_fraction": 0.846571104,
+      "illumination": 21.681254,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737784800,
+      "phase_fraction": 0.854536573,
+      "illumination": 19.666454,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737806400,
+      "phase_fraction": 0.862557863,
+      "illumination": 17.714212,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737828000,
+      "phase_fraction": 0.870636864,
+      "illumination": 15.830585,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737849600,
+      "phase_fraction": 0.878775183,
+      "illumination": 14.021784,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737871200,
+      "phase_fraction": 0.886974134,
+      "illumination": 12.294151,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737892800,
+      "phase_fraction": 0.895234716,
+      "illumination": 10.654136,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737914400,
+      "phase_fraction": 0.903557606,
+      "illumination": 9.108267,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737936000,
+      "phase_fraction": 0.911943148,
+      "illumination": 7.663103,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737957600,
+      "phase_fraction": 0.920391345,
+      "illumination": 6.325198,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1737979200,
+      "phase_fraction": 0.928901852,
+      "illumination": 5.101047,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1738000800,
+      "phase_fraction": 0.937473981,
+      "illumination": 3.997031,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1738022400,
+      "phase_fraction": 0.946106696,
+      "illumination": 3.019355,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738044000,
+      "phase_fraction": 0.954798625,
+      "illumination": 2.173983,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738065600,
+      "phase_fraction": 0.963548063,
+      "illumination": 1.466573,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738087200,
+      "phase_fraction": 0.972352994,
+      "illumination": 0.902404,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738108800,
+      "phase_fraction": 0.981211099,
+      "illumination": 0.486304,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738130400,
+      "phase_fraction": 0.990119785,
+      "illumination": 0.222584,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738152000,
+      "phase_fraction": 0.999076204,
+      "illumination": 0.114966,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738173600,
+      "phase_fraction": 0.008077283,
+      "illumination": 0.166523,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738195200,
+      "phase_fraction": 0.017119752,
+      "illumination": 0.379617,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738216800,
+      "phase_fraction": 0.026200182,
+      "illumination": 0.755848,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738238400,
+      "phase_fraction": 0.035315014,
+      "illumination": 1.296014,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738260000,
+      "phase_fraction": 0.044460597,
+      "illumination": 2.000073,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738281600,
+      "phase_fraction": 0.053633225,
+      "illumination": 2.867125,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1738303200,
+      "phase_fraction": 0.062829174,
+      "illumination": 3.895397,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738324800,
+      "phase_fraction": 0.072044735,
+      "illumination": 5.082243,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738346400,
+      "phase_fraction": 0.081276252,
+      "illumination": 6.42416,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738368000,
+      "phase_fraction": 0.090520151,
+      "illumination": 7.916807,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738389600,
+      "phase_fraction": 0.099772973,
+      "illumination": 9.555039,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738411200,
+      "phase_fraction": 0.109031399,
+      "illumination": 11.332955,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738432800,
+      "phase_fraction": 0.118292273,
+      "illumination": 13.243948,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738454400,
+      "phase_fraction": 0.127552621,
+      "illumination": 15.280763,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738476000,
+      "phase_fraction": 0.136809666,
+      "illumination": 17.435566,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738497600,
+      "phase_fraction": 0.146060839,
+      "illumination": 19.70001,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738519200,
+      "phase_fraction": 0.155303785,
+      "illumination": 22.065309,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738540800,
+      "phase_fraction": 0.164536364,
+      "illumination": 24.522308,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738562400,
+      "phase_fraction": 0.173756646,
+      "illumination": 27.061557,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738584000,
+      "phase_fraction": 0.182962908,
+      "illumination": 29.673378,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1738605600,
+      "phase_fraction": 0.19215362,
+      "illumination": 32.347931,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738627200,
+      "phase_fraction": 0.201327434,
+      "illumination": 35.075281,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738648800,
+      "phase_fraction": 0.210483163,
+      "illumination": 37.845447,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738670400,
+      "phase_fraction": 0.21961977,
+      "illumination": 40.648463,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738692000,
+      "phase_fraction": 0.228736338,
+      "illumination": 43.474419,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738713600,
+      "phase_fraction": 0.237832057,
+      "illumination": 46.313506,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738735200,
+      "phase_fraction": 0.246906199,
+      "illumination": 49.156056,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738756800,
+      "phase_fraction": 0.255958095,
+      "illumination": 51.992567,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738778400,
+      "phase_fraction": 0.264987119,
+      "illumination": 54.813741,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738800000,
+      "phase_fraction": 0.273992666,
+      "illumination": 57.610504,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738821600,
+      "phase_fraction": 0.282974135,
+      "illumination": 60.374033,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738843200,
+      "phase_fraction": 0.291930918,
+      "illumination": 63.095774,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738864800,
+      "phase_fraction": 0.300862379,
+      "illumination": 65.767461,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738886400,
+      "phase_fraction": 0.309767855,
+      "illumination": 68.381138,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1738908000,
+      "phase_fraction": 0.318646639,
+      "illumination": 70.929171,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1738929600,
+      "phase_fraction": 0.327497983,
+      "illumination": 73.404268,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1738951200,
+      "phase_fraction": 0.336321091,
+      "illumination": 75.799493,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1738972800,
+      "phase_fraction": 0.345115126,
+      "illumination": 78.108282,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1738994400,
+      "phase_fraction": 0.353879209,
+      "illumination": 80.324459,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739016000,
+      "phase_fraction": 0.362612424,
+      "illumination": 82.442246,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739037600,
+      "phase_fraction": 0.37131383,
+      "illumination": 84.456282,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739059200,
+      "phase_fraction": 0.379982466,
+      "illumination": 86.36163,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739080800,
+      "phase_fraction": 0.388617366,
+      "illumination": 88.153791,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739102400,
+      "phase_fraction": 0.397217563,
+      "illumination": 89.828711,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739124000,
+      "phase_fraction": 0.405782109,
+      "illumination": 91.382788,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739145600,
+      "phase_fraction": 0.414310082,
+      "illumination": 92.812879,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739167200,
+      "phase_fraction": 0.422800599,
+      "illumination": 94.116298,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739188800,
+      "phase_fraction": 0.43125283,
+      "illumination": 95.290822,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1739210400,
+      "phase_fraction": 0.439666008,
+      "illumination": 96.334685,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739232000,
+      "phase_fraction": 0.448039442,
+      "illumination": 97.246574,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739253600,
+      "phase_fraction": 0.456372524,
+      "illumination": 98.02562,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739275200,
+      "phase_fraction": 0.464664743,
+      "illumination": 98.671389,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739296800,
+      "phase_fraction": 0.472915691,
+      "illumination": 99.183872,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739318400,
+      "phase_fraction": 0.481125073,
+      "illumination": 99.563464,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739340000,
+      "phase_fraction": 0.489292714,
+      "illumination": 99.810954,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739361600,
+      "phase_fraction": 0.497418566,
+      "illumination": 99.927501,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739383200,
+      "phase_fraction": 0.505502714,
+      "illumination": 99.914616,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739404800,
+      "phase_fraction": 0.513545384,
+      "illumination": 99.774138,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739426400,
+      "phase_fraction": 0.521546942,
+      "illumination": 99.508213,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739448000,
+      "phase_fraction": 0.529507907,
+      "illumination": 99.119266,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739469600,
+      "phase_fraction": 0.537428947,
+      "illumination": 98.609979,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739491200,
+      "phase_fraction": 0.545310888,
+      "illumination": 97.983264,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739512800,
+      "phase_fraction": 0.553154714,
+      "illumination": 97.242236,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739534400,
+      "phase_fraction": 0.560961569,
+      "illumination": 96.390188,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1739556000,
+      "phase_fraction": 0.568732761,
+      "illumination": 95.430565,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739577600,
+      "phase_fraction": 0.576469761,
+      "illumination": 94.36694,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739599200,
+      "phase_fraction": 0.584174204,
+      "illumination": 93.202987,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739620800,
+      "phase_fraction": 0.591847887,
+      "illumination": 91.942464,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739642400,
+      "phase_fraction": 0.599492769,
+      "illumination": 90.589187,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739664000,
+      "phase_fraction": 0.60711097,
+      "illumination": 89.147011,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739685600,
+      "phase_fraction": 0.614704761,
+      "illumination": 87.619818,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739707200,
+      "phase_fraction": 0.62227657,
+      "illumination": 86.011493,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739728800,
+      "phase_fraction": 0.629828965,
+      "illumination": 84.325924,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739750400,
+      "phase_fraction": 0.637364658,
+      "illumination": 82.566979,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739772000,
+      "phase_fraction": 0.644886491,
+      "illumination": 80.738511,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739793600,
+      "phase_fraction": 0.652397429,
+      "illumination": 78.844344,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739815200,
+      "phase_fraction": 0.659900553,
+      "illumination": 76.88828,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739836800,
+      "phase_fraction": 0.667399051,
+      "illumination": 74.874093,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739858400,
+      "phase_fraction": 0.674896202,
+      "illumination": 72.805537,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739880000,
+      "phase_fraction": 0.682395372,
+      "illumination": 70.686352,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1739901600,
+      "phase_fraction": 0.6899,
+      "illumination": 68.520272,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1739923200,
+      "phase_fraction": 0.697413585,
+      "illumination": 66.311035,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1739944800,
+      "phase_fraction": 0.704939677,
+      "illumination": 64.062399,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1739966400,
+      "phase_fraction": 0.712481862,
+      "illumination": 61.778152,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1739988000,
+      "phase_fraction": 0.720043752,
+      "illumination": 59.462131,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740009600,
+      "phase_fraction": 0.727628972,
+      "illumination": 57.118241,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740031200,
+      "phase_fraction": 0.735241145,
+      "illumination": 54.750469,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740052800,
+      "phase_fraction": 0.742883882,
+      "illumination": 52.362907,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740074400,
+      "phase_fraction": 0.750560765,
+      "illumination": 49.959771,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740096000,
+      "phase_fraction": 0.758275336,
+      "illumination": 47.545421,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740117600,
+      "phase_fraction": 0.766031078,
+      "illumination": 45.124384,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740139200,
+      "phase_fraction": 0.773831402,
+      "illumination": 42.701371,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740160800,
+      "phase_fraction": 0.781679629,
+      "illumination": 40.2813,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740182400,
+      "phase_fraction": 0.789578971,
+      "illumination": 37.869314,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740204000,
+      "phase_fraction": 0.797532512,
+      "illumination": 35.470799,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740225600,
+      "phase_fraction": 0.805543189,
+      "illumination": 33.091402,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1740247200,
+      "phase_fraction": 0.813613767,
+      "illumination": 30.737044,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740268800,
+      "phase_fraction": 0.82174682,
+      "illumination": 28.413929,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740290400,
+      "phase_fraction": 0.829944703,
+      "illumination": 26.128557,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740312000,
+      "phase_fraction": 0.838209532,
+      "illumination": 23.887719,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740333600,
+      "phase_fraction": 0.846543153,
+      "illumination": 21.6985,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740355200,
+      "phase_fraction": 0.854947123,
+      "illumination": 19.568269,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740376800,
+      "phase_fraction": 0.863422683,
+      "illumination": 17.504662,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740398400,
+      "phase_fraction": 0.871970732,
+      "illumination": 15.515554,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740420000,
+      "phase_fraction": 0.880591807,
+      "illumination": 13.609035,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740441600,
+      "phase_fraction": 0.889286063,
+      "illumination": 11.793359,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740463200,
+      "phase_fraction": 0.898053254,
+      "illumination": 10.076893,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740484800,
+      "phase_fraction": 0.906892719,
+      "illumination": 8.46806,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740506400,
+      "phase_fraction": 0.915803372,
+      "illumination": 6.97526,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740528000,
+      "phase_fraction": 0.924783693,
+      "illumination": 5.606795,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740549600,
+      "phase_fraction": 0.933831731,
+      "illumination": 4.370772,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1740571200,
+      "phase_fraction": 0.942945103,
+      "illumination": 3.275015,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740592800,
+      "phase_fraction": 0.952121005,
+      "illumination": 2.326957,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740614400,
+      "phase_fraction": 0.961356225,
+      "illumination": 1.533536,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740636000,
+      "phase_fraction": 0.970647165,
+      "illumination": 0.901091,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740657600,
+      "phase_fraction": 0.979989867,
+      "illumination": 0.435259,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740679200,
+      "phase_fraction": 0.989380037,
+      "illumination": 0.140874,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740700800,
+      "phase_fraction": 0.99881309,
+      "illumination": 0.021875,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740722400,
+      "phase_fraction": 0.008284181,
+      "illumination": 0.081231,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740744000,
+      "phase_fraction": 0.017788255,
+      "illumination": 0.320868,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740765600,
+      "phase_fraction": 0.027320088,
+      "illumination": 0.74162,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740787200,
+      "phase_fraction": 0.036874338,
+      "illumination": 1.343194,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740808800,
+      "phase_fraction": 0.046445594,
+      "illumination": 2.124153,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740830400,
+      "phase_fraction": 0.056028424,
+      "illumination": 3.081922,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1740852000,
+      "phase_fraction": 0.065617429,
+      "illumination": 4.212807,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740873600,
+      "phase_fraction": 0.075207284,
+      "illumination": 5.512037,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740895200,
+      "phase_fraction": 0.084792789,
+      "illumination": 6.97382,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740916800,
+      "phase_fraction": 0.094368908,
+      "illumination": 8.591421,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740938400,
+      "phase_fraction": 0.103930808,
+      "illumination": 10.357241,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740960000,
+      "phase_fraction": 0.113473894,
+      "illumination": 12.262919,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1740981600,
+      "phase_fraction": 0.122993838,
+      "illumination": 14.299433,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741003200,
+      "phase_fraction": 0.132486601,
+      "illumination": 16.457207,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741024800,
+      "phase_fraction": 0.141948454,
+      "illumination": 18.726224,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741046400,
+      "phase_fraction": 0.151375989,
+      "illumination": 21.096128,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741068000,
+      "phase_fraction": 0.160766127,
+      "illumination": 23.556334,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741089600,
+      "phase_fraction": 0.170116124,
+      "illumination": 26.096124,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741111200,
+      "phase_fraction": 0.179423565,
+      "illumination": 28.704739,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1741132800,
+      "phase_fraction": 0.188686357,
+      "illumination": 31.371459,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741154400,
+      "phase_fraction": 0.197902725,
+      "illumination": 34.08568,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741176000,
+      "phase_fraction": 0.207071189,
+      "illumination": 36.836974,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741197600,
+      "phase_fraction": 0.216190558,
+      "illumination": 39.61514,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741219200,
+      "phase_fraction": 0.225259904,
+      "illumination": 42.410254,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741240800,
+      "phase_fraction": 0.234278547,
+      "illumination": 45.212699,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741262400,
+      "phase_fraction": 0.243246032,
+      "illumination": 48.013193,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741284000,
+      "phase_fraction": 0.252162111,
+      "illumination": 50.802809,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741305600,
+      "phase_fraction": 0.261026723,
+      "illumination": 53.572988,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741327200,
+      "phase_fraction": 0.26983997,
+      "illumination": 56.315549,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741348800,
+      "phase_fraction": 0.278602105,
+      "illumination": 59.022689,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741370400,
+      "phase_fraction": 0.287313507,
+      "illumination": 61.68699,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741392000,
+      "phase_fraction": 0.295974675,
+      "illumination": 64.301412,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741413600,
+      "phase_fraction": 0.304586203,
+      "illumination": 66.859293,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1741435200,
+      "phase_fraction": 0.313148774,
+      "illumination": 69.354343,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741456800,
+      "phase_fraction": 0.321663147,
+      "illumination": 71.780637,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741478400,
+      "phase_fraction": 0.330130147,
+      "illumination": 74.132611,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741500000,
+      "phase_fraction": 0.338550654,
+      "illumination": 76.405054,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741521600,
+      "phase_fraction": 0.346925598,
+      "illumination": 78.593104,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741543200,
+      "phase_fraction": 0.35525595,
+      "illumination": 80.692236,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741564800,
+      "phase_fraction": 0.363542719,
+      "illumination": 82.698262,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741586400,
+      "phase_fraction": 0.37178694,
+      "illumination": 84.60732,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741608000,
+      "phase_fraction": 0.379989676,
+      "illumination": 86.415871,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741629600,
+      "phase_fraction": 0.38815201,
+      "illumination": 88.12069,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741651200,
+      "phase_fraction": 0.396275039,
+      "illumination": 89.718863,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741672800,
+      "phase_fraction": 0.404359871,
+      "illumination": 91.207782,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741694400,
+      "phase_fraction": 0.412407622,
+      "illumination": 92.585135,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741716000,
+      "phase_fraction": 0.420419412,
+      "illumination": 93.848906,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741737600,
+      "phase_fraction": 0.428396362,
+      "illumination": 94.997371,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741759200,
+      "phase_fraction": 0.43633959,
+      "illumination": 96.029088,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1741780800,
+      "phase_fraction": 0.444250212,
+      "illumination": 96.942898,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741802400,
+      "phase_fraction": 0.452129339,
+      "illumination": 97.737918,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741824000,
+      "phase_fraction": 0.45997808,
+      "illumination": 98.413536,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741845600,
+      "phase_fraction": 0.46779754,
+      "illumination": 98.969408,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741867200,
+      "phase_fraction": 0.475588825,
+      "illumination": 99.405453,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741888800,
+      "phase_fraction": 0.483353044,
+      "illumination": 99.721845,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741910400,
+      "phase_fraction": 0.491091318,
+      "illumination": 99.919008,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741932000,
+      "phase_fraction": 0.498804781,
+      "illumination": 99.99761,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741953600,
+      "phase_fraction": 0.506494589,
+      "illumination": 99.95855,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741975200,
+      "phase_fraction": 0.514161928,
+      "illumination": 99.802954,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1741996800,
+      "phase_fraction": 0.521808026,
+      "illumination": 99.532162,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742018400,
+      "phase_fraction": 0.529434156,
+      "illumination": 99.147714,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742040000,
+      "phase_fraction": 0.53704165,
+      "illumination": 98.651343,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742061600,
+      "phase_fraction": 0.544631905,
+      "illumination": 98.044956,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742083200,
+      "phase_fraction": 0.552206395,
+      "illumination": 97.330621,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742104800,
+      "phase_fraction": 0.559766675,
+      "illumination": 96.510555,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1742126400,
+      "phase_fraction": 0.567314392,
+      "illumination": 95.587108,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742148000,
+      "phase_fraction": 0.574851289,
+      "illumination": 94.562746,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742169600,
+      "phase_fraction": 0.58237921,
+      "illumination": 93.440041,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742191200,
+      "phase_fraction": 0.589900101,
+      "illumination": 92.221656,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742212800,
+      "phase_fraction": 0.597416017,
+      "illumination": 90.910334,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742234400,
+      "phase_fraction": 0.604929116,
+      "illumination": 89.508885,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742256000,
+      "phase_fraction": 0.612441663,
+      "illumination": 88.020183,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742277600,
+      "phase_fraction": 0.619956023,
+      "illumination": 86.447154,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742299200,
+      "phase_fraction": 0.627474661,
+      "illumination": 84.792774,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742320800,
+      "phase_fraction": 0.635000131,
+      "illumination": 83.06007,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742342400,
+      "phase_fraction": 0.642535078,
+      "illumination": 81.252113,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742364000,
+      "phase_fraction": 0.650082224,
+      "illumination": 79.372026,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742385600,
+      "phase_fraction": 0.657644367,
+      "illumination": 77.422987,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742407200,
+      "phase_fraction": 0.665224367,
+      "illumination": 75.408235,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742428800,
+      "phase_fraction": 0.672825146,
+      "illumination": 73.331079,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742450400,
+      "phase_fraction": 0.680449674,
+      "illumination": 71.194907,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1742472000,
+      "phase_fraction": 0.688100967,
+      "illumination": 69.003202,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742493600,
+      "phase_fraction": 0.695782073,
+      "illumination": 66.759549,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742515200,
+      "phase_fraction": 0.703496071,
+      "illumination": 64.467656,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742536800,
+      "phase_fraction": 0.711246061,
+      "illumination": 62.131367,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742558400,
+      "phase_fraction": 0.719035154,
+      "illumination": 59.75468,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742580000,
+      "phase_fraction": 0.726866464,
+      "illumination": 57.341767,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742601600,
+      "phase_fraction": 0.734743103,
+      "illumination": 54.896992,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742623200,
+      "phase_fraction": 0.742668161,
+      "illumination": 52.424934,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742644800,
+      "phase_fraction": 0.750644704,
+      "illumination": 49.930406,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742666400,
+      "phase_fraction": 0.75867575,
+      "illumination": 47.41848,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742688000,
+      "phase_fraction": 0.766764259,
+      "illumination": 44.894507,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742709600,
+      "phase_fraction": 0.774913111,
+      "illumination": 42.364143,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742731200,
+      "phase_fraction": 0.783125084,
+      "illumination": 39.833367,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742752800,
+      "phase_fraction": 0.791402832,
+      "illumination": 37.308504,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742774400,
+      "phase_fraction": 0.799748854,
+      "illumination": 34.796242,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742796000,
+      "phase_fraction": 0.808165467,
+      "illumination": 32.303647,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1742817600,
+      "phase_fraction": 0.816654776,
+      "illumination": 29.838176,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742839200,
+      "phase_fraction": 0.825218633,
+      "illumination": 27.407678,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742860800,
+      "phase_fraction": 0.833858611,
+      "illumination": 25.020394,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742882400,
+      "phase_fraction": 0.84257596,
+      "illumination": 22.684944,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742904000,
+      "phase_fraction": 0.851371577,
+      "illumination": 20.410308,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742925600,
+      "phase_fraction": 0.860245968,
+      "illumination": 18.205793,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742947200,
+      "phase_fraction": 0.869199216,
+      "illumination": 16.080985,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742968800,
+      "phase_fraction": 0.87823095,
+      "illumination": 14.045695,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1742990400,
+      "phase_fraction": 0.887340319,
+      "illumination": 12.109885,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743012000,
+      "phase_fraction": 0.89652597,
+      "illumination": 10.28358,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743033600,
+      "phase_fraction": 0.90578603,
+      "illumination": 8.576775,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743055200,
+      "phase_fraction": 0.915118097,
+      "illumination": 6.999316,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743076800,
+      "phase_fraction": 0.924519236,
+      "illumination": 5.560789,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743098400,
+      "phase_fraction": 0.933985984,
+      "illumination": 4.270381,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1743120000,
+      "phase_fraction": 0.943514359,
+      "illumination": 3.136754,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743141600,
+      "phase_fraction": 0.953099883,
+      "illumination": 2.167906,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743163200,
+      "phase_fraction": 0.962737606,
+      "illumination": 1.371043,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743184800,
+      "phase_fraction": 0.972422144,
+      "illumination": 0.752447,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743206400,
+      "phase_fraction": 0.98214772,
+      "illumination": 0.317365,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743228000,
+      "phase_fraction": 0.991908213,
+      "illumination": 0.069908,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743249600,
+      "phase_fraction": 0.001697213,
+      "illumination": 0.012964,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743271200,
+      "phase_fraction": 0.011508079,
+      "illumination": 0.148139,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743292800,
+      "phase_fraction": 0.021334005,
+      "illumination": 0.475718,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743314400,
+      "phase_fraction": 0.031168082,
+      "illumination": 0.994646,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743336000,
+      "phase_fraction": 0.041003371,
+      "illumination": 1.702542,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743357600,
+      "phase_fraction": 0.050832961,
+      "illumination": 2.595731,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743379200,
+      "phase_fraction": 0.060650047,
+      "illumination": 3.669302,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1743400800,
+      "phase_fraction": 0.070447981,
+      "illumination": 4.91719,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743422400,
+      "phase_fraction": 0.080220343,
+      "illumination": 6.332268,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743444000,
+      "phase_fraction": 0.08996099,
+      "illumination": 7.906462,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743465600,
+      "phase_fraction": 0.099664106,
+      "illumination": 9.630873,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743487200,
+      "phase_fraction": 0.10932425,
+      "illumination": 11.49591,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743508800,
+      "phase_fraction": 0.11893639,
+      "illumination": 13.491418,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743530400,
+      "phase_fraction": 0.128495935,
+      "illumination": 15.606815,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743552000,
+      "phase_fraction": 0.137998757,
+      "illumination": 17.831223,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743573600,
+      "phase_fraction": 0.147441205,
+      "illumination": 20.153588,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743595200,
+      "phase_fraction": 0.156820116,
+      "illumination": 22.562793,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743616800,
+      "phase_fraction": 0.166132818,
+      "illumination": 25.047764,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743638400,
+      "phase_fraction": 0.175377119,
+      "illumination": 27.597562,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743660000,
+      "phase_fraction": 0.184551306,
+      "illumination": 30.201456,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1743681600,
+      "phase_fraction": 0.193654121,
+      "illumination": 32.848995,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743703200,
+      "phase_fraction": 0.202684747,
+      "illumination": 35.530057,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743724800,
+      "phase_fraction": 0.211642783,
+      "illumination": 38.23489,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743746400,
+      "phase_fraction": 0.220528216,
+      "illumination": 40.954145,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743768000,
+      "phase_fraction": 0.229341398,
+      "illumination": 43.678895,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743789600,
+      "phase_fraction": 0.238083011,
+      "illumination": 46.400644,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743811200,
+      "phase_fraction": 0.246754042,
+      "illumination": 49.111334,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743832800,
+      "phase_fraction": 0.255355747,
+      "illumination": 51.803342,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743854400,
+      "phase_fraction": 0.263889628,
+      "illumination": 54.469473,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743876000,
+      "phase_fraction": 0.272357401,
+      "illumination": 57.102945,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743897600,
+      "phase_fraction": 0.280760965,
+      "illumination": 59.697382,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743919200,
+      "phase_fraction": 0.289102382,
+      "illumination": 62.246791,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743940800,
+      "phase_fraction": 0.297383848,
+      "illumination": 64.745546,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743962400,
+      "phase_fraction": 0.305607669,
+      "illumination": 67.188371,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1743984000,
+      "phase_fraction": 0.313776243,
+      "illumination": 69.570321,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744005600,
+      "phase_fraction": 0.321892034,
+      "illumination": 71.88676,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744027200,
+      "phase_fraction": 0.32995756,
+      "illumination": 74.133345,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744048800,
+      "phase_fraction": 0.337975368,
+      "illumination": 76.306012,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744070400,
+      "phase_fraction": 0.345948025,
+      "illumination": 78.400951,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744092000,
+      "phase_fraction": 0.353878096,
+      "illumination": 80.4146,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744113600,
+      "phase_fraction": 0.361768134,
+      "illumination": 82.343625,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744135200,
+      "phase_fraction": 0.369620669,
+      "illumination": 84.184908,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744156800,
+      "phase_fraction": 0.377438189,
+      "illumination": 85.935541,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744178400,
+      "phase_fraction": 0.385223135,
+      "illumination": 87.59281,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744200000,
+      "phase_fraction": 0.392977892,
+      "illumination": 89.154192,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744221600,
+      "phase_fraction": 0.400704775,
+      "illumination": 90.61735,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744243200,
+      "phase_fraction": 0.408406027,
+      "illumination": 91.980124,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744264800,
+      "phase_fraction": 0.41608381,
+      "illumination": 93.240533,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744286400,
+      "phase_fraction": 0.423740204,
+      "illumination": 94.396771,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744308000,
+      "phase_fraction": 0.431377202,
+      "illumination": 95.447208,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1744329600,
+      "phase_fraction": 0.43899671,
+      "illumination": 96.390391,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744351200,
+      "phase_fraction": 0.446600549,
+      "illumination": 97.225044,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744372800,
+      "phase_fraction": 0.454190454,
+      "illumination": 97.950074,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744394400,
+      "phase_fraction": 0.461768085,
+      "illumination": 98.564566,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744416000,
+      "phase_fraction": 0.469335027,
+      "illumination": 99.067794,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744437600,
+      "phase_fraction": 0.476892801,
+      "illumination": 99.459216,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744459200,
+      "phase_fraction": 0.484442871,
+      "illumination": 99.738476,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744480800,
+      "phase_fraction": 0.491986657,
+      "illumination": 99.905408,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744502400,
+      "phase_fraction": 0.499525543,
+      "illumination": 99.960029,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744524000,
+      "phase_fraction": 0.507060887,
+      "illumination": 99.902544,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744545600,
+      "phase_fraction": 0.514594039,
+      "illumination": 99.733336,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744567200,
+      "phase_fraction": 0.522126344,
+      "illumination": 99.452968,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744588800,
+      "phase_fraction": 0.52965916,
+      "illumination": 99.062175,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744610400,
+      "phase_fraction": 0.537193866,
+      "illumination": 98.561858,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744632000,
+      "phase_fraction": 0.544731867,
+      "illumination": 97.953079,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744653600,
+      "phase_fraction": 0.552274611,
+      "illumination": 97.237053,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744675200,
+      "phase_fraction": 0.559823589,
+      "illumination": 96.415146,
+      "phase": "Full Moon"
+    },
+    {
+      "unix": 1744696800,
+      "phase_fraction": 0.567380342,
+      "illumination": 95.488863,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744718400,
+      "phase_fraction": 0.574946469,
+      "illumination": 94.459845,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744740000,
+      "phase_fraction": 0.582523626,
+      "illumination": 93.329864,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744761600,
+      "phase_fraction": 0.590113529,
+      "illumination": 92.100821,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744783200,
+      "phase_fraction": 0.597717956,
+      "illumination": 90.774741,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744804800,
+      "phase_fraction": 0.605338748,
+      "illumination": 89.35377,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744826400,
+      "phase_fraction": 0.612977804,
+      "illumination": 87.84018,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744848000,
+      "phase_fraction": 0.620637084,
+      "illumination": 86.236367,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744869600,
+      "phase_fraction": 0.628318608,
+      "illumination": 84.544853,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744891200,
+      "phase_fraction": 0.63602445,
+      "illumination": 82.768292,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744912800,
+      "phase_fraction": 0.643756743,
+      "illumination": 80.909474,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744934400,
+      "phase_fraction": 0.651517674,
+      "illumination": 78.971333,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744956000,
+      "phase_fraction": 0.659309485,
+      "illumination": 76.956954,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744977600,
+      "phase_fraction": 0.667134471,
+      "illumination": 74.869581,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1744999200,
+      "phase_fraction": 0.674994979,
+      "illumination": 72.712629,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1745020800,
+      "phase_fraction": 0.68289341,
+      "illumination": 70.489693,
+      "phase": "Waning Gibbous"
+    },
+    {
+      "unix": 1745042400,
+      "phase_fraction": 0.690832212,
+      "illumination": 68.204565,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745064000,
+      "phase_fraction": 0.698813884,
+      "illumination": 65.861243,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745085600,
+      "phase_fraction": 0.706840968,
+      "illumination": 63.463951,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745107200,
+      "phase_fraction": 0.714916041,
+      "illumination": 61.017153,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745128800,
+      "phase_fraction": 0.723041715,
+      "illumination": 58.525575,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745150400,
+      "phase_fraction": 0.731220616,
+      "illumination": 55.994223,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745172000,
+      "phase_fraction": 0.739455379,
+      "illumination": 53.428403,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745193600,
+      "phase_fraction": 0.747748623,
+      "illumination": 50.833749,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745215200,
+      "phase_fraction": 0.756102938,
+      "illumination": 48.216241,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745236800,
+      "phase_fraction": 0.764520849,
+      "illumination": 45.582231,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745258400,
+      "phase_fraction": 0.773004795,
+      "illumination": 42.938465,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745280000,
+      "phase_fraction": 0.781557094,
+      "illumination": 40.2921,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745301600,
+      "phase_fraction": 0.790179902,
+      "illumination": 37.650728,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745323200,
+      "phase_fraction": 0.798875177,
+      "illumination": 35.022379,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745344800,
+      "phase_fraction": 0.807644636,
+      "illumination": 32.415535,
+      "phase": "Last Quarter"
+    },
+    {
+      "unix": 1745366400,
+      "phase_fraction": 0.816489707,
+      "illumination": 29.839124,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745388000,
+      "phase_fraction": 0.825411488,
+      "illumination": 27.302505,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745409600,
+      "phase_fraction": 0.8344107,
+      "illumination": 24.815452,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745431200,
+      "phase_fraction": 0.84348764,
+      "illumination": 22.388111,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745452800,
+      "phase_fraction": 0.852642144,
+      "illumination": 20.030951,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745474400,
+      "phase_fraction": 0.861873545,
+      "illumination": 17.7547,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745496000,
+      "phase_fraction": 0.871180645,
+      "illumination": 15.570265,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745517600,
+      "phase_fraction": 0.880561681,
+      "illumination": 13.488635,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745539200,
+      "phase_fraction": 0.89001431,
+      "illumination": 11.520768,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745560800,
+      "phase_fraction": 0.899535596,
+      "illumination": 9.677475,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745582400,
+      "phase_fraction": 0.909122002,
+      "illumination": 7.969284,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745604000,
+      "phase_fraction": 0.918769403,
+      "illumination": 6.406299,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745625600,
+      "phase_fraction": 0.928473096,
+      "illumination": 4.998057,
+      "phase": "Waning Crescent"
+    },
+    {
+      "unix": 1745647200,
+      "phase_fraction": 0.938227827,
+      "illumination": 3.753387,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745668800,
+      "phase_fraction": 0.948027827,
+      "illumination": 2.680263,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745690400,
+      "phase_fraction": 0.957866852,
+      "illumination": 1.785681,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745712000,
+      "phase_fraction": 0.967738241,
+      "illumination": 1.075536,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745733600,
+      "phase_fraction": 0.977634973,
+      "illumination": 0.55452,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745755200,
+      "phase_fraction": 0.987549734,
+      "illumination": 0.226042,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745776800,
+      "phase_fraction": 0.997474991,
+      "illumination": 0.092171,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745798400,
+      "phase_fraction": 0.00740307,
+      "illumination": 0.153597,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745820000,
+      "phase_fraction": 0.01732623,
+      "illumination": 0.40963,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745841600,
+      "phase_fraction": 0.02723675,
+      "illumination": 0.858212,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745863200,
+      "phase_fraction": 0.037127006,
+      "illumination": 1.495968,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745884800,
+      "phase_fraction": 0.046989548,
+      "illumination": 2.318262,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745906400,
+      "phase_fraction": 0.056817177,
+      "illumination": 3.319297,
+      "phase": "New Moon"
+    },
+    {
+      "unix": 1745928000,
+      "phase_fraction": 0.066603013,
+      "illumination": 4.492208,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1745949600,
+      "phase_fraction": 0.07634056,
+      "illumination": 5.829192,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1745971200,
+      "phase_fraction": 0.086023762,
+      "illumination": 7.321628,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1745992800,
+      "phase_fraction": 0.095647051,
+      "illumination": 8.96022,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746014400,
+      "phase_fraction": 0.105205389,
+      "illumination": 10.735127,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746036000,
+      "phase_fraction": 0.114694301,
+      "illumination": 12.636104,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746057600,
+      "phase_fraction": 0.124109892,
+      "illumination": 14.652632,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746079200,
+      "phase_fraction": 0.133448866,
+      "illumination": 16.774039,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746100800,
+      "phase_fraction": 0.142708529,
+      "illumination": 18.989618,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746122400,
+      "phase_fraction": 0.151886783,
+      "illumination": 21.288723,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746144000,
+      "phase_fraction": 0.16098212,
+      "illumination": 23.660866,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746165600,
+      "phase_fraction": 0.169993598,
+      "illumination": 26.095787,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746187200,
+      "phase_fraction": 0.178920822,
+      "illumination": 28.58352,
+      "phase": "Waxing Crescent"
+    },
+    {
+      "unix": 1746208800,
+      "phase_fraction": 0.18776391,
+      "illumination": 31.114445,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746230400,
+      "phase_fraction": 0.196523465,
+      "illumination": 33.679321,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746252000,
+      "phase_fraction": 0.205200535,
+      "illumination": 36.269316,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746273600,
+      "phase_fraction": 0.213796574,
+      "illumination": 38.876024,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746295200,
+      "phase_fraction": 0.222313405,
+      "illumination": 41.491469,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746316800,
+      "phase_fraction": 0.230753177,
+      "illumination": 44.108105,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746338400,
+      "phase_fraction": 0.239118325,
+      "illumination": 46.718813,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746360000,
+      "phase_fraction": 0.247411535,
+      "illumination": 49.316881,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746381600,
+      "phase_fraction": 0.255635699,
+      "illumination": 51.895995,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746403200,
+      "phase_fraction": 0.263793886,
+      "illumination": 54.450216,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746424800,
+      "phase_fraction": 0.271889306,
+      "illumination": 56.973955,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746446400,
+      "phase_fraction": 0.279925276,
+      "illumination": 59.461956,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746468000,
+      "phase_fraction": 0.287905197,
+      "illumination": 61.909269,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746489600,
+      "phase_fraction": 0.295832522,
+      "illumination": 64.311226,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746511200,
+      "phase_fraction": 0.303710735,
+      "illumination": 66.663418,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746532800,
+      "phase_fraction": 0.311543328,
+      "illumination": 68.961675,
+      "phase": "First Quarter"
+    },
+    {
+      "unix": 1746554400,
+      "phase_fraction": 0.319333784,
+      "illumination": 71.202039,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746576000,
+      "phase_fraction": 0.327085555,
+      "illumination": 73.380752,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746597600,
+      "phase_fraction": 0.334802048,
+      "illumination": 75.494231,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746619200,
+      "phase_fraction": 0.342486614,
+      "illumination": 77.539055,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746640800,
+      "phase_fraction": 0.350142529,
+      "illumination": 79.511951,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746662400,
+      "phase_fraction": 0.357772989,
+      "illumination": 81.409781,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746684000,
+      "phase_fraction": 0.365381093,
+      "illumination": 83.22953,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746705600,
+      "phase_fraction": 0.372969842,
+      "illumination": 84.968302,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746727200,
+      "phase_fraction": 0.380542122,
+      "illumination": 86.623309,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746748800,
+      "phase_fraction": 0.388100707,
+      "illumination": 88.19187,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746770400,
+      "phase_fraction": 0.395648246,
+      "illumination": 89.671406,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746792000,
+      "phase_fraction": 0.403187265,
+      "illumination": 91.059444,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746813600,
+      "phase_fraction": 0.410720161,
+      "illumination": 92.353614,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746835200,
+      "phase_fraction": 0.4182492,
+      "illumination": 93.551652,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746856800,
+      "phase_fraction": 0.425776521,
+      "illumination": 94.651406,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746878400,
+      "phase_fraction": 0.433304135,
+      "illumination": 95.650841,
+      "phase": "Waxing Gibbous"
+    },
+    {
+      "unix": 1746900000,
+      "phase_fraction": 0.44083393,
+      "illumination": 96.548041,
+      "phase": "Full Moon"
+    }
+  ],
+  "primary_phases": [
+    {
+      "unix": 1736207800,
+      "utc": "2025-01-06T23:56Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1736807250,
+      "utc": "2025-01-13T22:27Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1737491496,
+      "utc": "2025-01-21T20:31Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1738154222,
+      "utc": "2025-01-29T12:37Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1738742577,
+      "utc": "2025-02-05T08:02Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1739368485,
+      "utc": "2025-02-12T13:54Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1740072826,
+      "utc": "2025-02-20T17:33Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1740703511,
+      "utc": "2025-02-28T00:45Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1741278751,
+      "utc": "2025-03-06T16:32Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1741935353,
+      "utc": "2025-03-14T06:55Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1742643060,
+      "utc": "2025-03-22T11:31Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1743245859,
+      "utc": "2025-03-29T10:57Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1743819331,
+      "utc": "2025-04-05T02:15Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1744503760,
+      "utc": "2025-04-13T00:22Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1745199437,
+      "utc": "2025-04-21T01:37Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1745782293,
+      "utc": "2025-04-27T19:31Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1746366779,
+      "utc": "2025-05-04T13:52Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1747068993,
+      "utc": "2025-05-12T16:56Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1747742430,
+      "utc": "2025-05-20T12:00Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1748315028,
+      "utc": "2025-05-27T03:03Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1748922155,
+      "utc": "2025-06-03T03:42Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1749627897,
+      "utc": "2025-06-11T07:44Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1750274431,
+      "utc": "2025-06-18T19:20Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1750847572,
+      "utc": "2025-06-25T10:32Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1751484668,
+      "utc": "2025-07-02T19:31Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1752179822,
+      "utc": "2025-07-10T20:37Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1752799130,
+      "utc": "2025-07-18T00:38Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1753384256,
+      "utc": "2025-07-24T19:10Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1754052087,
+      "utc": "2025-08-01T12:41Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1754726039,
+      "utc": "2025-08-09T07:53Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1755321211,
+      "utc": "2025-08-16T05:13Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1755929129,
+      "utc": "2025-08-23T06:05Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1756621524,
+      "utc": "2025-08-31T06:25Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1757268472,
+      "utc": "2025-09-07T18:07Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1757846038,
+      "utc": "2025-09-14T10:33Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1758484427,
+      "utc": "2025-09-21T19:53Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1759190023,
+      "utc": "2025-09-29T23:53Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1759808877,
+      "utc": "2025-10-07T03:47Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1760379163,
+      "utc": "2025-10-13T18:12Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1761049533,
+      "utc": "2025-10-21T12:25Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1761754808,
+      "utc": "2025-10-29T16:20Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1762348848,
+      "utc": "2025-11-05T13:20Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1762925269,
+      "utc": "2025-11-12T05:27Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1763621276,
+      "utc": "2025-11-20T06:47Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1764313109,
+      "utc": "2025-11-28T06:58Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1764890122,
+      "utc": "2025-12-04T23:15Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1765486339,
+      "utc": "2025-12-11T20:52Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1766195047,
+      "utc": "2025-12-20T01:44Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1766862594,
+      "utc": "2025-12-27T19:09Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1767434590,
+      "utc": "2026-01-03T10:03Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1768060151,
+      "utc": "2026-01-10T15:49Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1768765960,
+      "utc": "2026-01-18T19:52Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1769402843,
+      "utc": "2026-01-26T04:47Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1769983763,
+      "utc": "2026-02-01T22:09Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1770640998,
+      "utc": "2026-02-09T12:43Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1771329731,
+      "utc": "2026-02-17T12:02Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1771936065,
+      "utc": "2026-02-24T12:27Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1772537961,
+      "utc": "2026-03-03T11:39Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1773221959,
+      "utc": "2026-03-11T09:39Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1773883481,
+      "utc": "2026-03-19T01:24Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1774466273,
+      "utc": "2026-03-25T19:17Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1775096042,
+      "utc": "2026-04-02T02:14Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1775796781,
+      "utc": "2026-04-10T04:53Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1776426759,
+      "utc": "2026-04-17T11:52Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1776997909,
+      "utc": "2026-04-24T02:31Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1777656260,
+      "utc": "2026-05-01T17:24Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1778361113,
+      "utc": "2026-05-09T21:11Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1778961716,
+      "utc": "2026-05-16T20:01Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1779534688,
+      "utc": "2026-05-23T11:11Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1780217154,
+      "utc": "2026-05-31T08:45Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1780912913,
+      "utc": "2026-06-08T10:01Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1781492125,
+      "utc": "2026-06-15T02:55Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1782078996,
+      "utc": "2026-06-21T21:56Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1782777451,
+      "utc": "2026-06-29T23:57Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1783452598,
+      "utc": "2026-07-07T19:29Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1784022270,
+      "utc": "2026-07-14T09:44Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1784631983,
+      "utc": "2026-07-21T11:06Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1785335745,
+      "utc": "2026-07-29T14:35Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1785982938,
+      "utc": "2026-08-06T02:22Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1786556192,
+      "utc": "2026-08-12T17:36Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1787193977,
+      "utc": "2026-08-20T02:46Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1787890638,
+      "utc": "2026-08-28T04:17Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1788508332,
+      "utc": "2026-09-04T07:52Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1789097165,
+      "utc": "2026-09-11T03:26Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1789764237,
+      "utc": "2026-09-18T20:43Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1790441258,
+      "utc": "2026-09-26T16:47Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1791033946,
+      "utc": "2026-10-03T13:25Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1791647357,
+      "utc": "2026-10-10T15:49Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1792339980,
+      "utc": "2026-10-18T16:13Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1792987913,
+      "utc": "2026-10-26T04:11Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1793564913,
+      "utc": "2026-11-01T20:28Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1794207713,
+      "utc": "2026-11-09T07:01Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1794916063,
+      "utc": "2026-11-17T11:47Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1795532118,
+      "utc": "2026-11-24T14:55Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1796105339,
+      "utc": "2026-12-01T06:08Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    },
+    {
+      "unix": 1796777538,
+      "utc": "2026-12-09T00:52Z",
+      "phase": "New Moon",
+      "phase_fraction": 0
+    },
+    {
+      "unix": 1797486154,
+      "utc": "2026-12-17T05:42Z",
+      "phase": "First Quarter",
+      "phase_fraction": 0.25
+    },
+    {
+      "unix": 1798075778,
+      "utc": "2026-12-24T01:29Z",
+      "phase": "Full Moon",
+      "phase_fraction": 0.5
+    },
+    {
+      "unix": 1798657236,
+      "utc": "2026-12-30T19:00Z",
+      "phase": "Last Quarter",
+      "phase_fraction": 0.75
+    }
+  ]
+}
