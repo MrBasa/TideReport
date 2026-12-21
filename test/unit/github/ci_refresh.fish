@@ -59,7 +59,7 @@ mkdir -p "$home/.cache/tide-report/locks"
     set -g tide_report_github_show_ci true
     set -g TIDE_REPORT_TEST 1
     __tide_report_test_reset_print_capture
-    __tide_report_parse_github "$cache" - "$ci" - none
+    __tide_report_parse_github "$cache" --ci-cache "$ci" --ci-state none
     string match -q '*✅*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
 ) -eq 0
 
@@ -72,9 +72,10 @@ mkdir -p "$home/.cache/tide-report/locks"
     set -g tide_report_github_icon_ci_pending "⏳"
     set -g TIDE_REPORT_TEST 1
     __tide_report_test_reset_print_capture
-    __tide_report_parse_github "$cache" - "$ci" true -
+    __tide_report_parse_github "$cache" --ci-cache "$ci" --ci-in-flight
     string match -q '*⏳*' "$_tide_print_item_last_argv[2]"
-    string match -q '*✅*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
+    and not string match -q '*✅*' "$_tide_print_item_last_argv[2]"
+    echo $status
 ) -eq 0
 
 set -e TIDE_REPORT_TEST

@@ -51,6 +51,15 @@ __tide_report_test_reset_health_env
     string match -q '*curl*' "$out"; and echo 1; or echo 0
 ) -eq 0
 
+@test "doctor does not warn about jq when only moon local is enabled" (
+    __tide_report_test_reset_health_env
+    set -gx TIDE_REPORT_TEST_CMD_MISSING jq
+    set -U tide_right_prompt_items moon
+    set -U tide_report_moon_provider local
+    set -l out (_tide_report_run_health_checks 2>&1 | string collect)
+    string match -q '*jq*' "$out"; and echo 1; or echo 0
+) -eq 0
+
 @test "doctor warns about curl when weather is enabled" (
     __tide_report_test_reset_health_env
     set -gx TIDE_REPORT_TEST_CMD_MISSING curl

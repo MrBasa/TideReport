@@ -31,10 +31,10 @@ Single source of truth for active modernization work and deferred ideas.
 - [x] Replace `termtosvg` / `VHS` / SVG+Pillow preview stack with a single ~100-line `PangoCairo` renderer and regenerate all 11 PNGs under `docs/assets/prompt-previews/`.
 
 ### Phase 5 — Zero-Subprocess Hot Path, Fish 4.0+ Modernization & Autoloading
-- [ ] Switch cache and lock age checks to `path mtime -R` (dropping `date +%s` and lock `ts` files).
-- [ ] Use pure-Fish `<?` sidecar readers for `moon` (no `jq` needed for `local`), `weather` (`.fields` sidecar + conditional sunrise/sunset formatting + single-`jq` providers), and `tide` (`.schedule` sidecar + deferred URL build + `math --scale-mode=round`).
-- [ ] Make `conf.d/tide_report.fish` zero-work at startup (inline moon constants, remove `set -U` writes and `_tide_report_defaults.fish` sourcing from startup).
-- [ ] Remove all top-level imperative code from `functions/*.fish`, simplify autoloading (delete `__tide_report_*_load_*` wrappers and `-` sentinels), add `completions/tide-report.fish`, and update `README.md` for Fish 4.0+.
+- [x] Switch cache and lock age checks to `path mtime -R` (dropping `date +%s` and lock `ts` files).
+- [x] Use pure-Fish `<?` sidecar readers for `moon` (no `jq` needed for `local`), `weather` (`.fields` sidecar + conditional sunrise/sunset formatting + single-`jq` providers), and `tide` (`.schedule` sidecar + deferred URL build + `math --scale-mode=round`).
+- [x] Make `conf.d/tide_report.fish` zero-work at startup (inline moon constants, remove `set -U` writes and `_tide_report_defaults.fish` sourcing from startup).
+- [x] Remove all top-level imperative code from `functions/*.fish`, simplify autoloading (delete `__tide_report_*_load_*` wrappers and `-` sentinels), add `completions/tide-report.fish`, and update `README.md` for Fish 4.0+.
 
 ### Phase 6 — Test Suite Overhaul & CI Hardening
 - [ ] Fold legacy top-level `test/unit/{github,moon,tide,weather}.fish` and `render_*.fish` into `test/unit/<module>/`.

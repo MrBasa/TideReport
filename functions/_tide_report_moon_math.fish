@@ -12,29 +12,29 @@ end
 
 ## Convert Unix time (seconds) to days since J2000 epoch.
 function __tide_report_moon_to_days --description "Convert Unix time to days since J2000 epoch" --argument-names unix_time
-    set -l jd (__tide_report_moon_eval "$unix_time / $__tide_report_moon_day_seconds - 0.5 + $__tide_report_moon_J1970")
-    __tide_report_moon_eval "$jd - $__tide_report_moon_J2000"
+    set -l jd (__tide_report_moon_eval "$unix_time / 86400 - 0.5 + 2440588")
+    __tide_report_moon_eval "$jd - 2451545"
 end
 
 ## Compute right ascension in radians for ecliptic coordinates l, b.
 function __tide_report_moon_right_ascension --description "Compute right ascension in radians for ecliptic lon/lat" --argument-names l b
-    set -l e $__tide_report_moon_obliquity
+    set -l e 0.40910517666747085884
     __tide_report_moon_eval "atan2(sin($l) * cos($e) - tan($b) * sin($e), cos($l))"
 end
 
 ## Compute declination in radians for ecliptic coordinates l, b.
 function __tide_report_moon_declination --description "Compute declination in radians for ecliptic lon/lat" --argument-names l b
-    set -l e $__tide_report_moon_obliquity
+    set -l e 0.40910517666747085884
     __tide_report_moon_eval "asin(sin($b) * cos($e) + cos($b) * sin($e) * sin($l))"
 end
 
 ## Compute Sun right ascension and declination at days offset d since J2000.
 function __tide_report_moon_sun_coords --description "Compute Sun right ascension and declination for day offset d" --argument-names d
-    set -l rad $__tide_report_moon_rad
+    set -l rad 0.01745329251994329577
     set -l M (__tide_report_moon_eval "$rad * (357.5291 + 0.98560028 * $d)")
     set -l C (__tide_report_moon_eval "$rad * (1.9148 * sin($M) + 0.02 * sin(2 * $M) + 0.0003 * sin(3 * $M))")
     set -l P (__tide_report_moon_eval "$rad * 102.9372")
-    set -l L (__tide_report_moon_eval "$M + $C + $P + $__tide_report_moon_PI")
+    set -l L (__tide_report_moon_eval "$M + $C + $P + 3.14159265358979323846")
     set -l ra (__tide_report_moon_right_ascension $L 0)
     set -l dec (__tide_report_moon_declination $L 0)
     printf "%s\n%s\n" $ra $dec
@@ -42,7 +42,7 @@ end
 
 ## Compute Moon coordinates and distance at days offset d since J2000.
 function __tide_report_moon_moon_coords --description "Compute Moon lon/lat-based coords and distance for day offset d" --argument-names d
-    set -l rad $__tide_report_moon_rad
+    set -l rad 0.01745329251994329577
     set -l L (__tide_report_moon_eval "$rad * (218.316 + 13.176396 * $d)")
     set -l M (__tide_report_moon_eval "$rad * (134.963 + 13.064993 * $d)")
     set -l F (__tide_report_moon_eval "$rad * (93.272 + 13.22935 * $d)")
@@ -75,7 +75,7 @@ function __tide_report_moon_phase_fraction_from_unix --description "Compute norm
         set sign -1
     end
 
-    set -l phase (__tide_report_moon_eval "0.5 + 0.5 * $inc * $sign / $__tide_report_moon_PI")
+    set -l phase (__tide_report_moon_eval "0.5 + 0.5 * $inc * $sign / 3.14159265358979323846")
     __tide_report_moon_eval "($phase + 1) % 1"
 end
 
@@ -87,5 +87,5 @@ function __tide_report_moon_illumination_from_unix --description "Compute moon i
     if test -z "$phase_fraction"
         return 1
     end
-    __tide_report_moon_eval "(1 - cos(2 * $__tide_report_moon_PI * $phase_fraction)) / 2 * 100"
+    __tide_report_moon_eval "(1 - cos(2 * 3.14159265358979323846 * $phase_fraction)) / 2 * 100"
 end

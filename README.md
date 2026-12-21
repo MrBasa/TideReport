@@ -21,9 +21,9 @@ _Maintainers: regenerate committed preview PNGs with `fish scripts/generate_prom
 ### 1. Requirements
 Before installing, make sure you have the following available on your system:
 - **`curl`**: Required by the `weather` and `tide` modules. The default `moon` provider (`local`) does not use the network; `curl` is only needed if you set `tide_report_moon_provider` to `wttr`.
-- **`jq`**: **Required by all modules** for parsing JSON data.
+- **`jq`**: Required by `weather`, `tide`, `github`, and `moon` when `tide_report_moon_provider` is `wttr`. The default `moon` (`local`) provider requires neither `curl` nor `jq`.
 - **`gh`**: The [GitHub CLI](https://cli.github.com/), only required if you want to use the `github` module. Remember to authenticate (`gh auth login`).
-- The latest version of [Fish](https://fishshell.com/) and the [Fisher](https://github.com/jorgebucaran/fisher) plugin manager.
+- [Fish](https://fishshell.com/) **4.0+** and the [Fisher](https://github.com/jorgebucaran/fisher) plugin manager.
 - **`tide_report_use_nerd_font`**: Auto-detected on every `fisher install`, `fisher update`, `tide-report configure`, and `tide-report doctor`. When a Nerd Font is unavailable, TideReport prints a notice that Nerd Fonts are preferred and switches unmodified default icons to pure Unicode fallbacks.
 - A **Nerd Font** (Preferred for GitHub Octicons and bold directional arrows; automatic Unicode fallbacks are applied when not detected). You can download and install one directly from [https://www.nerdfonts.com/font-downloads](https://www.nerdfonts.com/font-downloads), or use your system's package manager to install a widely available package like `ttf-firacode-nerd` or `font-fira-code-nerd-font`.
 
@@ -163,7 +163,7 @@ While a run is active (cached `pending` or a CI fetch in progress), refresh uses
 |`tide_report_weather_location`|Target location (see Location Rules below).|`""`|
 |`tide_report_weather_refresh_seconds`|How old data can be before background refresh.|`300`|
 |`tide_report_weather_expire_seconds`|How old data can be before it's considered invalid.|`900`|
-|`tide_report_weather_language`|Two-letter language code (e.g., `de`, `fr`, `zh-cn`).|`en`|
+|`tide_report_weather_language`|Two-letter language code (e.g., `de`, `fr`, `zh-cn`). Applies to `wttr` provider only; Open-Meteo uses English WMO condition names.|`en`|
 |`tide_report_weather_unavailable_text`|Text displayed when data is unavailable.|`🌦️…`|
 |`tide_report_weather_unavailable_color`|Color for unavailable text.|`red`|
 

@@ -41,9 +41,7 @@ set -g tide_report_tide_unavailable_text "TUNAV"
 
 @test "handle_async_tide with lock held and missing cache shows unavailable" (
     command rm -f "$cache"
-    set -l lock_now (command date +%s)
     mkdir -p "$HOME/.cache/tide-report/locks/tide.lock"
-    printf '%s\n' "$lock_now" > "$HOME/.cache/tide-report/locks/tide.lock/ts"
     set -l out (_tide_report_handle_async_tide \
         "$cache" "$now" 300 900 "$gnu_date_cmd" "$tide_report_tide_unavailable_text" red "!data" 5 "https://example.test")
     command rm -rf "$HOME/.cache/tide-report/locks"

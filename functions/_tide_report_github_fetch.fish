@@ -11,13 +11,13 @@ end
 
 function __tide_report_fetch_github --description "Fetch GitHub repo stats with gh and write cache JSON" --argument-names api_slug cache_file timeout_sec lock_var
     if not functions -q __tide_report_lock_release
-        source (status filename | path dirname)/_tide_report_lock_helpers.fish
+        source (status dirname)/_tide_report_lock_helpers.fish
     end
     if not functions -q __tide_report_github_stats_line_valid
-        source (status filename | path dirname)/_tide_report_github_context.fish
+        source (status dirname)/_tide_report_github_context.fish
     end
     if not functions -q __tide_report_github_stats_file
-        source (status filename | path dirname)/_tide_report_github_context.fish
+        source (status dirname)/_tide_report_github_context.fish
     end
 
     function _remove_lock --description "Clear GitHub fetch lock when background worker exits" --on-process-exit $fish_pid --on-signal INT --on-signal TERM --inherit-variable lock_var
@@ -63,13 +63,13 @@ end
 
 function __tide_report_fetch_github_ci --description "Fetch latest workflow run for branch and write CI cache JSON" --argument-names api_slug branch ci_cache_file timeout_sec lock_var
     if not functions -q __tide_report_lock_release
-        source (status filename | path dirname)/_tide_report_lock_helpers.fish
+        source (status dirname)/_tide_report_lock_helpers.fish
     end
     if not functions -q __tide_report_github_state_file
-        source (status filename | path dirname)/_tide_report_github_context.fish
+        source (status dirname)/_tide_report_github_context.fish
     end
     if not functions -q __tide_report_github_ci_state_valid
-        source (status filename | path dirname)/_tide_report_github_context.fish
+        source (status dirname)/_tide_report_github_context.fish
     end
 
     function _remove_ci_lock --description "Clear GitHub CI fetch lock when background worker exits" --on-process-exit $fish_pid --on-signal INT --on-signal TERM --inherit-variable lock_var

@@ -26,10 +26,17 @@ end
 
 function __tide_report_test_source_items --description "Source common item and async functions"
     set -l root $REPO_ROOT/functions
+    source "$root/_tide_report_cache_helpers.fish"
+    source "$root/_tide_report_lock_helpers.fish"
+    source "$root/_tide_report_time_helpers.fish"
     source "$root/_tide_report_handle_async_weather.fish"
     source "$root/_tide_report_handle_async_moon.fish"
+    source "$root/_tide_report_moon_math.fish"
     source "$root/_tide_item_weather.fish"
     source "$root/_tide_item_moon.fish"
+    source "$root/_tide_report_github_context.fish"
+    source "$root/_tide_report_github_parse.fish"
+    source "$root/_tide_report_github_fetch.fish"
     source "$root/_tide_item_github.fish"
     source "$root/_tide_report_tide_helpers.fish"
     source "$root/_tide_item_tide.fish"
@@ -40,8 +47,6 @@ __tide_report_apply_defaults g white normal
 
 set -q _tide_report_version; or set -g _tide_report_version "test"
 set -q tide_report_user_agent; or set -g tide_report_user_agent "tide-report/test"
-
-__tide_report_init_moon_constants g
 
 # Preserve compatibility with existing tests that assume setup preloads item functions.
 __tide_report_test_source_items

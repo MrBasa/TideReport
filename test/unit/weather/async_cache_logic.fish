@@ -44,9 +44,7 @@ set -l cache "$HOME/.cache/tide-report/weather.json"
 
 @test "handle_async_weather with lock held and missing cache shows unavailable" (
     command rm -f "$cache"
-    set -l now (command date +%s)
     mkdir -p "$HOME/.cache/tide-report/locks/weather.lock"
-    printf '%s\n' "$now" > "$HOME/.cache/tide-report/locks/weather.lock/ts"
     __tide_report_test_reset_print_capture
     _tide_report_handle_async_weather weather "$cache" 300 900 "NA" red 5
     set -l st $status
@@ -57,9 +55,7 @@ set -l cache "$HOME/.cache/tide-report/weather.json"
 @test "handle_async_weather stale cache with lock held still returns valid" (
     echo '{"temp_c":12}' > "$cache"
     __tide_report_test_set_cache_age "$cache" 500
-    set -l now (command date +%s)
     mkdir -p "$HOME/.cache/tide-report/locks/weather.lock"
-    printf '%s\n' "$now" > "$HOME/.cache/tide-report/locks/weather.lock/ts"
     __tide_report_test_reset_print_capture
     _tide_report_handle_async_weather weather "$cache" 300 900 "NA" red 5
     set -l st $status

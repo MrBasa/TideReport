@@ -2,11 +2,10 @@
 ## Used by the install wizard. Accepts lat,lng (forgiving: optional space around comma), city name, or postal code.
 ## On success: echo one line (resolved display string) to stdout and return 0. On failure: return 1.
 
-if not functions -q __tide_report_openmeteo_resolve_location
-    source (status filename | path dirname)/_tide_report_weather_helpers.fish
-end
-
 function _tide_report_validate_weather_location --description "Validate location via Open-Meteo; on success echo resolved display string" --argument-names input
+    if not functions -q __tide_report_openmeteo_resolve_location
+        source (status dirname)/_tide_report_weather_helpers.fish
+    end
     set -l raw (string trim -- "$input")
     if test -z "$raw"
         return 1
@@ -14,6 +13,8 @@ function _tide_report_validate_weather_location --description "Validate location
 
     set -l timeout_sec 6
     set -q tide_report_service_timeout_millis && set timeout_sec (math --scale=0 "$tide_report_service_timeout_millis / 1000")
+    set -l user_agent "tide-report/unknown"
+    set -q tide_report_user_agent; and set user_agent $tide_report_user_agent
 
     set -l lat ""
     set -l lon ""
@@ -22,6 +23,8 @@ function _tide_report_validate_weather_location --description "Validate location
     set -l admin1 ""
     set -l country ""
     set -l is_coords false
+    set -l coords
+    set -l geocoded
 
     if set coords (__tide_report_openmeteo_parse_lat_lon "$raw")
         set is_coords true
@@ -41,7 +44,7 @@ function _tide_report_validate_weather_location --description "Validate location
 
     set -l tz_escaped (string escape --style url "$tz")
     set -l forecast_url "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m&timezone=$tz_escaped"
-    set -l forecast_data (curl -s -A "$tide_report_user_agent" --max-time $timeout_sec "$forecast_url")
+    set -l forecast_data (curl -s -A "$user_agent" --max-time $timeout_sec "$forecast_url")
     if test $status -ne 0; or test -z "$forecast_data"
         echo (string trim -- "Location not found or weather unavailable.") >&2
         return 1

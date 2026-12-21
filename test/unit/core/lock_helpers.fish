@@ -28,8 +28,7 @@ end
     set -l now (command date +%s)
     set -l lock_dir (__tide_report_lock_path stale_lock)
     mkdir -p "$lock_dir"
-    set -l stale_ts (math $now - 200)
-    printf '%s\n' "$stale_ts" > "$lock_dir/ts"
+    __tide_report_test_set_cache_age "$lock_dir" 200
     __tide_report_lock_acquire stale_lock "$now" 120
     set -l st $status
     __tide_report_lock_release stale_lock

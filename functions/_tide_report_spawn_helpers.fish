@@ -22,7 +22,7 @@ function __tide_report_spawn_common_config --description "Config vars passed to 
         tide_report_weather_provider tide_report_weather_location \
         tide_report_wttr_url tide_report_weather_language tide_report_units \
         tide_report_moon_provider tide_report_service_timeout_millis \
-        tide_report_tide_station_id
+        tide_report_tide_station_id tide_time_format TZ _tide_report_version
 end
 
 function __tide_report_spawn_fish_inline --description "Run an inline fish script in a detached subprocess (no temp file)" --argument-names script_body

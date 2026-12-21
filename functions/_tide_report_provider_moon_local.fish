@@ -29,15 +29,14 @@ end
 
 ## Map Unix timestamp to a human-readable moon phase name using the local model.
 function __tide_report_moon_phase_from_unix --description "Map Unix time to a human-readable moon phase name" --argument-names unix_time
+    if not functions -q __tide_report_moon_phase_fraction_from_unix
+        source (status dirname)/_tide_report_moon_math.fish
+    end
     set -l phase_fraction (__tide_report_moon_phase_fraction_from_unix $unix_time)
     if test -z "$phase_fraction"
         return 1
     end
     __tide_report_moon_phase_name_from_fraction $phase_fraction
-end
-
-if not functions -q __tide_report_moon_phase_fraction_from_unix
-    source (status filename | path dirname)/_tide_report_moon_math.fish
 end
 
 ## Write a normalized moon.json using the offline local moon phase model.

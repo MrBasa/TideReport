@@ -43,15 +43,6 @@ function __tide_report_set_if_missing --description "Set a variable only when it
     end
 end
 
-function __tide_report_init_moon_constants --description "Initialize moon math constants once" --argument-names scope
-    __tide_report_set_if_missing "$scope" __tide_report_moon_PI (math --scale=max "acos(-1)")
-    __tide_report_set_if_missing "$scope" __tide_report_moon_rad (math --scale=max "$__tide_report_moon_PI / 180")
-    __tide_report_set_if_missing "$scope" __tide_report_moon_day_seconds 86400
-    __tide_report_set_if_missing "$scope" __tide_report_moon_J1970 2440588
-    __tide_report_set_if_missing "$scope" __tide_report_moon_J2000 2451545
-    __tide_report_set_if_missing "$scope" __tide_report_moon_obliquity (math --scale=max "$__tide_report_moon_rad * 23.4397")
-end
-
 function __tide_report_set_symbol_default --description "Set a symbol/color var if unset or matching any known default/legacy value" --argument-names scope var_name target_val
     set -l should_set false
     if not set -q $var_name
@@ -142,6 +133,10 @@ end
 function __tide_report_apply_defaults --description "Apply TideReport defaults for the requested variable scope" --argument-names scope default_color default_bg_color use_nf
     set -q use_nf[1]; or set use_nf true
 
+    set -l ver "unknown"
+    set -q _tide_report_version; and test -n "$_tide_report_version"; and set ver "$_tide_report_version"
+    __tide_report_set_if_missing "$scope" tide_report_user_agent "tide-report/$ver"
+    __tide_report_set_if_missing "$scope" tide_report_log_expected 1
     __tide_report_set_if_missing "$scope" tide_report_service_timeout_millis 6000
     __tide_report_set_if_missing "$scope" tide_report_wttr_url "https://wttr.in"
     __tide_report_set_if_missing "$scope" tide_report_weather_provider "openmeteo"

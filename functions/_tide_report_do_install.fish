@@ -2,10 +2,10 @@ function _tide_report_do_install --description "Install TideReport defaults and 
     set -q context[1]; or set context install
 
     if not functions -q __tide_report_apply_defaults
-        source (status filename | path dirname)/_tide_report_defaults.fish
+        source (status dirname)/_tide_report_defaults.fish
     end
     if not functions -q _tide_report_install_show_preview
-        source (status filename | path dirname)/_tide_report_prompt_helpers.fish
+        source (status dirname)/_tide_report_prompt_helpers.fish
     end
 
     set -l default_color $tide_time_color
@@ -104,7 +104,7 @@ function _tide_report_do_install --description "Install TideReport defaults and 
     end
 
     if not functions -q _tide_report_run_health_checks
-        source (status filename | path dirname)/_tide_report_health_checks.fish
+        source (status dirname)/_tide_report_health_checks.fish
     end
     set -l skip_nf ""
     test "$use_nf" = false; and set skip_nf skip_nf_notice

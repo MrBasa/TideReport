@@ -7,7 +7,7 @@
 ## Usage: fish scripts/fetch_moon_phase_fixture.fish
 ## Output: test/fixtures/moon/suncalc_reference.json
 
-set -l script_dir (path dirname (status filename))
+set -l script_dir (status dirname)
 set -l generator "$script_dir/generate_moon_suncalc_fixture.mjs"
 
 if not command -sq node

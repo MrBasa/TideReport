@@ -10,7 +10,7 @@ end
 
 function __tide_report_github_file_mtime --description "Return file mtime using Fish builtins (alias of __tide_report_file_mtime)" --argument-names file_path
     if not functions -q __tide_report_file_mtime
-        source (status filename | path dirname)/_tide_report_cache_helpers.fish
+        source (status dirname)/_tide_report_cache_helpers.fish
     end
     __tide_report_file_mtime "$file_path"
 end
@@ -52,7 +52,8 @@ function __tide_report_github_auth_ok --description "Return whether gh is authen
 end
 
 function __tide_report_github_unavailable_display --description "Unavailable segment text; appends !auth from cached background error sidecar" --argument-names cache_file
-    set -l text $tide_report_github_unavailable_text
+    set -l text "…"
+    set -q tide_report_github_unavailable_text; and set text $tide_report_github_unavailable_text
     if test -n "$cache_file"
         set -l err ""
         read -l err <? (__tide_report_github_err_file "$cache_file") 2>/dev/null
@@ -94,7 +95,7 @@ function __tide_report_github_ci_effective_refresh --description "Return CI cach
 
     if test -n "$ci_lock_var"
         if not functions -q __tide_report_lock_held
-            source (status filename | path dirname)/_tide_report_lock_helpers.fish
+            source (status dirname)/_tide_report_lock_helpers.fish
         end
         if __tide_report_lock_held "$ci_lock_var"
             echo $tide_report_github_ci_running_refresh_seconds

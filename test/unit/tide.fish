@@ -5,6 +5,7 @@ set -l fixtures (dirname (dirname (status filename)))/fixtures
 ## Stub _tide_print_item so tide parser tests can load plugin code without Tide.
 function _tide_print_item --description "Stub Tide's _tide_print_item for tide unit tests"
 end
+source "$root/_tide_report_time_helpers.fish"
 source "$root/_tide_report_tide_helpers.fish"
 
 set -g tide_time_format "%H:%M"

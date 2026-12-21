@@ -78,7 +78,7 @@ function _tide_report_run_wizard --description "Interactive TideReport configura
         set -l ip_line ""
         if command -q curl; and command -q jq
             if not functions -q __tide_report_openmeteo_wizard_ip_line
-                source (status filename | path dirname)/_tide_report_weather_helpers.fish
+                source (status dirname)/_tide_report_weather_helpers.fish
             end
             echo (set_color brcyan)"Retrieving location..."(set_color normal)
             set ip_line (__tide_report_openmeteo_wizard_ip_line 5)

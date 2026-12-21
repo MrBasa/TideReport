@@ -2,8 +2,8 @@
 ## Writes to $XDG_STATE_HOME/tide-report/tide-report.log (fallback ~/.local/state).
 
 function _tide_report_log_expected --description "Append one line (timestamp, version, category, message) to the TideReport diagnostic log" --argument-names category message
-    set -q tide_report_log_expected || return
-    set -l v "$tide_report_log_expected"
+    set -l v 1
+    set -q tide_report_log_expected; and set v "$tide_report_log_expected"
     string match -q -r '^(0|false|no|off)$' (string lower -- "$v") && return
 
     set -l state "$HOME/.local/state"

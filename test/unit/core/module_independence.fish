@@ -6,7 +6,6 @@ end
 
 set -g tide_report_log_expected 1
 __tide_report_apply_defaults g white normal
-__tide_report_init_moon_constants g
 
 source (dirname (dirname (status filename)))/../helpers/setup.fish
 

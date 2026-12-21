@@ -33,6 +33,19 @@ function __tide_report_powerline_sep --description "set_color for a Powerline se
 end
 
 function _tide_report_install_show_preview --description "Echo sample output for one item or all items with separators" --argument-names which_item weather_format default_bg_color
+    set -l _dir (status dirname)
+    if not functions -q __tide_report_render_github
+        source "$_dir/_tide_report_github_parse.fish"
+    end
+    if not functions -q __tide_report_render_weather
+        source "$_dir/_tide_item_weather.fish"
+    end
+    if not functions -q __tide_report_get_moon_emoji
+        source "$_dir/_tide_item_moon.fish"
+    end
+    if not functions -q __tide_report_render_tide
+        source "$_dir/_tide_report_tide_helpers.fish"
+    end
     set -q which_item || set which_item all
     set -q weather_format || set weather_format medium
     set -q default_bg_color || set default_bg_color (set -q tide_time_bg_color && echo $tide_time_bg_color || echo "normal")

@@ -2,18 +2,25 @@
 ## Resolved location can come from: env TIDE_REPORT_RESOLVED_LOCATION (lat,lon),
 ## IP geo when location empty, lat,lon pattern in tide_report_weather_location, or geocoding API.
 
-if not functions -q __tide_report_iso8601_to_unix
-    source (status filename | path dirname)/_tide_report_time_helpers.fish
-end
-if not functions -q __tide_report_openmeteo_resolve_location
-    source (status filename | path dirname)/_tide_report_weather_helpers.fish
-end
-if not functions -q __tide_report_write_json_cache
-    source (status filename | path dirname)/_tide_report_cache_helpers.fish
-end
-
 function __tide_report_provider_weather_openmeteo --description "Fetch weather from Open-Meteo, normalize, and write weather.json" --argument-names weather_cache timeout_sec lock_var
-    if not set resolved (__tide_report_openmeteo_resolve_location "$tide_report_weather_location" "$timeout_sec" true)
+    set -l _dir (status dirname)
+    if not functions -q __tide_report_iso8601_to_unix
+        source "$_dir/_tide_report_time_helpers.fish"
+    end
+    if not functions -q __tide_report_openmeteo_resolve_location
+        source "$_dir/_tide_report_weather_helpers.fish"
+    end
+    if not functions -q __tide_report_write_json_cache
+        source "$_dir/_tide_report_cache_helpers.fish"
+    end
+
+    set -l weather_loc ""
+    set -q tide_report_weather_location; and set weather_loc $tide_report_weather_location
+    set -l user_agent "tide-report/unknown"
+    set -q tide_report_user_agent; and set user_agent $tide_report_user_agent
+
+    set -l resolved
+    if not set resolved (__tide_report_openmeteo_resolve_location "$weather_loc" "$timeout_sec" true)
         functions -q _tide_report_log_expected && _tide_report_log_expected weather "geocoding failed or invalid location"
         return
     end
@@ -23,30 +30,49 @@ function __tide_report_provider_weather_openmeteo --description "Fetch weather f
 
     set -l tz_escaped (string escape --style url "$tz")
     set -l forecast_url "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,uv_index,apparent_temperature&daily=sunrise,sunset&timezone=$tz_escaped"
-    set -l forecast_data (curl -s -A "$tide_report_user_agent" --max-time $timeout_sec "$forecast_url")
+    set -l forecast_data (curl -s -A "$user_agent" --max-time $timeout_sec "$forecast_url")
     if test $status -ne 0; or test -z "$forecast_data"
         functions -q _tide_report_log_expected && _tide_report_log_expected weather "API unavailable or invalid response"
         return
     end
-    if not printf "%s" "$forecast_data" | jq -e '.current.temperature_2m != null' 2>/dev/null >/dev/null
+    set -l extract_line (printf "%s" "$forecast_data" | jq -e -r '
+        if (.current.temperature_2m == null) then
+            error("missing temp")
+        else
+            [
+                .current.temperature_2m,
+                (.current.apparent_temperature // .current.temperature_2m),
+                .current.weather_code,
+                .current.wind_speed_10m,
+                .current.wind_direction_10m,
+                .current.relative_humidity_2m,
+                (.current.uv_index // 0),
+                (.daily.sunrise[0] // ""),
+                (.daily.sunset[0] // "")
+            ] | map(tostring) | join("\t")
+        end
+    ' 2>/dev/null)
+    if test $status -ne 0; or test -z "$extract_line"
         functions -q _tide_report_log_expected && _tide_report_log_expected weather "API unavailable or invalid response"
         return
     end
-    set -l tc (printf "%s" "$forecast_data" | jq -r '.current.temperature_2m')
-    set -l tf (math "floor($tc * 9 / 5 + 32 + 0.5)")
-    set -l fc (printf "%s" "$forecast_data" | jq -r '.current.apparent_temperature // .current.temperature_2m')
-    set -l ff (math "floor($fc * 9 / 5 + 32 + 0.5)")
-    set -l wmo (printf "%s" "$forecast_data" | jq -r '.current.weather_code')
+    set -l tc ""
+    set -l fc ""
+    set -l wmo ""
+    set -l wk ""
+    set -l deg ""
+    set -l hu ""
+    set -l uv ""
+    set -l sunrise_iso ""
+    set -l sunset_iso ""
+    printf '%s\n' "$extract_line" | read -d \t tc fc wmo wk deg hu uv sunrise_iso sunset_iso
+
+    set -l tf (math --scale=0 --scale-mode=round "$tc * 9 / 5 + 32")
+    set -l ff (math --scale=0 --scale-mode=round "$fc * 9 / 5 + 32")
     set -l cc (__tide_report_wmo_to_condition_code "$wmo")
     set -l ct (__tide_report_wmo_to_condition_text "$wmo")
-    set -l wk (printf "%s" "$forecast_data" | jq -r '.current.wind_speed_10m')
-    set -l wm (math "floor($wk * 0.621371 + 0.5)")
-    set -l deg (printf "%s" "$forecast_data" | jq -r '.current.wind_direction_10m')
+    set -l wm (math --scale=0 --scale-mode=round "$wk * 0.621371")
     set -l wd (__tide_report_degrees_to_16point "$deg")
-    set -l hu (printf "%s" "$forecast_data" | jq -r '.current.relative_humidity_2m')
-    set -l uv (printf "%s" "$forecast_data" | jq -r '.current.uv_index // 0')
-    set -l sunrise_iso (printf "%s" "$forecast_data" | jq -r '.daily.sunrise[0] // ""')
-    set -l sunset_iso (printf "%s" "$forecast_data" | jq -r '.daily.sunset[0] // ""')
     set -l su ""
     set -l sv ""
     if test -n "$sunrise_iso"
@@ -58,6 +84,7 @@ function __tide_report_provider_weather_openmeteo --description "Fetch weather f
     set -l normalized (__tide_report_build_weather_normalized_json $tc $tf $fc $ff $cc "$ct" $wk $wm "$wd" $hu $uv "$su" "$sv")
     if test -n "$normalized"; and printf "%s" "$normalized" | jq -e '.temp_c != null' 2>/dev/null >/dev/null
         __tide_report_write_json_cache "$weather_cache" "$normalized"
+        __tide_report_write_weather_fields_sidecar "$weather_cache" "$tc" "$tf" "$fc" "$ff" "$cc" "$wk" "$wm" "$wd" "$hu" "$uv" "$su" "$sv" "$ct"
     end
 end
 

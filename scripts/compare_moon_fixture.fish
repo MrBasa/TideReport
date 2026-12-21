@@ -4,7 +4,7 @@
 ## computes local values at exact fixture timestamps, reports summary and worst diffs.
 ## Requires: jq, and moon math (sourced below).
 
-set -l script_dir (path dirname (status filename))
+set -l script_dir (status dirname)
 set -l repo_root (path dirname $script_dir)
 set -l fixture_file "$repo_root/test/fixtures/moon/suncalc_reference.json"
 
@@ -12,14 +12,6 @@ if not test -f "$fixture_file"
     echo "compare_moon_fixture.fish: fixture not found: $fixture_file" >&2
     exit 1
 end
-
-# Moon constants (same as conf.d)
-set -q __tide_report_moon_PI; or set -g __tide_report_moon_PI (math --scale=max "acos(-1)")
-set -q __tide_report_moon_rad; or set -g __tide_report_moon_rad (math --scale=max "$__tide_report_moon_PI / 180")
-set -q __tide_report_moon_day_seconds; or set -g __tide_report_moon_day_seconds 86400
-set -q __tide_report_moon_J1970; or set -g __tide_report_moon_J1970 2440588
-set -q __tide_report_moon_J2000; or set -g __tide_report_moon_J2000 2451545
-set -q __tide_report_moon_obliquity; or set -g __tide_report_moon_obliquity (math --scale=max "$__tide_report_moon_rad * 23.4397")
 
 source "$repo_root/functions/_tide_report_moon_math.fish"
 

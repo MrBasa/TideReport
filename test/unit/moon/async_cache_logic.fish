@@ -61,9 +61,7 @@ set -l cache "$HOME/.cache/tide-report/moon.json"
 @test "handle_async_moon with lock held and missing cache shows unavailable" (
     command rm -f "$cache"
     set -g tide_report_moon_provider local
-    set -l now (command date +%s)
     mkdir -p "$HOME/.cache/tide-report/locks/moon.lock"
-    printf '%s\n' "$now" > "$HOME/.cache/tide-report/locks/moon.lock/ts"
     __tide_report_test_reset_print_capture
     _tide_report_handle_async_moon moon "$cache" 10 20 "NA" red 5
     set -l st $status

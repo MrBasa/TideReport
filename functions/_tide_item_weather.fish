@@ -2,18 +2,23 @@
 ##
 ## This is the main function that Tide calls to display the weather.
 
-if not functions -q __tide_report_format_unix_time
-    source (status filename | path dirname)/_tide_report_time_helpers.fish
-end
-
 function _tide_item_weather --description "Displays weather, fetches asynchronously from JSON"
+    if not functions -q _tide_report_handle_async_weather
+        source (status dirname)/_tide_report_handle_async_weather.fish
+    end
     set -l item_name "weather"
     set -l cache_file "$HOME/.cache/tide-report/weather.json"
-    set -l refresh_seconds $tide_report_weather_refresh_seconds
-    set -l expire_seconds $tide_report_weather_expire_seconds
-    set -l unavailable_text $tide_report_weather_unavailable_text
-    set -l unavailable_color $tide_report_weather_unavailable_color
-    set -l timeout_sec (math --scale=0 "$tide_report_service_timeout_millis / 1000")
+    set -l refresh_seconds 300
+    set -q tide_report_weather_refresh_seconds; and set refresh_seconds $tide_report_weather_refresh_seconds
+    set -l expire_seconds 900
+    set -q tide_report_weather_expire_seconds; and set expire_seconds $tide_report_weather_expire_seconds
+    set -l unavailable_text "🌦️…"
+    set -q tide_report_weather_unavailable_text; and set unavailable_text $tide_report_weather_unavailable_text
+    set -l unavailable_color red
+    set -q tide_report_weather_unavailable_color; and set unavailable_color $tide_report_weather_unavailable_color
+    set -l timeout_ms 6000
+    set -q tide_report_service_timeout_millis; and set timeout_ms $tide_report_service_timeout_millis
+    set -l timeout_sec (math --scale=0 "$timeout_ms / 1000")
 
     # 0 if cache is valid, 1 if not
     if _tide_report_handle_async_weather \
@@ -45,7 +50,8 @@ function __tide_report_render_weather --description "Render weather segment from
 
     ## --- Build the final output string ---
     # Normalize to a single string so replacements always run on one value (handles format set as multiple elements).
-    set -l fmt_src $tide_report_weather_format
+    set -l fmt_src "%c %t %d%w"
+    set -q tide_report_weather_format; and set fmt_src $tide_report_weather_format
     if set -q format_override[1]; and test -n "$format_override"
         set fmt_src $format_override
     end
@@ -60,52 +66,111 @@ function __tide_report_render_weather --description "Render weather segment from
     # Colorize %d wind arrow directly with Option A high-contrast ANSI color.
     set -l wind_rendered "$wind_arrow"
     if test -n "$wind_arrow"
-        set -q tide_report_weather_wind_color; or set -l tide_report_weather_wind_color F1FA8C
-        set -q tide_weather_color; or set -l tide_weather_color normal
-        set -l c_wind (set_color $tide_report_weather_wind_color)
-        set -l c_text (set_color $tide_weather_color)
+        set -l wind_color F1FA8C
+        set -q tide_report_weather_wind_color; and set wind_color $tide_report_weather_wind_color
+        set -l text_color normal
+        set -q tide_weather_color; and set text_color $tide_weather_color
+        set -l c_wind (set_color $wind_color)
+        set -l c_text (set_color $text_color)
         set wind_rendered "$c_wind$wind_arrow$c_text"
     end
     set output (string replace -a -- '%d' "$wind_rendered" "$output")
     echo "$output"
 end
 
-## --- Parser Function (reads normalized weather.json) ---
+## --- Parser Function (reads sidecar weather.json.fields with zero forks, falls back to jq) ---
 function __tide_report_parse_weather --description "Parse normalized weather.json and build formatted prompt string" --argument-names cache_file
-    set -l temp_field "temp_c"
-    set -l feels_like_field "feels_like_c"
-    set -l wind_field "wind_speed_kmh"
+    set -l tc ""
+    set -l tf ""
+    set -l fc ""
+    set -l ff ""
+    set -l code ""
+    set -l wk ""
+    set -l wm ""
+    set -l wind_dir ""
+    set -l humidity ""
+    set -l uv_index ""
+    set -l sunrise_utc ""
+    set -l sunset_utc ""
+    set -l cond_text ""
+
+    set -l fields_file "$cache_file.fields"
+    set -l used_sidecar false
+    if test -f "$fields_file"; and test -f "$cache_file"
+        set -l f_mtime (path mtime -- "$fields_file" 2>/dev/null)
+        set -l c_mtime (path mtime -- "$cache_file" 2>/dev/null)
+        if string match -qr '^[0-9]+$' -- "$f_mtime"; and string match -qr '^[0-9]+$' -- "$c_mtime"; and test "$f_mtime" -ge "$c_mtime"
+            read -d \t tc tf fc ff code wk wm wind_dir humidity uv_index sunrise_utc sunset_utc cond_text <? "$fields_file" 2>/dev/null
+            test -n "$tc"; and set used_sidecar true
+        end
+    end
+
+    if not $used_sidecar
+        set -l jq_line (jq -r '[(.temp_c // ""), (.temp_f // ""), (.feels_like_c // ""), (.feels_like_f // ""), (.condition_code // ""), (.wind_speed_kmh // ""), (.wind_speed_mph // ""), (.wind_dir_16 // ""), (.humidity // ""), (.uv_index // ""), (.sunrise_utc // ""), (.sunset_utc // ""), ((.condition_text // "") | gsub("[\t\r\n]+"; " "))] | map(tostring) | join("\t")' "$cache_file" 2>/dev/null)
+        if test -n "$jq_line"
+            printf '%s\n' "$jq_line" | read -d \t tc tf fc ff code wk wm wind_dir humidity uv_index sunrise_utc sunset_utc cond_text
+        end
+        if test -n "$tc"; and string match -q "$HOME/.cache/*" "$cache_file"
+            if not functions -q __tide_report_write_weather_fields_sidecar
+                source (status dirname)/_tide_report_weather_helpers.fish
+            end
+            __tide_report_write_weather_fields_sidecar "$cache_file" "$tc" "$tf" "$fc" "$ff" "$code" "$wk" "$wm" "$wind_dir" "$humidity" "$uv_index" "$sunrise_utc" "$sunset_utc" "$cond_text"
+        end
+    end
+
+    set -l temp "$tc"
+    set -l feels_like "$fc"
+    set -l wind "$wk"
     set -l wind_unit "km/h"
-    if test "$tide_report_units" = "u" # USCS
-        set temp_field "temp_f"
-        set feels_like_field "feels_like_f"
-        set wind_field "wind_speed_mph"
+    if set -q tide_report_units; and test "$tide_report_units" = "u" # USCS
+        set temp "$tf"
+        set feels_like "$ff"
+        set wind "$wm"
         set wind_unit "mph"
     end
 
-    set -l jq_query "[.$temp_field, .$feels_like_field, .condition_text, .condition_code, .$wind_field, .wind_dir_16, .humidity, .uv_index, .sunrise_utc, .sunset_utc] | join(\";\")"
-    jq -r "$jq_query" "$cache_file" 2>/dev/null | read -l -d \; temp feels_like cond_text code wind wind_dir humidity uv_index sunrise_utc sunset_utc
-
     if test -z "$temp"
-        set -l c_unavail (set_color $tide_report_weather_unavailable_color)
-        _tide_print_item weather "$c_unavail$tide_report_weather_unavailable_text"
+        set -l unavail_color red
+        set -q tide_report_weather_unavailable_color; and set unavail_color $tide_report_weather_unavailable_color
+        set -l unavail_text "🌦️…"
+        set -q tide_report_weather_unavailable_text; and set unavail_text $tide_report_weather_unavailable_text
+        set -l c_unavail (set_color $unavail_color)
+        _tide_print_item weather "$c_unavail$unavail_text"
         return
     end
 
     ## --- Format String Replacements ---
-    set -l temp_val (math "floor($temp + 0.5)")
+    set -l temp_val (math --scale=0 --scale-mode=round "$temp")
     set -l temp_str (printf "%+d°" $temp_val)
-    set cond_text (string replace -a '\t' ' ' -- $cond_text | string replace -ra ' {2,}' ' ')
+    set cond_text (string replace -ra '[\t ]+' ' ' -- "$cond_text")
     set -l cond_emoji (__tide_report_get_weather_emoji "$code")
-    set -l wind_val (math "floor($wind + 0.5)")
+    set -l wind_val (math --scale=0 --scale-mode=round "$wind")
     set -l wind_str "$wind_val$wind_unit"
     set -l humidity_str "$humidity%"
-    set -l feels_like_val (math "floor($feels_like + 0.5)")
+    set -l feels_like_val (math --scale=0 --scale-mode=round "$feels_like")
     set -l feels_like_str (printf "%+d°" $feels_like_val)
     set -l wind_arrow (__tide_report_get_wind_arrow "$wind_dir")
-    set -l uv_str $uv_index
-    set -l sunrise_str (__tide_report_format_unix_time "$sunrise_utc" $tide_time_format)
-    set -l sunset_str (__tide_report_format_unix_time "$sunset_utc" $tide_time_format)
+    set -l uv_str "$uv_index"
+
+    set -l fmt_src "%c %t %d%w"
+    set -q tide_report_weather_format; and set fmt_src $tide_report_weather_format
+    set -l fmt_str (string join ' ' $fmt_src)
+    set -l time_fmt "%H:%M"
+    set -q tide_time_format; and test -n "$tide_time_format"; and set time_fmt $tide_time_format
+    set -l sunrise_str ""
+    set -l sunset_str ""
+    if string match -q '*%S*' -- "$fmt_str"
+        if not functions -q __tide_report_format_unix_time
+            source (status dirname)/_tide_report_time_helpers.fish
+        end
+        set sunrise_str (__tide_report_format_unix_time "$sunrise_utc" $time_fmt)
+    end
+    if string match -q '*%s*' -- "$fmt_str"
+        if not functions -q __tide_report_format_unix_time
+            source (status dirname)/_tide_report_time_helpers.fish
+        end
+        set sunset_str (__tide_report_format_unix_time "$sunset_utc" $time_fmt)
+    end
 
     set -l out (__tide_report_render_weather "$temp_str" "$feels_like_str" "$cond_emoji" "$cond_text" "$wind_str" "$wind_arrow" "$humidity_str" "$uv_str" "$sunrise_str" "$sunset_str")
     _tide_print_item weather "$out"

@@ -12,26 +12,32 @@ function __tide_report_lock_path --description "Return the lock directory for a 
 end
 
 function __tide_report_lock_acquire --description "Acquire a cache lock when absent or stale" --argument-names lock_name now ttl_seconds
+    if not set -q ttl_seconds[1]
+        if test -n "$now"
+            set ttl_seconds "$now"
+        else
+            set ttl_seconds 120
+        end
+    end
     set -l lock_root (__tide_report_lock_root)
     set -l lock_dir (__tide_report_lock_path "$lock_name")
-    set -l ts_file "$lock_dir/ts"
 
     mkdir -p "$lock_root" 2>/dev/null
     if mkdir "$lock_dir" 2>/dev/null
-        printf "%s\n" "$now" > "$ts_file"
         return 0
     end
 
-    set -l lock_time 0
-    if test -f "$ts_file"
-        set lock_time (string trim -- (cat "$ts_file" 2>/dev/null))
+    set -l lock_age (path mtime -R -- "$lock_dir" 2>/dev/null)
+    set -l is_stale false
+    if not string match -qr '^-?[0-9]+$' -- "$lock_age"
+        set is_stale true
+    else if test "$lock_age" -gt "$ttl_seconds"
+        set is_stale true
     end
-    string match -qr '^[0-9]+$' -- "$lock_time"; or set lock_time 0
 
-    if test (math "$now - $lock_time") -gt $ttl_seconds
+    if $is_stale
         command rm -rf "$lock_dir" 2>/dev/null
         if mkdir "$lock_dir" 2>/dev/null
-            printf "%s\n" "$now" > "$ts_file"
             return 0
         end
     end
@@ -49,6 +55,6 @@ function __tide_report_lock_held --description "Return success when a cache lock
     set -l lock_dir (__tide_report_lock_path "$lock_name")
     test -d "$lock_dir"; or return 1
     set -l lock_age (path mtime -R -- "$lock_dir" 2>/dev/null)
-    string match -qr '^[0-9]+$' -- "$lock_age"; or return 1
+    string match -qr '^-?[0-9]+$' -- "$lock_age"; or return 1
     test "$lock_age" -le "$ttl_seconds"
 end

@@ -13,14 +13,23 @@ function __tide_report_cache_state --description "Compute cache validity and bac
     set -l stale false
 
     if test -f "$cache_file"
-        set -l mod_time (__tide_report_file_mtime "$cache_file")
-        test -n "$mod_time"; or set mod_time 0
-        set -l cache_age (math $now - $mod_time)
-        if test $cache_age -le $expire_seconds
-            set cache_valid true
-            if test $cache_age -gt $refresh_seconds
+        set -l cache_age ""
+        if test -z "$now"
+            set cache_age (path mtime -R -- "$cache_file" 2>/dev/null)
+        else
+            set -l mod_time (__tide_report_file_mtime "$cache_file")
+            test -n "$mod_time"; or set mod_time 0
+            set cache_age (math $now - $mod_time)
+        end
+        if string match -qr '^-?[0-9]+$' -- "$cache_age"
+            if test $cache_age -le $expire_seconds
+                set cache_valid true
+                if test $cache_age -gt $refresh_seconds
+                    set trigger_fetch true
+                    set stale true
+                end
+            else
                 set trigger_fetch true
-                set stale true
             end
         else
             set trigger_fetch true

@@ -78,7 +78,7 @@ function _tide_report_health_prompt_list_reminders --description "Global prompt 
     set -l enabled (_tide_report_enabled_items)
     test (count $enabled) -gt 0; or return 0
 
-    source (status filename | path dirname)/_tide_report_prompt_helpers.fish
+    source (status dirname)/_tide_report_prompt_helpers.fish
     set -l left (set -q tide_left_prompt_items; and string join " " $tide_left_prompt_items; or echo "")
     set -l right (set -q tide_right_prompt_items; and string join " " $tide_right_prompt_items; or echo "")
     if set -q -g tide_left_prompt_items; or set -q -g tide_right_prompt_items
@@ -98,24 +98,30 @@ end
 function __tide_report_health_check_dependencies --description "H-1: jq and curl for enabled items" --argument-names enabled stream quiet
     set -l need_jq false
     set -l need_curl false
+    set -l jq_items
     set -l curl_items
+    set -l moon_provider local
+    set -q tide_report_moon_provider; and set moon_provider $tide_report_moon_provider
     for item in $enabled
-        set need_jq true
+        if contains -- $item github weather tide
+            set need_jq true
+            set -a jq_items $item
+        else if test "$item" = moon; and test "$moon_provider" = wttr
+            set need_jq true
+            set -a jq_items moon
+        end
         if contains -- $item weather tide
             set need_curl true
             set -a curl_items $item
         end
-        if contains -- $item moon
-            set -q tide_report_moon_provider; or set -l tide_report_moon_provider local
-            if test "$tide_report_moon_provider" = wttr
-                set need_curl true
-                contains -- moon $curl_items; or set -a curl_items moon
-            end
+        if test "$item" = moon; and test "$moon_provider" = wttr
+            set need_curl true
+            contains -- moon $curl_items; or set -a curl_items moon
         end
     end
 
     if $need_jq; and not __tide_report_health_cmd jq
-        set -l affected (string join ", " $enabled)
+        set -l affected (string join ", " $jq_items)
         __tide_report_health_warn "$stream" "jq is not installed (affects enabled items: $affected). The prompt will not block, but data stays unavailable."
         __tide_report_health_hint "$stream" "Install jq (see README Requirements)."
     end
@@ -142,7 +148,7 @@ function __tide_report_health_check_weather_location --description "H-2: invalid
     end
 
     if not functions -q _tide_report_validate_weather_location
-        source (status filename | path dirname)/_tide_report_validate_weather_location.fish
+        source (status dirname)/_tide_report_validate_weather_location.fish
     end
     set -l err (_tide_report_validate_weather_location "$loc" 2>&1 | string collect)
     if test $status -ne 0
@@ -285,7 +291,7 @@ function __tide_report_health_check_openmeteo_ip --description "H-9: Open-Meteo 
     end
 
     if not functions -q __tide_report_read_ip_location_cache
-        source (status filename | path dirname)/_tide_report_weather_helpers.fish
+        source (status dirname)/_tide_report_weather_helpers.fish
     end
     set -l now (command date +%s)
     set -l cached (__tide_report_read_ip_location_cache "$now" 86400 2>/dev/null)
