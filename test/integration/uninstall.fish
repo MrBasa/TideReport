@@ -1,5 +1,6 @@
 ## Integration tests: _tide_report_uninstall removes all TideReport artifacts.
 ## Runs uninstall in an isolated fish process (temp HOME/config) so user universals are not touched.
+# @fish-lsp-disable 7001 -- Fishtape injects @test via --init-command (test skips setup.fish intentionally)
 
 function _uninstall_test_run --argument-names test_name
     set -l root (pwd)

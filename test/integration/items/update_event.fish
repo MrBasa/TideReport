@@ -5,10 +5,11 @@ set -g HOME "$tmp/home"
 mkdir -p "$HOME/.cache/tide-report"
 touch "$HOME/.cache/tide-report/stale"
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/conf.d/tide_report.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../conf.d/tide_report.fish
 
 set -g __install_called 0
+# @fish-lsp-disable-next-line 4006
 function _tide_report_do_install
     set -g __install_called 1
 end
@@ -26,6 +27,7 @@ function _tide_report_run_wizard
     set -g __wizard_called 1
 end
 
+# @fish-lsp-disable-next-line 4006
 function _tide_report_do_install --argument-names context
     read -l -P "" wizard_reply
     if test "$context" = update

@@ -1,8 +1,8 @@
 ## Tide UTC: NOAA predictions are GMT; display time must convert to local time.
 ## Pins intended behavior for phase-1 BSD fix (see docs/backlog/phase-01-critical-bugs.md).
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_tide_helpers.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_tide_helpers.fish
 
 set -l fixture "$REPO_ROOT/test/fixtures/tide/predictions.json"
 set -l now (command date +%s)

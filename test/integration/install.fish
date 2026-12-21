@@ -1,5 +1,6 @@
 ## Integration tests: install/load validation.
 ## Catches syntax errors and load failures in install functions (e.g. truncated code, missing end).
+# @fish-lsp-disable 7001 -- Fishtape injects @test via --init-command (test skips setup.fish intentionally)
 
 function _install_test_run --argument-names test_name
     set -l root (pwd)

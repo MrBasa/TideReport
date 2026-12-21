@@ -1,6 +1,6 @@
 ## Integration: prompt item payload should not change across fish_emoji_width values.
 
-source (dirname (dirname (dirname (status filename))))/helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 function _strip_ansi --argument-names s
     string replace -r '\e\[[0-9;]*m' '' -- "$s"

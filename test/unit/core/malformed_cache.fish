@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_handle_async_tide.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_handle_async_tide.fish
 __tide_report_test_source_items
 
 set -l tmp (mktemp -d)

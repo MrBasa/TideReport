@@ -1,6 +1,6 @@
 ## Consolidated unit tests for weather helpers, renderer, and parser.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 set -g tide_report_weather_format "%c %t %d%w"
 set -l out (__tide_report_render_weather "+22°" "+21°" "☀️" "Clear" "12km/h" "󰁆" "65%" "" "" "" | string collect)

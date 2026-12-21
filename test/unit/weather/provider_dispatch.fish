@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_handle_async_weather.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_handle_async_weather.fish
 
 function __tide_report_provider_weather_wttr
     echo wttr

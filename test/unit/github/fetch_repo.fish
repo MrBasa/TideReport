@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_item_github.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_item_github.fish
 
 set -l fakebin "$REPO_ROOT/test/helpers/fake_bin"
 set -g PATH "$fakebin" $PATH

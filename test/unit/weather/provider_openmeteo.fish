@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_provider_weather_openmeteo.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_provider_weather_openmeteo.fish
 
 set -l fakebin "$REPO_ROOT/test/helpers/fake_bin"
 set -g PATH "$fakebin" $PATH
@@ -49,7 +49,7 @@ set -l max_time_file "$tmp/curl_max_time"
 ) -eq 0
 
 @test "openmeteo_fetch_ip_geo uses HTTPS and parses ipapi.co response" (
-    source "$REPO_ROOT/functions/_tide_report_weather_helpers.fish"
+    source (status dirname)/../../../functions/_tide_report_weather_helpers.fish
     set -gx TIDE_REPORT_TEST_CURL_IP_RESPONSE "$REPO_ROOT/test/fixtures/weather/ipapi_co.json"
     set -l ip_json (__tide_report_openmeteo_fetch_ip_geo 5 | string collect)
     set -l lat (printf "%s" "$ip_json" | jq -r '.latitude // .lat // empty')
@@ -58,7 +58,7 @@ set -l max_time_file "$tmp/curl_max_time"
 ) -eq 0
 
 @test "openmeteo_fetch_ip_geo falls back when ipapi returns non-json" (
-    source "$REPO_ROOT/functions/_tide_report_weather_helpers.fish"
+    source (status dirname)/../../../functions/_tide_report_weather_helpers.fish
     set -gx TIDE_REPORT_TEST_CURL_IP_RESPONSE 'Please contact us for a trial account'
     set -gx TIDE_REPORT_TEST_CURL_IP_GEOJS_RESPONSE "$REPO_ROOT/test/fixtures/weather/geojs_ip.json"
     set -l ip_json (__tide_report_openmeteo_fetch_ip_geo 5 | string collect)
@@ -68,7 +68,7 @@ set -l max_time_file "$tmp/curl_max_time"
 ) -eq 0
 
 @test "openmeteo_wizard_ip_line suppresses jq errors on provider failure" (
-    source "$REPO_ROOT/functions/_tide_report_weather_helpers.fish"
+    source (status dirname)/../../../functions/_tide_report_weather_helpers.fish
     set -gx TIDE_REPORT_TEST_CURL_IP_RESPONSE 'Please contact us for a trial account'
     set -e TIDE_REPORT_TEST_CURL_IP_GEOJS_RESPONSE
     set -l out (__tide_report_openmeteo_wizard_ip_line 5 2>&1 | string collect)

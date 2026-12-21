@@ -1,7 +1,7 @@
 ## Integration tests: moon item with local and wttr providers (fixture-based, no network).
 ## All providers produce normalized moon.json with .phase; parser is provider-agnostic.
 
-source (dirname (dirname (status filename)))/helpers/setup.fish
+source (status dirname)/../helpers/setup.fish
 
 ## --- Test 1: local provider with valid moon.json -> moon emoji ---
 set -g _test_home (mktemp -d)

@@ -1,6 +1,6 @@
 ## Unit: every tide_report_* default variable in _tide_report_defaults.fish is documented in README.md.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 @test "every default tide_report_* variable is documented in README.md" (
     set -l readme (command cat "$REPO_ROOT/README.md" | string collect)

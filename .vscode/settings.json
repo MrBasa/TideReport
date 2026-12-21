@@ -1,0 +1,6 @@
+{
+  "fish-lsp.initializationOptions": {
+    "fish_lsp_diagnostic_disable_error_codes": [2002, 2003, 4002, 4004, 4008],
+    "fish_lsp_max_diagnostics": 0
+  }
+}

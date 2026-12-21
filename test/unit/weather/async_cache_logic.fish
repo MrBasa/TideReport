@@ -1,4 +1,4 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 __tide_report_test_source_items
 
 set -l tmp (mktemp -d)

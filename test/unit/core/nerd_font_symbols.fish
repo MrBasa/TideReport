@@ -1,6 +1,6 @@
 ## Unit: Nerd Font detection, 3 icon themes (hybrid/nerd/unicode), and legacy migration.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 @test "has_nerd_font respects TIDE_REPORT_TEST_NERD_FONT hook" (
     set -lx TIDE_REPORT_TEST_NERD_FONT 1

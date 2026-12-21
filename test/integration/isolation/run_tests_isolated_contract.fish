@@ -1,4 +1,5 @@
 ## Integration: guard the isolated runner contract against regressions.
+# @fish-lsp-disable 7001 -- Fishtape injects @test via --init-command (test skips setup.fish intentionally)
 
 @test "isolated runner keeps fishtape inside isolated XDG config" (
     string match -q '*set -l fishtape_path "$XDG_CONFIG_HOME/fish/functions/fishtape.fish"*' (string collect < scripts/run_tests_isolated.fish)

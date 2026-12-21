@@ -1,7 +1,7 @@
 ## Consolidated unit tests for moon emoji mapping and local phase model.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_provider_moon_local.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_provider_moon_local.fish
 
 @test "Full Moon returns full moon emoji" (__tide_report_get_moon_emoji "Full Moon") = "🌕"
 @test "New Moon returns new moon emoji" (__tide_report_get_moon_emoji "New Moon") = "🌑"

@@ -1,6 +1,6 @@
 ## Regression: TERM=dumb produces empty set_color output; ensure text never vanishes via Cartesian product.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"

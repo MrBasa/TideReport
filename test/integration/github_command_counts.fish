@@ -1,4 +1,4 @@
-source (dirname (dirname (status filename)))/helpers/setup.fish
+source (status dirname)/../helpers/setup.fish
 
 set -g __tide_report_test_real_git (command -s git)
 set -g __tide_report_test_real_jq (command -s jq)
@@ -50,7 +50,7 @@ end
     set -lx XDG_CONFIG_HOME "$tmp/home/.config"
     set -lx PATH "$tmp/bin" $PATH
     cd "$REPO_ROOT"
-    source test/helpers/setup.fish
+    source (status dirname)/../helpers/setup.fish
     cd "$tmp/repo"
     set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci false
@@ -74,7 +74,7 @@ end
     set -lx XDG_CONFIG_HOME "$tmp/home/.config"
     set -lx PATH "$tmp/bin" $PATH
     cd "$REPO_ROOT"
-    source test/helpers/setup.fish
+    source (status dirname)/../helpers/setup.fish
     cd "$tmp/repo"
     set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci true
@@ -102,7 +102,7 @@ end
     set -lx XDG_CONFIG_HOME "$tmp/home/.config"
     set -lx PATH "$tmp/bin" $PATH
     cd "$REPO_ROOT"
-    source test/helpers/setup.fish
+    source (status dirname)/../helpers/setup.fish
     cd "$tmp/repo"
     set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci true
@@ -131,7 +131,7 @@ end
     set -lx XDG_CONFIG_HOME "$tmp/home/.config"
     set -lx PATH "$tmp/bin" $PATH
     cd "$REPO_ROOT"
-    source test/helpers/setup.fish
+    source (status dirname)/../helpers/setup.fish
     cd "$tmp/repo"
     set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci true

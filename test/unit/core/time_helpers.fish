@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_time_helpers.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_time_helpers.fish
 
 @test "iso8601_to_unix returns numeric epoch for ISO date-time" (
     set -l out (__tide_report_iso8601_to_unix "2027-01-01T12:00" | string collect)

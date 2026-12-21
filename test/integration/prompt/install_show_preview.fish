@@ -3,8 +3,8 @@
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
 mkdir -p "$HOME"
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_prompt_helpers.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_prompt_helpers.fish
 
 @test "install_show_preview github emits segment tokens" (
     set -l out (_tide_report_install_show_preview github medium normal 2>/dev/null | string collect)

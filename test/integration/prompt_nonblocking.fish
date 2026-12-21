@@ -5,7 +5,7 @@
 ## Wall-clock checks use a 1s threshold with fake curl/gh sleep of 3s. May be flaky on
 ## overloaded CI hosts; skip with default test run or retry locally when tuning spawn paths.
 
-source (dirname (dirname (status filename)))/helpers/setup.fish
+source (status dirname)/../helpers/setup.fish
 
 function __tide_report_test_reset_github_context --description "Clear session GitHub context between tests"
     set -e __tide_report_github_context_pwd 2>/dev/null

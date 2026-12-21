@@ -3,8 +3,8 @@
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
 mkdir -p "$HOME"
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_prompt_helpers.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_prompt_helpers.fish
 
 set -U tide_left_prompt_items git pwd
 set -U tide_right_prompt_items time

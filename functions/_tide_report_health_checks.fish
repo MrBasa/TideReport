@@ -273,7 +273,8 @@ function __tide_report_health_check_openmeteo_ip --description "H-9: Open-Meteo 
     set -q tide_report_weather_provider; or set -l tide_report_weather_provider openmeteo
     test "$tide_report_weather_provider" = openmeteo; or return 0
     set -q tide_report_weather_location; or set -l tide_report_weather_location ""
-    test -z (string trim -- "$tide_report_weather_location"); or return 0
+    set -l trimmed_location (string trim -- "$tide_report_weather_location")
+    test -z "$trimmed_location"; or return 0
 
     __tide_report_health_info "$stream" "Weather uses IP-based location with Open-Meteo. Pin a place with 'set -U tide_report_weather_location City' or tide-report configure if you need a fixed location."
 

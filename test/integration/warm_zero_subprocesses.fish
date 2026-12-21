@@ -1,6 +1,6 @@
 ## Integration: warm-cache prompt renders spawn zero external commands (date, jq, git, gh, curl).
 
-source (dirname (dirname (status filename)))/helpers/setup.fish
+source (status dirname)/../helpers/setup.fish
 
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"

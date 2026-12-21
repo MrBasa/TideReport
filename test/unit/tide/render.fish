@@ -1,6 +1,6 @@
 ## Consolidated unit tests for tide renderer and fixture parser.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 set -l out_high (__tide_report_render_tide H "14:30" 3.2 true | string collect)
 set -l plain_high (string replace -ra '\e\[[0-9;]*m' '' -- "$out_high")

@@ -1,6 +1,6 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_lock_helpers.fish"
-source "$REPO_ROOT/functions/_tide_item_github.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_lock_helpers.fish
+source (status dirname)/../../../functions/_tide_item_github.fish
 
 set -l tmp (mktemp -d)
 set -l home "$tmp/home"

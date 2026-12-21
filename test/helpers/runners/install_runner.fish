@@ -17,9 +17,9 @@ set -g tide_time_bg_color normal
 # Add plugin functions dir so _tide_report_do_install can be autoloaded
 set -g fish_function_path $root/functions $fish_function_path
 set -g REPO_ROOT $root
-source $root/test/helpers/setup.fish
+source (status dirname)/../setup.fish
 
-source $root/conf.d/tide_report.fish
+source (status dirname)/../../../conf.d/tide_report.fish
 
 function _install_test_prepare_wizard --argument-names root
     set -l fakebin $root/test/helpers/fake_bin

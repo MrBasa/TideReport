@@ -23,15 +23,15 @@ touch $HOME/.cache/tide-report/foo
 # Add plugin functions dir so _tide_report_do_install/_tide_report_do_uninstall can be autoloaded
 set -g fish_function_path $root/functions $fish_function_path
 
-source $root/conf.d/tide_report.fish
+source (status dirname)/../../../conf.d/tide_report.fish
 # Preload prompt item entry points so uninstall must erase them from the session.
 for _item in github weather moon tide
-    functions -q _tide_item_$_item; or source $root/functions/_tide_item_$_item.fish
+    functions -q _tide_item_$_item; or source "$root/functions/_tide_item_$_item.fish"
 end
 # Tide core must survive uninstall (regression: piped string match -r erased `tide`).
 set -l tide_stub_path $HOME/.config/fish/functions/tide.fish
 if test -f $tide_stub_path
-    source $tide_stub_path
+    source "$tide_stub_path"
 else
     function tide --description "Stub tide command for uninstall regression test"
         echo tide-stub

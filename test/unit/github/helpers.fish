@@ -1,6 +1,6 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_github_discover.fish"
-source "$REPO_ROOT/functions/_tide_item_github.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_github_discover.fish
+source (status dirname)/../../../functions/_tide_item_github.fish
 
 set -l tmp (mktemp -d)
 
@@ -64,7 +64,8 @@ set -l tmp (mktemp -d)
 @test "github_branch_from_head returns empty for detached HEAD" (
     mkdir -p "$tmp/git-detached"
     printf '%s\n' 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef' > "$tmp/git-detached/HEAD"
-    test -z (__tide_report_github_branch_from_head "$tmp/git-detached" | string collect)
+    set -l branch (__tide_report_github_branch_from_head "$tmp/git-detached" | string collect)
+    test -z "$branch"
     echo $status
 ) -eq 0
 

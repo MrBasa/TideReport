@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_health_checks.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_health_checks.fish
 
 set -l fakebin "$REPO_ROOT/test/helpers/fake_bin"
 set -gx TIDE_REPORT_TEST_SKIP_DOCTOR_NETWORK 1

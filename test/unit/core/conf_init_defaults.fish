@@ -1,4 +1,4 @@
-set -l repo_root (dirname (dirname (dirname (dirname (status filename)))))
+# @fish-lsp-disable 7001 -- Fishtape injects @test via --init-command (test skips setup.fish intentionally)
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
 mkdir -p "$HOME"
@@ -8,7 +8,7 @@ set -e -U tide_report_log_expected 2>/dev/null
 set -e -g tide_report_user_agent 2>/dev/null
 set -e -g tide_report_log_expected 2>/dev/null
 
-source "$repo_root/conf.d/tide_report.fish"
+source (status dirname)/../../../conf.d/tide_report.fish
 
 @test "conf init sets plugin version" -n "$_tide_report_version"
 @test "conf init does not write universal variables on shell startup" (
@@ -21,7 +21,7 @@ source "$repo_root/conf.d/tide_report.fish"
     echo $status
 ) -eq 0
 
-source "$repo_root/functions/_tide_report_defaults.fish"
+source (status dirname)/../../../functions/_tide_report_defaults.fish
 set -e tide_report_user_agent
 set -e tide_report_log_expected
 set -e tide_report_service_timeout_millis

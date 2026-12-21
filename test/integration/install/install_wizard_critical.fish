@@ -1,6 +1,6 @@
 ## Critical install behavior: defaults and prompt-item insertion paths.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 function _install_test_run --argument-names test_name
     set -l root $REPO_ROOT
@@ -58,7 +58,7 @@ end
 ) -eq 0
 
 @test "sync_prompt_items removes deselected TideReport items while preserving other items" (
-    source "$REPO_ROOT/functions/_tide_report_prompt_helpers.fish"
+    source (status dirname)/../../../functions/_tide_report_prompt_helpers.fish
     set -U tide_left_prompt_items os pwd git github
     set -U tide_right_prompt_items status weather moon tide time
     _tide_report_sync_prompt_items "" "weather moon"

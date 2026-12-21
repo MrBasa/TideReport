@@ -1,6 +1,6 @@
 ## Consolidated unit tests for GitHub render and fixture parse behavior.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 @test "render_github includes icon and stats" (
     set -l out (__tide_report_render_github 42 3 10 2 1 none | string collect)

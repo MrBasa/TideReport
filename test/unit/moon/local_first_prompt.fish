@@ -1,6 +1,6 @@
 ## Unit: first-prompt local moon computes synchronously and releases lock immediately.
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"

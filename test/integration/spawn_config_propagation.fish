@@ -1,7 +1,7 @@
 ## Integration: spawn config propagation preserves -gx/-g scope and multi-element lists.
 
-source (dirname (dirname (status filename)))/helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_spawn_helpers.fish"
+source (status dirname)/../helpers/setup.fish
+source (status dirname)/../../functions/_tide_report_spawn_helpers.fish
 
 @test "spawn_config_lines preserves -gx vs -g and escapes multi-element lists" (
     set -gx __tr_test_exp "Berlin, DE"

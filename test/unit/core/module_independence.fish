@@ -1,5 +1,5 @@
-set -l repo_root (dirname (dirname (dirname (dirname (status filename)))))
-source "$repo_root/functions/_tide_report_defaults.fish"
+set -l repo_root (path resolve (status dirname)/../../..)
+source (status dirname)/../../../functions/_tide_report_defaults.fish
 
 function _tide_print_item
 end
@@ -7,11 +7,11 @@ end
 set -g tide_report_log_expected 1
 __tide_report_apply_defaults g white normal
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 @test "moon handler autoload does not define weather providers" (
     functions --erase __tide_report_provider_weather_wttr __tide_report_provider_weather_openmeteo __tide_report_fetch_weather _tide_report_handle_async_moon 2>/dev/null
-    source "$repo_root/functions/_tide_report_handle_async_moon.fish"
+    source (status dirname)/../../../functions/_tide_report_handle_async_moon.fish
     not functions -q __tide_report_provider_weather_wttr
     and not functions -q __tide_report_provider_weather_openmeteo
     and not functions -q __tide_report_fetch_weather
@@ -24,7 +24,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     mkdir -p "$HOME/.cache/tide-report"
     functions --erase __tide_report_provider_weather_wttr __tide_report_provider_weather_openmeteo __tide_report_fetch_weather __tide_report_provider_moon_local _tide_report_handle_async_moon 2>/dev/null
     set -g tide_report_moon_provider local
-    source "$repo_root/functions/_tide_report_handle_async_moon.fish"
+    source (status dirname)/../../../functions/_tide_report_handle_async_moon.fish
     _tide_report_handle_async_moon moon "$HOME/.cache/tide-report/moon.json" 10 20 "NA" red 5
     set -l ok $status
     set -l no_weather (not functions -q __tide_report_provider_weather_wttr; and not functions -q __tide_report_fetch_weather; and echo 0; or echo 1)
@@ -43,7 +43,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     set -g tide_report_tide_expire_seconds 99999
     functions --erase _tide_item_tide __tide_report_parse_tide __tide_report_render_tide __tide_report_fetch_tide 2>/dev/null
     functions --erase __tide_report_gnu_date_cmd __tide_report_format_unix_time __tide_report_time_string_to_unix __tide_report_format_wttr_time 2>/dev/null
-    source "$repo_root/functions/_tide_item_tide.fish"
+    source (status dirname)/../../../functions/_tide_item_tide.fish
     _tide_item_tide
     set -l ok $status
     command rm -rf "$tmp"
@@ -60,7 +60,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     set -gx TIDE_REPORT_TEST_CURL_STATUS 0
     set -gx TIDE_REPORT_TEST_CURL_RESPONSE "$repo_root/test/fixtures/weather/wttr.json"
     functions --erase __tide_report_provider_weather_wttr __tide_report_time_string_to_unix __tide_report_gnu_date_cmd __tide_report_format_unix_time __tide_report_format_wttr_time 2>/dev/null
-    source "$repo_root/functions/_tide_report_provider_weather_wttr.fish"
+    source (status dirname)/../../../functions/_tide_report_provider_weather_wttr.fish
     __tide_report_provider_weather_wttr "$HOME/.cache/tide-report/weather.json" 5 weather
     set -l ok $status
     set -e TIDE_REPORT_TEST_CURL_STATUS

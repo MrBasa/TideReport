@@ -1,5 +1,5 @@
-source (dirname (dirname (status filename)))/../helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_report_tide_helpers.fish"
+source (status dirname)/../../helpers/setup.fish
+source (status dirname)/../../../functions/_tide_report_tide_helpers.fish
 
 set -l fixture "$REPO_ROOT/test/fixtures/tide/predictions.json"
 set -l now (command date +%s)

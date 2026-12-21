@@ -1,6 +1,7 @@
 ## Integration: tide-report CLI dispatcher.
+# @fish-lsp-disable 7001 -- tide-report is intentionally autoloaded via fish_function_path below
 
-source (dirname (dirname (status filename)))/../helpers/setup.fish
+source (status dirname)/../../helpers/setup.fish
 
 set -g _tide_report_version "9.9.9"
 set -g fish_function_path "$REPO_ROOT/functions" $fish_function_path
