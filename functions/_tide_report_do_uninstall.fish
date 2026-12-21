@@ -48,14 +48,16 @@ function _tide_report_do_uninstall --description "Remove TideReport items, vars,
     _tide_report_warn_global_prompt_items (string join " " $new_left) (string join " " $new_right)
 
     # Reload Tide while our item functions still exist so $_tide_*_items match updated universals.
-    if type -q tide
+    # Note: Tide's `tide reload` exits early in non-interactive shells, so also call
+    # `_tide_remove_unusable_items` directly when non-interactive.
+    if status is-interactive; and type -q tide
         tide reload 2>/dev/null
     else if functions -q _tide_remove_unusable_items
-        _tide_remove_unusable_items
+        _tide_remove_unusable_items 2>/dev/null
     end
 
     # Erase all universal variables we create. Intentionally leave tide_time_format (Tide core).
-    set -l vars_to_erase (set -U --names | string match -r '^_*(tide_report|tide_github|tide_weather|tide_moon|tide_tide).*')
+    set -l vars_to_erase (set -U --names | string match -r '^_*(?:tide_report|tide_github|tide_weather|tide_moon|tide_tide).*')
     for v in $vars_to_erase
         set -U -e $v
     end

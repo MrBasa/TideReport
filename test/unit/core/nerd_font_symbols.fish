@@ -13,6 +13,20 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     echo $status
 ) -eq 0
 
+@test "has_nerd_font detects PUA glyphs in Tide icons without PCRE2 errors" (
+    set -e TIDE_REPORT_TEST_NERD_FONT
+    set -l saved_git $tide_git_icon
+    set -g tide_git_icon ""
+    set -l err_file (mktemp)
+    _tide_report_has_nerd_font 2>"$err_file"
+    set -l st $status
+    set -l err_txt (command cat "$err_file" | string collect)
+    command rm -f "$err_file"
+    set -q saved_git[1]; and set -g tide_git_icon $saved_git; or set -e tide_git_icon
+    test $st -eq 0; and test -z "$err_txt"
+    echo $status
+) -eq 0
+
 @test "sync_default_symbols applies hybrid theme (default) with md-bug" (
     set -e tide_report_icon_theme tide_report_github_icon tide_report_github_icon_stars tide_report_github_icon_forks tide_report_github_icon_watchers tide_report_github_icon_issues tide_report_github_icon_prs tide_report_github_icon_ci_pass tide_report_tide_icon tide_report_tide_symbol_high tide_report_tide_symbol_low
     __tide_report_sync_default_symbols g hybrid

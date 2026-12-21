@@ -11,7 +11,7 @@ function _tide_report_has_nerd_font --description "Return 0 when a Nerd Font app
     set -q tide_pwd_icon; and set tide_glyphs "$tide_glyphs$tide_pwd_icon"
     set -q tide_left_prompt_separator_diff_color; and set tide_glyphs "$tide_glyphs$tide_left_prompt_separator_diff_color"
     set -q tide_right_prompt_prefix; and set tide_glyphs "$tide_glyphs$tide_right_prompt_prefix"
-    if test -n "$tide_glyphs"; and string match -qr '[\uE000-\uF8FF]' -- "$tide_glyphs"
+    if test -n "$tide_glyphs"; and string match -qr '[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFF}]' -- "$tide_glyphs"
         return 0
     end
 
