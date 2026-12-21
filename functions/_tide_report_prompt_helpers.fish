@@ -78,89 +78,102 @@ function _tide_report_install_show_preview --description "Echo sample output for
         set wind_sample "7mph"
     end
 
+    set -l wind_arrow (__tide_report_get_wind_arrow N)
     if test "$which_item" = "all"
         set -l gh_out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
         set -l w_fmt "%c %t %d%w"
         test "$weather_format" = "concise" && set w_fmt "%c %t"
-        test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) %h %d%w"
-        set -l weather_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" "$w_fmt" | string collect)
+        test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) 💧%h %d%w"
+        set -l weather_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
         set -l moon_out (__tide_report_get_moon_emoji "Full Moon")
         set -l tide_out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
 
+        set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
+        set -l c_gh (set_color $tide_github_color -b $tide_github_bg_color)
+        set -l c_conn (set_color $conn_color -b 000000)
+        set -l c_w (set_color $tide_weather_color -b $tide_weather_bg_color)
+        set -l c_m (set_color $tide_moon_color -b $tide_moon_bg_color)
+        set -l c_t (set_color $tide_tide_color -b $tide_tide_bg_color)
+        set -l c_norm (set_color normal)
+        set -l c_brw (set_color brwhite)
+
         set -l left_part ""
         if __tide_report_preview_show_leading_ellipsis
-            set left_part (set_color $tide_time_color -b $tide_github_bg_color)" … "
+            set left_part "$c_time … "
             if test -n "$lsep"
                 set left_part "$left_part"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
             end
         end
-        set left_part "$left_part"(set_color $tide_github_color -b $tide_github_bg_color)" $gh_out "
+        set left_part "$left_part$c_gh $gh_out "
         if test -n "$left_suffix"
             set left_part "$left_part"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color 000000)
         end
 
-        set -l mid (set_color $conn_color -b 000000)"$conn_icon"(set_color normal)
+        set -l mid "$c_conn$conn_icon$c_norm"
 
         set -l right_parts ""
         if test -n "$right_prefix"
             set right_parts "$right_parts"(__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color 000000)
         end
         if __tide_report_preview_show_leading_ellipsis
-            set right_parts "$right_parts"(set_color $tide_time_color -b $tide_weather_bg_color)" … "
+            set -l c_rtime (set_color $tide_time_color -b $tide_weather_bg_color)
+            set right_parts "$right_parts$c_rtime … "
             if test -n "$rsep"
                 set right_parts "$right_parts"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
             end
-        else if test -n "$rsep"
-            set right_parts "$right_parts"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
         end
-        set right_parts "$right_parts"(set_color $tide_weather_color -b $tide_weather_bg_color)" $weather_out"
+        set right_parts "$right_parts$c_w $weather_out"
         if test -n "$rsep"
             set right_parts "$right_parts"(__tide_report_powerline_sep " $rsep " $tide_moon_bg_color $tide_weather_bg_color)
         end
-        set right_parts "$right_parts"(set_color $tide_moon_color -b $tide_moon_bg_color)"$moon_out"
+        set right_parts "$right_parts$c_m$moon_out"
         if test -n "$rsep"
             set right_parts "$right_parts"(__tide_report_powerline_sep " $rsep " $tide_tide_bg_color $tide_moon_bg_color)
         end
-        set right_parts "$right_parts"(set_color $tide_tide_color -b $tide_tide_bg_color)"$tide_out"(set_color normal)
+        set right_parts "$right_parts$c_t$tide_out $c_norm"
 
-        echo (set_color brwhite)"$left_part$mid$right_parts"(set_color normal)
+        echo "$c_brw$left_part$mid$right_parts$c_norm"
         return
     end
 
+    set -l c_norm (set_color normal)
+    set -l c_brw (set_color brwhite)
     switch "$which_item"
         case github
             set -l out (__tide_report_render_github 86 75 30 9 42 pass | string collect)
             set -l line ""
             if __tide_report_preview_show_leading_ellipsis
-                set line (set_color $tide_time_color -b $tide_github_bg_color)" … "
+                set -l c_time (set_color $tide_time_color -b $tide_github_bg_color)
+                set line "$c_time … "
                 if test -n "$lsep"
                     set line "$line"(__tide_report_powerline_sep "$lsep " $tide_github_bg_color $tide_github_bg_color)
                 end
             end
-            set line "$line"(set_color $tide_github_color -b $tide_github_bg_color)" $out "
+            set -l c_gh (set_color $tide_github_color -b $tide_github_bg_color)
+            set line "$line$c_gh $out "
             if test -n "$left_suffix"
                 set line "$line"(__tide_report_powerline_sep "$left_suffix" $tide_github_bg_color 000000)
             end
-            echo (set_color brwhite)"$line"(set_color normal)
+            echo "$c_brw$line$c_norm"
         case weather
             set -l w_fmt "%c %t %d%w"
             test "$weather_format" = "concise" && set w_fmt "%c %t"
-            test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) %h %d%w"
-            set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" "$w_fmt" | string collect)
+            test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) 💧%h %d%w"
+            set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "$wind_arrow" "65%" "" "" "" "$w_fmt" | string collect)
             set -l line ""
             if test -n "$right_prefix"
                 set line (__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color 000000)
             end
             if __tide_report_preview_show_leading_ellipsis
-                set line "$line"(set_color $tide_time_color -b $tide_weather_bg_color)" … "
+                set -l c_time (set_color $tide_time_color -b $tide_weather_bg_color)
+                set line "$line$c_time … "
                 if test -n "$rsep"
                     set line "$line"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
                 end
-            else if test -n "$rsep"
-                set line "$line"(__tide_report_powerline_sep "$rsep " $tide_weather_bg_color $tide_weather_bg_color)
             end
-            set line "$line"(set_color $tide_weather_color -b $tide_weather_bg_color)" $out"(set_color normal)
-            echo (set_color brwhite)"$line"(set_color normal)
+            set -l c_w (set_color $tide_weather_color -b $tide_weather_bg_color)
+            set line "$line$c_w $out $c_norm"
+            echo "$c_brw$line$c_norm"
         case moon
             set -l out (__tide_report_get_moon_emoji "Full Moon")
             set -l line ""
@@ -168,15 +181,15 @@ function _tide_report_install_show_preview --description "Echo sample output for
                 set line (__tide_report_powerline_sep "$right_prefix" $tide_moon_bg_color 000000)
             end
             if __tide_report_preview_show_leading_ellipsis
-                set line "$line"(set_color $tide_time_color -b $tide_moon_bg_color)" … "
+                set -l c_time (set_color $tide_time_color -b $tide_moon_bg_color)
+                set line "$line$c_time … "
                 if test -n "$rsep"
                     set line "$line"(__tide_report_powerline_sep "$rsep " $tide_moon_bg_color $tide_moon_bg_color)
                 end
-            else if test -n "$rsep"
-                set line "$line"(__tide_report_powerline_sep "$rsep " $tide_moon_bg_color $tide_moon_bg_color)
             end
-            set line "$line"(set_color $tide_moon_color -b $tide_moon_bg_color)" $out "(set_color normal)
-            echo (set_color brwhite)"$line"(set_color normal)
+            set -l c_m (set_color $tide_moon_color -b $tide_moon_bg_color)
+            set line "$line$c_m $out $c_norm"
+            echo "$c_brw$line$c_norm"
         case tide
             set -l out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
             set -l line ""
@@ -184,15 +197,15 @@ function _tide_report_install_show_preview --description "Echo sample output for
                 set line (__tide_report_powerline_sep "$right_prefix" $tide_tide_bg_color 000000)
             end
             if __tide_report_preview_show_leading_ellipsis
-                set line "$line"(set_color $tide_time_color -b $tide_tide_bg_color)" … "
+                set -l c_time (set_color $tide_time_color -b $tide_tide_bg_color)
+                set line "$line$c_time … "
                 if test -n "$rsep"
                     set line "$line"(__tide_report_powerline_sep "$rsep " $tide_tide_bg_color $tide_tide_bg_color)
                 end
-            else if test -n "$rsep"
-                set line "$line"(__tide_report_powerline_sep "$rsep " $tide_tide_bg_color $tide_tide_bg_color)
             end
-            set line "$line"(set_color $tide_tide_color -b $tide_tide_bg_color)" $out "(set_color normal)
-            echo (set_color brwhite)"$line"(set_color normal)
+            set -l c_t (set_color $tide_tide_color -b $tide_tide_bg_color)
+            set line "$line$c_t $out $c_norm"
+            echo "$c_brw$line$c_norm"
     end
 end
 

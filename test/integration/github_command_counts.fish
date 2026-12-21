@@ -147,7 +147,7 @@ end
 
     set -l ok 1
     test -s "$tmp/calls.log" && set ok 0
-    string match -q '*✗*' "$_tide_print_item_last_argv[2]" || set ok 0
+    string match -q '*❌*' "$_tide_print_item_last_argv[2]" || set ok 0
     cd "$REPO_ROOT"
     command rm -rf "$tmp"
     echo $ok

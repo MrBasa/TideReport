@@ -6,12 +6,28 @@ source "$REPO_ROOT/functions/_tide_item_weather.fish"
 @test "weather code 113 returns sun emoji" (__tide_report_get_weather_emoji 113) = "☀️"
 @test "weather code 119 returns cloud emoji" (__tide_report_get_weather_emoji 119) = "☁️"
 @test "weather code 122 returns overcast emoji" (__tide_report_get_weather_emoji 122) = "🌥️"
-@test "weather code 999 returns unknown emoji" (__tide_report_get_weather_emoji 999) = "❔"
+@test "weather code 999 returns unknown emoji" (__tide_report_get_weather_emoji 999) = "❓"
 
-@test "wind N returns down arrow" (__tide_report_get_wind_arrow "N") = "⬇"
-@test "wind S returns up arrow" (__tide_report_get_wind_arrow "S") = "⬆"
-@test "wind W returns right arrow" (__tide_report_get_wind_arrow "W") = "➡"
-@test "wind SW returns NE arrow" (__tide_report_get_wind_arrow "SW") = "⬈"
+@test "wind N returns down arrow" (
+    set -g tide_report_use_nerd_font true
+    __tide_report_get_wind_arrow "N"
+) = "󰁆"
+@test "wind S returns up arrow" (
+    set -g tide_report_use_nerd_font true
+    __tide_report_get_wind_arrow "S"
+) = "󰁞"
+@test "wind W returns right arrow" (
+    set -g tide_report_use_nerd_font true
+    __tide_report_get_wind_arrow "W"
+) = "󰁕"
+@test "wind SW returns NE arrow" (
+    set -g tide_report_use_nerd_font true
+    __tide_report_get_wind_arrow "SW"
+) = "󰧆"
+@test "wind N falls back to unicode arrow without nerd font" (
+    set -g tide_report_use_nerd_font false
+    __tide_report_get_wind_arrow "N"
+) = "↓"
 @test "wind invalid returns empty" (__tide_report_get_wind_arrow "INVALID") = ""
 
 @test "gnu_date_cmd returns empty or gdate/date" (

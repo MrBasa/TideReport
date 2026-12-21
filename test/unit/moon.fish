@@ -20,7 +20,7 @@ source "$root/_tide_report_provider_moon_local.fish"
 @test "First Quarter returns correct emoji" (__tide_report_get_moon_emoji "First Quarter") = "🌓"
 @test "Waning Gibbous returns correct emoji" (__tide_report_get_moon_emoji "Waning Gibbous") = "🌖"
 @test "Last Quarter returns correct emoji" (__tide_report_get_moon_emoji "Last Quarter") = "🌗"
-@test "unknown phase returns unknown emoji" (__tide_report_get_moon_emoji "Unknown") = "❔"
+@test "unknown phase returns unknown emoji" (__tide_report_get_moon_emoji "Unknown") = "❓"
 
 @test "local model returns a known phase name" (
     set -l phase (__tide_report_moon_phase_from_unix 1704067200)

@@ -60,7 +60,7 @@ mkdir -p "$home/.cache/tide-report/locks"
     set -g TIDE_REPORT_TEST 1
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache" - "$ci" - none
-    string match -q '*✔*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
+    string match -q '*✅*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
 ) -eq 0
 
 @test "parse_github shows pending while CI fetch is in flight over stale pass" (
@@ -74,7 +74,7 @@ mkdir -p "$home/.cache/tide-report/locks"
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache" - "$ci" true -
     string match -q '*⏳*' "$_tide_print_item_last_argv[2]"
-    string match -q '*✔*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
+    string match -q '*✅*' "$_tide_print_item_last_argv[2]"; and echo 1; or echo 0
 ) -eq 0
 
 set -e TIDE_REPORT_TEST

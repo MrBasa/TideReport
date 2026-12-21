@@ -15,7 +15,7 @@ TideReport provides rich prompt items that display **Weather**, **Moon Phase**, 
 ![GitHub module](docs/assets/prompt-previews/github.png)
 ![Weather module — detailed format](docs/assets/prompt-previews/weather-detailed-metric.png)
 
-_Maintainers: regenerate committed preview PNGs with `fish scripts/generate_prompt_previews.fish` (default ANSI→PNG). Pass `--vhs` for color emoji and reliable Powerline glyphs ([Charm VHS](https://github.com/charmbracelet/vhs) + `ttyd` + `ffmpeg` + [Noto Color Emoji](https://github.com/googlefonts/noto-emoji)); pass `--termtosvg` for the optional termtosvg path. Tune styling in `scripts/prompt_preview_appearance.fish`. Requires a [Nerd Font](https://www.nerdfonts.com/) and ImageMagick or rsvg-convert for the default backend. Not installed by Fisher and not run in CI._
+_Maintainers: regenerate committed preview PNGs with `fish scripts/generate_prompt_previews.fish` (single-pass PangoCairo ANSI→PNG). Tune styling in `scripts/prompt_preview_appearance.fish`. Requires Python 3 with PyGObject (`Pango`/`PangoCairo`), `pycairo`, a Nerd Font, and Noto Color Emoji. Not installed by Fisher and not run in CI._
 
 ## ⚡ Quick Start
 ### 1. Requirements
@@ -24,7 +24,8 @@ Before installing, make sure you have the following available on your system:
 - **`jq`**: **Required by all modules** for parsing JSON data.
 - **`gh`**: The [GitHub CLI](https://cli.github.com/), only required if you want to use the `github` module. Remember to authenticate (`gh auth login`).
 - The latest version of [Fish](https://fishshell.com/) and the [Fisher](https://github.com/jorgebucaran/fisher) plugin manager.
-- A **Nerd Font** (Recommended for rendering icons properly). You can download and install one directly from [https://www.nerdfonts.com/font-downloads](https://www.nerdfonts.com/font-downloads), or use your system's package manager to install a widely available package like `ttf-firacode-nerd` or `font-fira-code-nerd-font`.
+- **`tide_report_use_nerd_font`**: Auto-detected on every `fisher install`, `fisher update`, `tide-report configure`, and `tide-report doctor`. When a Nerd Font is unavailable, TideReport prints a notice that Nerd Fonts are preferred and switches unmodified default icons to pure Unicode fallbacks.
+- A **Nerd Font** (Preferred for GitHub Octicons and bold directional arrows; automatic Unicode fallbacks are applied when not detected). You can download and install one directly from [https://www.nerdfonts.com/font-downloads](https://www.nerdfonts.com/font-downloads), or use your system's package manager to install a widely available package like `ttf-firacode-nerd` or `font-fira-code-nerd-font`.
 
 ### 2. Installation & Setup Wizard
 Install the plugin using [Fisher](https://github.com/jorgebucaran/fisher):
@@ -113,6 +114,7 @@ Expected issues (missing dependencies, bad GitHub credentials, API timeouts, inv
 |`tide_report_weather_provider`|Weather backend: `wttr` or `openmeteo`.|`openmeteo`|
 |`tide_report_units`|Units for weather and tide: `m` (Metric), `u` (USCS)|`m`|
 |`tide_time_format`|Time format string for Tide prompt times (also used by tide items).|`"%H:%M"` when unset|
+|`tide_report_use_nerd_font`|Auto-detected Nerd Font mode (`true` / `false`); re-checked on install, update, configure, and doctor.|`(auto)`|
 |`tide_report_user_agent`|HTTP User-Agent sent to external APIs (includes plugin version).|`tide-report/<version>`|
 |`tide_report_log_expected`|Set to `0`, `false`, or `no` to disable diagnostic logging.|`1`|
 
@@ -121,9 +123,9 @@ Displays stats for the current repository. **Requires `gh` CLI to be authenticat
 
 |**Symbol**|**Meaning**|
 |---|---|
-|`★` / `⑂` / ``|Stars / Forks / Watchers|
-|`!` / `PR`|Open Issues / Open Pull Requests|
-|`✔` / `✗` / `⏳`|Latest workflow run on the current branch: pass / fail / in progress (or queued)|
+|`⭐` / `` / `👀`|Stars / Forks / Watchers (fallback fork: `🔱`)|
+|`` / ``|Open Issues / Open Pull Requests (fallbacks: `🐛` / `⇄`)|
+|`✅` / `❌` / `⏳`|Latest workflow run on the current branch: pass / fail / in progress (or queued)|
 |`!auth`|`gh` CLI is not authenticated|
 
 CI status comes from `gh run list` (latest run on your current branch). GitHub reports in-progress runs as `in_progress`, not the word `running`. Data is cached in the background so the prompt never blocks.
@@ -138,17 +140,17 @@ While a run is active (cached `pending` or a CI fetch in progress), refresh uses
 |---|---|---|
 |`tide_github_color`|Prompt item text color.|`white`|
 |`tide_github_bg_color`|Prompt item background color.|`(theme default)`|
-|`tide_report_github_icon`|Leading GitHub segment icon.|``|
-|`tide_report_github_icon_*`|Icons for `stars`, `forks`, `watchers`, `issues`, `prs`.|`★`, `⑂`, ``, `!`, `PR`|
-|`tide_report_github_color_*`|Colors for `stars`, `forks`, `watchers`, `issues`, `prs`.|`yellow`|
+|`tide_report_github_icon`|Leading GitHub segment icon.|`` (fallback `📦`)|
+|`tide_report_github_icon_*`|Icons for `stars`, `forks`, `watchers`, `issues`, `prs`.|`⭐`, ``, `👀`, ``, ``|
+|`tide_report_github_color_*`|Colors for `stars`, `forks`, `watchers`, `issues`, `prs`.|`white`, `8BE9FD`, `white`, `FFB86C`, `BD93F9`|
 |`tide_report_github_show_ci`|Show latest workflow run for the current branch.|`true`|
-|`tide_report_github_icon_ci_*`|Icons for CI states: `pass`, `fail`, `pending`.|`✔`, `✗`, `⏳`|
+|`tide_report_github_icon_ci_*`|Icons for CI states: `pass`, `fail`, `pending`.|`✅`, `❌`, `⏳`|
 |`tide_report_github_color_ci_*`|Colors for CI states: `pass`, `fail`, `pending`.|`green`, `red`, `yellow`|
 |`tide_report_github_refresh_seconds`|Cache lifespan for repository stats.|`30`|
 |`tide_report_github_ci_refresh_seconds`|Cache lifespan for CI workflow status when the last result is pass or fail.|`60`|
 |`tide_report_github_ci_running_refresh_seconds`|Cache lifespan while CI is pending or a background CI fetch is in progress.|`5`|
 |`tide_report_github_ci_expire_seconds`|After this age, CI icon is hidden until a fresh fetch succeeds (stats unchanged).|`180`|
-|`tide_report_github_unavailable_text`|Text displayed when data is unavailable.|`…`|
+|`tide_report_github_unavailable_text`|Text displayed when data is unavailable.|`…` (fallback `📦…`)|
 |`tide_report_github_unavailable_color`|Color for unavailable text.|`red`|
 
 ## ☔ Weather Module (`weather`)
@@ -157,12 +159,12 @@ While a run is active (cached `pending` or a CI fetch in progress), refresh uses
 |`tide_weather_color`|Prompt item color.|`(theme default)`|
 |`tide_weather_bg_color`|Prompt item background color.|`(theme default)`|
 |`tide_report_weather_format`|Format string (see table below).|`"%c %t %d%w"`|
-|`tide_report_weather_symbol_color`|Color for symbols in weather output.|`white`|
+|`tide_report_weather_wind_color`|Color for the high-contrast wind direction arrow (`%d`).|`F1FA8C`|
 |`tide_report_weather_location`|Target location (see Location Rules below).|`""`|
 |`tide_report_weather_refresh_seconds`|How old data can be before background refresh.|`300`|
 |`tide_report_weather_expire_seconds`|How old data can be before it's considered invalid.|`900`|
 |`tide_report_weather_language`|Two-letter language code (e.g., `de`, `fr`, `zh-cn`).|`en`|
-|`tide_report_weather_unavailable_text`|Text displayed when data is unavailable.|`…`|
+|`tide_report_weather_unavailable_text`|Text displayed when data is unavailable.|`🌦️…`|
 |`tide_report_weather_unavailable_color`|Color for unavailable text.|`red`|
 
 ### Formatting Specifiers
@@ -202,7 +204,7 @@ Computes moon phase. Defaults to an offline astronomical model.
 |`tide_report_moon_provider`|Backend: `local` (offline model) or `wttr`.|`local`|
 |`tide_report_moon_refresh_seconds`|Background refresh trigger threshold.|`14400`|
 |`tide_report_moon_expire_seconds`|How old data can be before it's considered invalid.|`28800`|
-|`tide_report_moon_unavailable_text`|Text displayed when data is unavailable.|`…`|
+|`tide_report_moon_unavailable_text`|Text displayed when data is unavailable.|`🌙…`|
 |`tide_report_moon_unavailable_color`|Color for unavailable text.|`red`|
 
 ## 🌊 Tide Module (`tide`)
@@ -214,9 +216,11 @@ Uses a NOAA station ID (default `8443970`, Boston). Find your nearest US station
 |`tide_tide_bg_color`|Prompt item background color.|`(theme default)`|
 |`tide_report_tide_station_id`|**Required.** The NOAA station ID (e.g., `8443970` for Boston).|`"8443970"`|
 |`tide_report_tide_show_level`|Show the height of the next tide.|`"true"`|
-|`tide_report_tide_symbol_high`|Symbol for upcoming high tide.|`⇞`|
-|`tide_report_tide_symbol_low`|Symbol for upcoming low tide.|`⇟`|
-|`tide_report_tide_symbol_color`|Color for the high/low tide symbol.|`white`|
+|`tide_report_tide_icon`|Leading tide module emoji.|`🌊`|
+|`tide_report_tide_symbol_high`|Symbol for upcoming high tide.|`󰁞` (fallback `▲`)|
+|`tide_report_tide_symbol_low`|Symbol for upcoming low tide.|`󰁆` (fallback `▼`)|
+|`tide_report_tide_color_high`|Color for the high tide arrow.|`50FA7B`|
+|`tide_report_tide_color_low`|Color for the low tide arrow.|`FFB86C`|
 |`tide_report_tide_refresh_seconds`|Background refresh trigger threshold.|`14400`|
 |`tide_report_tide_expire_seconds`|How old data can be before it's considered invalid.|`28800`|
 |`tide_report_tide_unavailable_text`|Text displayed when data is unavailable.|`🌊…`|
@@ -247,7 +251,7 @@ fish scripts/fetch_moon_phase_fixture.fish
 fish scripts/generate_prompt_previews.fish
 ```
 
-**Prompt preview images:** `scripts/generate_prompt_previews.fish` sources `_tide_report_install_show_preview` in an isolated temp `HOME`, applies Tide styling from `scripts/prompt_preview_appearance.fish`, and writes PNGs to `docs/assets/prompt-previews/`. The **default** path captures ANSI and converts with `scripts/ansi_preview_to_png.py` (fast, no browser). **`--vhs`** runs [Charm VHS](https://github.com/charmbracelet/vhs) for color emoji and Nerd Font Powerline (install `vhs`, `ttyd`, `ffmpeg`, a Nerd Font, and Noto Color Emoji; run `fc-cache -fv` after installing fonts). **`--termtosvg`** uses termtosvg instead (auto-creates `scripts/.preview-venv`). Use `--open` to reveal the output folder. Maintainer-only — not shipped by Fisher and not run in CI.
+**Prompt preview images:** `scripts/generate_prompt_previews.fish` sources `_tide_report_install_show_preview` in an isolated temp `HOME`, applies Tide styling from `scripts/prompt_preview_appearance.fish`, and renders ANSI output directly to PNGs in `docs/assets/prompt-previews/` via `scripts/ansi_preview_to_png.py` (Python 3 + PyGObject `Pango`/`PangoCairo` + `pycairo`). Use `--open` to reveal the output folder. Maintainer-only — not shipped by Fisher and not run in CI.
 
 The VS Code **Test** task and the optional pre-push hook also run tests through `scripts/run_tests_isolated.fish`, which uses a temporary `HOME` / `XDG_CONFIG_HOME` so any `set -U` inside tests does **not** modify your real Fish universals or prompt configuration.
 

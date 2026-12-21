@@ -31,11 +31,20 @@ function _tide_report_do_install --description "Install TideReport defaults and 
     echo (set_color --bold brwhite)"Installing TideReport v$_tide_report_version..."(set_color normal)
 
     set -U tide_report_user_agent "tide-report/$_tide_report_version"
-    __tide_report_apply_defaults U "$default_color" "$default_bg_color"
+    set -l use_nf true
+    if not _tide_report_has_nerd_font
+        set use_nf false
+        set -l cy (set_color bryellow)
+        set -l cn (set_color normal)
+        echo "$cy""Note:$cn Nerd Font not detected — Nerd Fonts are preferred for richer icons, but TideReport has configured Unicode fallbacks and will work without one."
+    end
+    __tide_report_apply_defaults U "$default_color" "$default_bg_color" "$use_nf"
 
     set -q tide_report_weather_units && set -U -e tide_report_weather_units
     set -q tide_report_tide_units && set -U -e tide_report_tide_units
     set -q tide_report_github_color_error && set -U -e tide_report_github_color_error
+    set -q tide_report_weather_symbol_color && set -U -e tide_report_weather_symbol_color
+    set -q tide_report_tide_symbol_color && set -U -e tide_report_tide_symbol_color
 
     if not set -q tide_left_prompt_items; or not set -q tide_right_prompt_items
         _tide_report_ensure_prompt_items 1
@@ -97,5 +106,7 @@ function _tide_report_do_install --description "Install TideReport defaults and 
     if not functions -q _tide_report_run_health_checks
         source (status filename | path dirname)/_tide_report_health_checks.fish
     end
-    _tide_report_run_health_checks
+    set -l skip_nf ""
+    test "$use_nf" = false; and set skip_nf skip_nf_notice
+    _tide_report_run_health_checks "" "" "$skip_nf"
 end

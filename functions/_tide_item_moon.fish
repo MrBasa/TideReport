@@ -53,6 +53,6 @@ function __tide_report_get_moon_emoji --description "Map a moon phase name to it
         case "Waning Gibbous"; echo "🌖"
         case "Last Quarter"; echo "🌗"
         case "Waning Crescent"; echo "🌘"
-        case "*"; echo "❔"
+        case "*"; echo "❓"
     end
 end

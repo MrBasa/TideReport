@@ -81,16 +81,16 @@ function __tide_report_render_github --description "Render GitHub segment from s
     set -q ci_state || set ci_state none
 
     set -q tide_report_github_icon; or set -l tide_report_github_icon ""
-    set -q tide_report_github_icon_stars; or set -l tide_report_github_icon_stars "★"
-    set -q tide_report_github_icon_forks; or set -l tide_report_github_icon_forks "⑂"
-    set -q tide_report_github_icon_watchers; or set -l tide_report_github_icon_watchers ""
-    set -q tide_report_github_icon_issues; or set -l tide_report_github_icon_issues "!"
-    set -q tide_report_github_icon_prs; or set -l tide_report_github_icon_prs "PR"
-    set -q tide_report_github_color_stars; or set -l tide_report_github_color_stars "yellow"
-    set -q tide_report_github_color_forks; or set -l tide_report_github_color_forks "yellow"
-    set -q tide_report_github_color_watchers; or set -l tide_report_github_color_watchers "yellow"
-    set -q tide_report_github_color_issues; or set -l tide_report_github_color_issues "yellow"
-    set -q tide_report_github_color_prs; or set -l tide_report_github_color_prs "yellow"
+    set -q tide_report_github_icon_stars; or set -l tide_report_github_icon_stars "⭐"
+    set -q tide_report_github_icon_forks; or set -l tide_report_github_icon_forks ""
+    set -q tide_report_github_icon_watchers; or set -l tide_report_github_icon_watchers "👀"
+    set -q tide_report_github_icon_issues; or set -l tide_report_github_icon_issues ""
+    set -q tide_report_github_icon_prs; or set -l tide_report_github_icon_prs ""
+    set -q tide_report_github_color_stars; or set -l tide_report_github_color_stars white
+    set -q tide_report_github_color_forks; or set -l tide_report_github_color_forks 8BE9FD
+    set -q tide_report_github_color_watchers; or set -l tide_report_github_color_watchers white
+    set -q tide_report_github_color_issues; or set -l tide_report_github_color_issues FFB86C
+    set -q tide_report_github_color_prs; or set -l tide_report_github_color_prs BD93F9
 
     set -l icon "$tide_report_github_icon"
     test -z "$icon"; and set icon ""
@@ -107,8 +107,8 @@ function __tide_report_render_github --description "Render GitHub segment from s
     test "$prs" != 0; and set output "$output $c_prs$tide_report_github_icon_prs$prs"
 
     if test "$tide_report_github_show_ci" = true; and test -n "$ci_state"; and test "$ci_state" != "none"
-        set -q tide_report_github_icon_ci_pass; or set -l tide_report_github_icon_ci_pass "✔"
-        set -q tide_report_github_icon_ci_fail; or set -l tide_report_github_icon_ci_fail "✗"
+        set -q tide_report_github_icon_ci_pass; or set -l tide_report_github_icon_ci_pass "✅"
+        set -q tide_report_github_icon_ci_fail; or set -l tide_report_github_icon_ci_fail "❌"
         set -q tide_report_github_icon_ci_pending; or set -l tide_report_github_icon_ci_pending "⏳"
         set -q tide_report_github_color_ci_pass; or set -l tide_report_github_color_ci_pass "green"
         set -q tide_report_github_color_ci_fail; or set -l tide_report_github_color_ci_fail "red"

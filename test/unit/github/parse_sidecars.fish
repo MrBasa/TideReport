@@ -10,7 +10,7 @@ set -g TIDE_REPORT_TEST 1
     printf '%s\n' '42 3 10 2 1' > "$cache.stats"
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache"
-    string match -q '*★42*⑂3*10*!2*PR1*' "$_tide_print_item_last_argv[2]"
+    string match -q '*⭐42*3*👀10*2*1*' "$_tide_print_item_last_argv[2]"
     echo $status
 ) -eq 0
 
@@ -21,7 +21,7 @@ set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci true
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache" - "$ci"
-    string match -q '*✔*' "$_tide_print_item_last_argv[2]"
+    string match -q '*✅*' "$_tide_print_item_last_argv[2]"
     echo $status
 ) -eq 0
 
@@ -32,7 +32,7 @@ set -g TIDE_REPORT_TEST 1
     set -g tide_report_github_show_ci true
     __tide_report_test_reset_print_capture
     __tide_report_parse_github "$cache" - "$ci"
-    string match -q '*★42*' "$_tide_print_item_last_argv[2]"; and string match -q '*✔*' "$_tide_print_item_last_argv[2]"
+    string match -q '*⭐42*' "$_tide_print_item_last_argv[2]"; and string match -q '*✅*' "$_tide_print_item_last_argv[2]"
     echo $status
 ) -eq 0
 

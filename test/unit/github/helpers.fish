@@ -96,7 +96,7 @@ set -l tmp (mktemp -d)
     set -g TIDE_REPORT_TEST 1
     set -l out (__tide_report_render_github 10 1 2 0 0 pass | string collect)
     set -e TIDE_REPORT_TEST
-    string match -q '*✔*' "$out"; and echo 1; or echo 0
+    string match -q '*✅*' "$out"; and echo 1; or echo 0
 ) -eq 0
 
 command rm -rf "$tmp"

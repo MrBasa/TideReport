@@ -2,7 +2,3 @@ __pycache__/
 *.py[cod]
 test/cache/
 tmp/
-scripts/.preview-venv/
-throwaway.gif
-preview-capture-*.png
-docs/assets/prompt-previews/_debug*.png

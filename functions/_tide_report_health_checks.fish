@@ -301,9 +301,14 @@ function __tide_report_health_check_openmeteo_ip --description "H-9: Open-Meteo 
     end
 end
 
-function __tide_report_health_check_display --description "H-11: Nerd Font and fish_emoji_width" --argument-names stream quiet
+function __tide_report_health_check_display --description "H-11: Nerd Font detection and fish_emoji_width" --argument-names stream quiet skip_nf_notice
     test "$quiet" = --quiet; and return 0
-    __tide_report_health_info "$stream" "Icons and emoji work best with a Nerd Font (see README Troubleshooting)."
+    if not functions -q _tide_report_has_nerd_font
+        source (status dirname)/_tide_report_defaults.fish
+    end
+    if test "$skip_nf_notice" != skip_nf_notice; and not _tide_report_has_nerd_font
+        __tide_report_health_info "$stream" "Nerd Font not detected — Nerd Fonts are preferred for richer icons, but TideReport works without them using Unicode fallbacks."
+    end
     if __tide_report_health_fish_at_least 4 6
         set -l emoji_w 2
         if set -q fish_emoji_width
@@ -315,7 +320,7 @@ function __tide_report_health_check_display --description "H-11: Nerd Font and f
     end
 end
 
-function _tide_report_run_health_checks --description "Run configuration health checks for enabled prompt items" --argument-names quiet for_bug_report
+function _tide_report_run_health_checks --description "Run configuration health checks for enabled prompt items" --argument-names quiet for_bug_report skip_nf_notice
     set -l stream stderr
     test "$for_bug_report" = for_bug_report; and set stream stdout
 
@@ -348,7 +353,7 @@ function _tide_report_run_health_checks --description "Run configuration health 
         __tide_report_health_check_github $stream
     end
 
-    __tide_report_health_check_display $stream $quiet
+    __tide_report_health_check_display $stream $quiet "$skip_nf_notice"
 
     if test "$for_bug_report" != for_bug_report
         _tide_report_health_prompt_list_reminders $stream

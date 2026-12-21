@@ -25,10 +25,10 @@ Single source of truth for active modernization work and deferred ideas.
 - [x] Fix `tide-report bug-report` health-check stdout arg, preview `-g tide_report_weather_format` leak, wizard item deselection, `__tide_report_lock_held` TTL/`and` bug, `ip-location` `$fish_pid` gate, and `wttr` overwriting `local` moon cache.
 
 ### Phase 4 — Hybrid Symbol Migration & Static PangoCairo Previews
-- [ ] Add `_tide_report_has_nerd_font` (re-checked on install, update, configure, and doctor) with friendly Unicode fallback notice when missing.
-- [ ] Migrate symbols to Row 1 Hybrid GitHub (``, `⭐`, ``, `👀`, ``, ``, `✅`/`❌`/`⏳` with Unicode fallbacks), full-color Weather/Moon/Tide emojis, and Option A high-contrast vector arrows (gold wind, green High / orange Low tide).
-- [ ] Add legacy v1.x default symbol migration on update while preserving user customizations; remove 55-glyph PUA regex and retired symbol color vars.
-- [ ] Replace `termtosvg` / `VHS` / SVG+Pillow preview stack with a single ~100-line `PangoCairo` renderer and regenerate all 11 PNGs under `docs/assets/prompt-previews/`.
+- [x] Add `_tide_report_has_nerd_font` (re-checked on install, update, configure, and doctor) with friendly Unicode fallback notice when missing.
+- [x] Migrate symbols to Row 1 Hybrid GitHub (``, `⭐`, ``, `👀`, ``, ``, `✅`/`❌`/`⏳` with Unicode fallbacks), full-color Weather/Moon/Tide emojis, and Option A high-contrast vector arrows (gold wind, green High / orange Low tide).
+- [x] Add legacy v1.x default symbol migration on update while preserving user customizations; remove 55-glyph PUA regex and retired symbol color vars.
+- [x] Replace `termtosvg` / `VHS` / SVG+Pillow preview stack with a single ~100-line `PangoCairo` renderer and regenerate all 11 PNGs under `docs/assets/prompt-previews/`.
 
 ### Phase 5 — Zero-Subprocess Hot Path, Fish 4.0+ Modernization & Autoloading
 - [ ] Switch cache and lock age checks to `path mtime -R` (dropping `date +%s` and lock `ts` files).

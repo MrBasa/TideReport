@@ -31,7 +31,7 @@ set -l moon_out "$_tide_print_item_last_argv[2]"
 ) -eq 0
 
 @test "moon output includes expected moon emoji" (
-    string match -q -r '🌕|🌑|🌒|🌓|🌔|🌖|🌗|🌘|❔' "$moon_out"
+    string match -q -r '🌕|🌑|🌒|🌓|🌔|🌖|🌗|🌘|❓' "$moon_out"
     echo $status
 ) -eq 0
 

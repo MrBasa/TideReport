@@ -18,17 +18,22 @@ function __tide_report_render_tide --description "Render tide segment from type 
     set -q value_metric || set value_metric ""
     set -q show_level || set show_level "true"
 
-    set -q tide_report_tide_symbol_high || set -l tide_report_tide_symbol_high "⇞"
-    set -q tide_report_tide_symbol_low || set -l tide_report_tide_symbol_low "⇟"
-    set -q tide_report_tide_symbol_color || set -l tide_report_tide_symbol_color white
-    set -q tide_tide_color || set -l tide_tide_color 0087AF
+    set -q tide_report_tide_icon; or set -l tide_report_tide_icon "🌊"
+    set -q tide_report_tide_symbol_high; or set -l tide_report_tide_symbol_high "󰁞"
+    set -q tide_report_tide_symbol_low; or set -l tide_report_tide_symbol_low "󰁆"
+    set -q tide_report_tide_color_high; or set -l tide_report_tide_color_high 50FA7B
+    set -q tide_report_tide_color_low; or set -l tide_report_tide_color_low FFB86C
+    set -q tide_tide_color; or set -l tide_tide_color 0087AF
 
-    set -l arrow_symbol
-    test "$type" = "H" && set arrow_symbol $tide_report_tide_symbol_high || set arrow_symbol $tide_report_tide_symbol_low
-    set -l symbol_color (set_color $tide_report_tide_symbol_color)
+    set -l arrow_symbol "$tide_report_tide_symbol_low"
+    set -l arrow_color_name "$tide_report_tide_color_low"
+    if test "$type" = "H"
+        set arrow_symbol "$tide_report_tide_symbol_high"
+        set arrow_color_name "$tide_report_tide_color_high"
+    end
+    set -l arrow_color (set_color $arrow_color_name)
     set -l segment_color (set_color $tide_tide_color)
-    set -l arrow "$symbol_color$arrow_symbol$segment_color"
-    set -l output_string "$arrow$time_str"
+    set -l output_string "$tide_report_tide_icon$arrow_color$arrow_symbol$segment_color$time_str"
 
     if test "$show_level" = "true"; and test -n "$value_metric"
         set -l unit_suffix "m"

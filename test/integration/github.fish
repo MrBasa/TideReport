@@ -23,7 +23,7 @@ popd >/dev/null
 
 @test "github item renders stats from cache in git repo" (
     set -l p "$_tide_print_item_last_argv[2]"
-    string match -q '*★42*' "$p"; and string match -q '*⑂3*' "$p"
+    string match -q '*⭐42*' "$p"; and string match -q '*3*' "$p"
     echo $status
 ) -eq 0
 

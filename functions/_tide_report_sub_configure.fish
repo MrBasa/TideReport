@@ -4,9 +4,21 @@ function _tide_report_sub_configure --description "Run the TideReport configurat
         return 1
     end
 
+    if not functions -q _tide_report_has_nerd_font
+        source (status dirname)/_tide_report_defaults.fish
+    end
     if not functions -q _tide_report_install_show_preview
         source (status dirname)/_tide_report_prompt_helpers.fish
     end
+
+    set -l use_nf true
+    if not _tide_report_has_nerd_font
+        set use_nf false
+        set -l cy (set_color bryellow)
+        set -l cn (set_color normal)
+        echo "$cy""Note:$cn Nerd Font not detected — Nerd Fonts are preferred for richer icons, but TideReport has configured Unicode fallbacks and will work without one."
+    end
+    __tide_report_sync_default_symbols U "$use_nf"
 
     set -l default_color $tide_time_color
     set -l default_bg_color $tide_time_bg_color
@@ -15,5 +27,7 @@ function _tide_report_sub_configure --description "Run the TideReport configurat
     if not functions -q _tide_report_run_health_checks
         source (status dirname)/_tide_report_health_checks.fish
     end
-    _tide_report_run_health_checks
+    set -l skip_nf ""
+    test "$use_nf" = false; and set skip_nf skip_nf_notice
+    _tide_report_run_health_checks "" "" "$skip_nf"
 end

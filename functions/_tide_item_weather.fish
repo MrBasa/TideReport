@@ -50,43 +50,24 @@ function __tide_report_render_weather --description "Render weather segment from
         set fmt_src $format_override
     end
     set -l output (string join ' ' $fmt_src)
-    set -l pairs '%t' $temp_str '%C' $cond_text '%c' $cond_emoji '%w' $wind_str '%h' $humidity_str '%f' $feels_like_str '%d' $wind_arrow '%u' $uv_str '%S' $sunrise_str '%s' $sunset_str
+    set -l pairs '%t' $temp_str '%C' $cond_text '%c' $cond_emoji '%w' $wind_str '%h' $humidity_str '%f' $feels_like_str '%u' $uv_str '%S' $sunrise_str '%s' $sunset_str
     set -l n (count $pairs)
     for i in (seq 1 2 $n)
         set -l j (math $i + 1)
         set output (string replace -a -- $pairs[$i] $pairs[$j] $output)
     end
 
-    __tide_report_weather_render_init
-    set -l symbol_color $__tide_report_weather_symbol_color_code
-    set -l text_color $__tide_report_weather_text_color_code
-    set output (string replace -a -r "($__tide_report_weather_symbol_pattern)" "$symbol_color\$1$text_color" "$output")
+    # Colorize %d wind arrow directly with Option A high-contrast ANSI color.
+    set -l wind_rendered "$wind_arrow"
+    if test -n "$wind_arrow"
+        set -q tide_report_weather_wind_color; or set -l tide_report_weather_wind_color F1FA8C
+        set -q tide_weather_color; or set -l tide_weather_color normal
+        set -l c_wind (set_color $tide_report_weather_wind_color)
+        set -l c_text (set_color $tide_weather_color)
+        set wind_rendered "$c_wind$wind_arrow$c_text"
+    end
+    set output (string replace -a -- '%d' "$wind_rendered" "$output")
     echo "$output"
-end
-
-function __tide_report_weather_render_init --description "Cache weather render helpers for the session"
-    if not set -q __tide_report_weather_symbol_pattern
-        set -l colorable_symbols \
-             󰖚 󰖛 󰖜  \
-            ⬆ ⬈ ➡ ⬊ ⬇ ⬋ ⬅ ⬉ \
-            ↑ ↓ → ← ▴ ▾     \
-                 󰔅 󰔄 \
-             󰖌  󱂙 󱪀 󱔂 󱔃 󱔄 󱔅 󱠆 󱪆 󱔉 \
-            🕶 󰓠    󰖙  󰖨 \
-               󱪈 󱪉 󰖝 󱗺 \
-             
-        set -g __tide_report_weather_symbol_pattern (string join '|' -- $colorable_symbols)
-    end
-
-    if not set -q __tide_report_cached_weather_symbol_color_name; or test "$__tide_report_cached_weather_symbol_color_name" != "$tide_report_weather_symbol_color"
-        set -g __tide_report_cached_weather_symbol_color_name "$tide_report_weather_symbol_color"
-        set -g __tide_report_weather_symbol_color_code (set_color $tide_report_weather_symbol_color)
-    end
-
-    if not set -q __tide_report_cached_weather_text_color_name; or test "$__tide_report_cached_weather_text_color_name" != "$tide_weather_color"
-        set -g __tide_report_cached_weather_text_color_name "$tide_weather_color"
-        set -g __tide_report_weather_text_color_code (set_color $tide_weather_color)
-    end
 end
 
 ## --- Parser Function (reads normalized weather.json) ---
@@ -133,32 +114,48 @@ end
 ## --- Map wttr.in weatherCode to emoji ---
 function __tide_report_get_weather_emoji --description "Map wttr.in weatherCode to a weather emoji" --argument-names code
     switch "$code"
-        case 113; echo "☀️"; # Sunny / Clear
-        case 116; echo "🌤️"; # Partly cloudy
-        case 119; echo "☁️"; # Cloudy
-        case 122; echo "🌥️"; # Overcast
-        case 143 248 260; echo "🌫️"; # Mist / Fog
-        case 176 179 182 185 263 266 281 284 293 296 299 302 311 314 353 356; echo "🌦️"; # Rain / Drizzle / Sleet
-        case 305 308 317 320 359 362 365 374 377; echo "🌧️"; # Heavy Rain / Sleet
-        case 182 227 323 326 329 332 335 338 350 368 371 392 395; echo "🌨️"; # Snow
-        case 200 386 389; echo "🌩️"; # Thunder
-        case '*'; echo "❔"; # Default
+        case 113; echo "☀️" # Sunny / Clear
+        case 116; echo "🌤️" # Partly cloudy
+        case 119; echo "☁️" # Cloudy
+        case 122; echo "🌥️" # Overcast
+        case 143 248 260; echo "🌫️" # Mist / Fog
+        case 176 263 266 293 296 299 302 353 356; echo "🌦️" # Light Rain / Drizzle / Showers
+        case 305 308 359; echo "🌧️" # Heavy Rain
+        case 179 182 185 281 284 311 314 317 320 323 326 329 332 335 350 362 365 368 371 374 377; echo "🌨️" # Sleet / Snow
+        case 227 230 338; echo "❄️" # Heavy Snow / Blizzard
+        case 200 386 389 392 395; echo "⛈️" # Thunderstorm
+        case '*'; echo "❓" # Default
     end
 end
 
-## --- Map wttr.in wind direction to an arrow (direction wind is blowing TO) ---
-# wttr.in gives wind FROM (meteorological); we show arrow where wind is blowing TO,
-# to match wttr.in's one-line format (e.g. format=2) and most weather UIs.
+## --- Map wttr.in wind direction to a vector arrow (direction wind is blowing TO) ---
+# Uses bold Material Design Nerd Font arrows when available, plain Unicode arrows otherwise.
 function __tide_report_get_wind_arrow --description "Convert wttr.in wind direction string to an arrow glyph" --argument-names direction
-    switch "$direction"
-        case "N"; echo "⬇"   # from N → to S
-        case "NNE" "NE"; echo "⬋"   # from NE → to SW
-        case "ENE" "E"; echo "⬅"   # from E → to W
-        case "ESE" "SE"; echo "⬉"   # from SE → to NW
-        case "SSE" "S"; echo "⬆"   # from S → to N
-        case "SSW" "SW"; echo "⬈"   # from SW → to NE
-        case "WSW" "W"; echo "➡"   # from W → to E
-        case "WNW" "NW" "NNW"; echo "⬊"   # from NW/NNW → to SE
-        case "*"; echo "" # Default
+    set -l use_nf true
+    set -q tide_report_use_nerd_font; and test "$tide_report_use_nerd_font" = false; and set use_nf false
+    if $use_nf
+        switch "$direction"
+            case "N"; echo "󰁆" # from N -> to S
+            case "NNE" "NE"; echo "󰦸" # from NE -> to SW
+            case "ENE" "E"; echo "󰁎" # from E -> to W
+            case "ESE" "SE"; echo "󰧄" # from SE -> to NW
+            case "SSE" "S"; echo "󰁞" # from S -> to N
+            case "SSW" "SW"; echo "󰧆" # from SW -> to NE
+            case "WSW" "W"; echo "󰁕" # from W -> to E
+            case "WNW" "NW" "NNW"; echo "󰦺" # from NW/NNW -> to SE
+            case "*"; echo ""
+        end
+    else
+        switch "$direction"
+            case "N"; echo "↓"
+            case "NNE" "NE"; echo "↙"
+            case "ENE" "E"; echo "←"
+            case "ESE" "SE"; echo "↖"
+            case "SSE" "S"; echo "↑"
+            case "SSW" "SW"; echo "↗"
+            case "WSW" "W"; echo "→"
+            case "WNW" "NW" "NNW"; echo "↘"
+            case "*"; echo ""
+        end
     end
 end
