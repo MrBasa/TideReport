@@ -2,8 +2,7 @@
 
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
-set -g XDG_CONFIG_HOME "$tmp/config"
-mkdir -p "$HOME/.cache/tide-report" "$XDG_CONFIG_HOME"
+mkdir -p "$HOME/.cache/tide-report"
 touch "$HOME/.cache/tide-report/stale"
 
 source (dirname (dirname (status filename)))/../helpers/setup.fish

@@ -2,8 +2,7 @@
 
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
-set -g XDG_CONFIG_HOME "$tmp/config"
-mkdir -p "$HOME" "$XDG_CONFIG_HOME"
+mkdir -p "$HOME"
 source (dirname (dirname (status filename)))/../helpers/setup.fish
 source "$REPO_ROOT/functions/_tide_report_prompt_helpers.fish"
 

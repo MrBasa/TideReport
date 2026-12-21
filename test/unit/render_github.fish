@@ -1,6 +1,6 @@
 ## Unit tests for __tide_report_render_github (fixed inputs → output).
 
-source (dirname (dirname (status filename)))/setup.fish
+source (dirname (dirname (status filename)))/helpers/setup.fish
 set -g TIDE_REPORT_TEST 1
 
 set -l out (__tide_report_render_github 42 3 0 0 0 pass | string collect)

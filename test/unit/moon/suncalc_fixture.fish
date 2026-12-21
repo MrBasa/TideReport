@@ -15,13 +15,8 @@ if not test -f "$fixture_file"
     echo "Fixture missing: $fixture_file" >&2
     set failed 1
 else
-    for entry in (jq -c '.samples[]' "$fixture_file" 2>/dev/null)
+    jq -r '.samples[] | "\(.unix)\t\(.phase_fraction)\t\(.illumination)\t\(.phase)"' "$fixture_file" 2>/dev/null | while read -l -d \t unix expected_phase_fraction expected_illumination expected_phase_name
         set count (math "$count + 1")
-
-        set -l unix (echo "$entry" | jq -r '.unix' | head -n1)
-        set -l expected_phase_fraction (echo "$entry" | jq -r '.phase_fraction' | head -n1)
-        set -l expected_illumination (echo "$entry" | jq -r '.illumination' | head -n1)
-        set -l expected_phase_name (echo "$entry" | jq -r '.phase' | head -n1)
 
         set -l got_phase_fraction (__tide_report_moon_phase_fraction_from_unix $unix)
         set -l got_illumination (__tide_report_moon_illumination_from_unix $unix)

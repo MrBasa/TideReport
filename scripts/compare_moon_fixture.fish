@@ -30,11 +30,8 @@ set -l illum_within_2 0
 set -l illum_outside_2 0
 set -l worst
 
-for entry in (jq -c '.samples[]' "$fixture_file" 2>/dev/null)
+jq -r '.samples[] | "\(.unix)\t\(.illumination)\t\(.phase_fraction)"' "$fixture_file" 2>/dev/null | while read -l -d \t unix fixture_illum fixture_phase_fraction
     set total (math $total + 1)
-    set -l unix (string trim (echo "$entry" | jq -r '.unix' | head -n1))
-    set -l fixture_illum (string trim (echo "$entry" | jq -r '.illumination' | head -n1))
-    set -l fixture_phase_fraction (string trim (echo "$entry" | jq -r '.phase_fraction' | head -n1))
     set -l our_illum (__tide_report_moon_illumination_from_unix $unix 2>/dev/null)
     set -l our_phase_fraction (__tide_report_moon_phase_fraction_from_unix $unix 2>/dev/null)
     if test -z "$our_illum"

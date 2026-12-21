@@ -1,7 +1,7 @@
 ## Integration tests: moon item with local and wttr providers (fixture-based, no network).
 ## All providers produce normalized moon.json with .phase; parser is provider-agnostic.
 
-source (dirname (dirname (status filename)))/setup.fish
+source (dirname (dirname (status filename)))/helpers/setup.fish
 
 ## --- Test 1: local provider with valid moon.json -> moon emoji ---
 set -g _test_home (mktemp -d)
@@ -15,7 +15,7 @@ set -g tide_report_moon_refresh_seconds 99999
 set -g tide_report_moon_expire_seconds 99999
 set -g tide_report_weather_refresh_seconds 99999
 set -g tide_report_weather_expire_seconds 99999
-cp "$REPO_ROOT/test/fixtures/weather.json" $HOME/.cache/tide-report/weather.json
+cp "$REPO_ROOT/test/fixtures/weather/openmeteo.json" $HOME/.cache/tide-report/weather.json
 
 set -ge _tide_print_item_calls
 _tide_item_moon
@@ -38,7 +38,7 @@ set -g tide_report_moon_provider "wttr"
 set -g tide_report_weather_provider "openmeteo"
 set -g tide_report_moon_refresh_seconds 99999
 set -g tide_report_moon_expire_seconds 99999
-cp "$REPO_ROOT/test/fixtures/weather.json" $HOME/.cache/tide-report/weather.json
+cp "$REPO_ROOT/test/fixtures/weather/openmeteo.json" $HOME/.cache/tide-report/weather.json
 
 set -ge _tide_print_item_calls
 _tide_item_moon
@@ -60,7 +60,7 @@ mkdir -p $HOME/.cache/tide-report
 set -g tide_report_moon_provider "local"
 set -g tide_report_moon_refresh_seconds 0
 set -g tide_report_moon_expire_seconds 0
-cp "$REPO_ROOT/test/fixtures/weather.json" $HOME/.cache/tide-report/weather.json
+cp "$REPO_ROOT/test/fixtures/weather/openmeteo.json" $HOME/.cache/tide-report/weather.json
 
 set -ge _tide_print_item_calls
 _tide_item_moon

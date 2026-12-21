@@ -57,7 +57,9 @@ end
 
 set -q RUN_NETWORK_TESTS; or set -lx RUN_NETWORK_TESTS 0
 set -l tap_output "$tmp/test.tap"
-fish --no-config -c "source \"$fishtape_path\"
+# Do not pass --no-config here: HOME and XDG_CONFIG_HOME already point to an empty temp dir,
+# and --no-config disables universal variable sync needed by Fishtape's counters.
+fish -c "source \"$fishtape_path\"
     fishtape test/unit/*.fish test/unit/*/*.fish test/integration/*.fish test/integration/*/*.fish
     and if test \"\$RUN_NETWORK_TESTS\" = \"1\"
         fishtape test/network/*.fish
@@ -65,10 +67,16 @@ fish --no-config -c "source \"$fishtape_path\"
     exit \$status
 " | tee "$tap_output"
 set -l code $pipestatus[1]
-if rg -q '^not ok ' "$tap_output"
+if string match -qr '^not ok ' < "$tap_output"
     set code 1
 end
-if rg -q '^# fail [1-9]' "$tap_output"
+if string match -qr '^# fail [1-9]' < "$tap_output"
+    set code 1
+end
+if string match -qr '^1\.\.0$' < "$tap_output"
+    set code 1
+end
+if not string match -qr '^1\.\.[1-9][0-9]*$' < "$tap_output"
     set code 1
 end
 echo ''

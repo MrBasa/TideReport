@@ -4,7 +4,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
 
 function _install_test_run --argument-names test_name
     set -l root $REPO_ROOT
-    set -l runner $root/test/support/install_runner.fish
+    set -l runner $root/test/helpers/runners/install_runner.fish
     set -l home (mktemp -d)
     mkdir -p $home/.config/fish
     env HOME=$home XDG_CONFIG_HOME=$home/.config fish $runner $test_name $root >/dev/null 2>&1
@@ -15,7 +15,7 @@ end
 
 function _install_wizard_run --argument-names test_name responses
     set -l root $REPO_ROOT
-    set -l runner $root/test/support/install_runner.fish
+    set -l runner $root/test/helpers/runners/install_runner.fish
     set -l home (mktemp -d)
     mkdir -p $home/.config/fish
     printf '%s' "$responses" | env HOME=$home XDG_CONFIG_HOME=$home/.config TERM=dumb fish --no-config -i $runner $test_name $root >/dev/null 2>&1

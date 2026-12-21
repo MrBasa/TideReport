@@ -1,6 +1,6 @@
 ## Unit tests for __tide_report_render_tide (type, time_str, value_metric, show_level → output).
 
-source (dirname (dirname (status filename)))/setup.fish
+source (dirname (dirname (status filename)))/helpers/setup.fish
 
 set -l out_high (__tide_report_render_tide H "14:30" 3.2 true | string collect)
 set -l plain_high (string replace -r '\e\[[0-9;]*m' '' -- "$out_high")

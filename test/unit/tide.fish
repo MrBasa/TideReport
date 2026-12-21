@@ -16,7 +16,7 @@ set -q tide_report_tide_show_level || set -g tide_report_tide_show_level "true"
 
 set -l now (command date +%s)
 set -l gnu_date_cmd (__tide_report_gnu_date_cmd)
-set -l out (__tide_report_parse_tide $now "$fixtures/tide.json" "$gnu_date_cmd")
+set -l out (__tide_report_parse_tide $now "$fixtures/tide/predictions.json" "$gnu_date_cmd")
 
 @test "parse_tide with fixture returns non-empty output" -n "$out"
 @test "parse_tide output contains tide symbol or time" (

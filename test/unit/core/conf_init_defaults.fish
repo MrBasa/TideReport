@@ -1,8 +1,7 @@
 set -l repo_root (dirname (dirname (dirname (dirname (status filename)))))
 set -l tmp (mktemp -d)
 set -g HOME "$tmp/home"
-set -g XDG_CONFIG_HOME "$tmp/config"
-mkdir -p "$HOME" "$XDG_CONFIG_HOME"
+mkdir -p "$HOME"
 
 source "$repo_root/conf.d/tide_report.fish"
 
