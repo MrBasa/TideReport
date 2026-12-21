@@ -66,7 +66,7 @@ function __tide_report_provider_weather_wttr --description "Fetch weather and mo
         __tide_report_write_json_cache "$weather_cache" "$normalized"
     end
 
-    if test -n "$moon_phase"
+    if test "$tide_report_moon_provider" = wttr; and test -n "$moon_phase"
         set -l moon_json (jq -n --arg phase "$moon_phase" '{phase:$phase}')
         __tide_report_write_json_cache "$moon_cache" "$moon_json"
     end

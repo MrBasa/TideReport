@@ -42,19 +42,23 @@ end
 
 ## Write a normalized moon.json using the offline local moon phase model.
 function __tide_report_provider_moon_local --description "Write normalized moon.json using offline local moon phase model" --argument-names moon_cache timeout_sec lock_var
-    function _remove_lock_moon --description "Clear local moon provider lock when process exits" --on-process-exit $fish_pid --on-signal INT --on-signal TERM --inherit-variable lock_var
-        __tide_report_lock_release "$lock_var"
-    end
-
     set -l now (command date +%s)
     set -l phase (__tide_report_moon_phase_from_unix $now)
     if test -z "$phase"
-        return
+        if test -n "$lock_var"
+            __tide_report_lock_release "$lock_var"
+        end
+        return 1
     end
 
-    set -l moon_json (jq -n --arg phase "$phase" '{phase:$phase}')
+    set -l moon_json (printf '{"phase":"%s"}\n' "$phase")
     if not functions -q __tide_report_write_json_cache
-        source (status filename | path dirname)/_tide_report_cache_helpers.fish
+        source (status dirname)/_tide_report_cache_helpers.fish
     end
     __tide_report_write_json_cache "$moon_cache" "$moon_json"
+    set -l st $status
+    if test -n "$lock_var"
+        __tide_report_lock_release "$lock_var"
+    end
+    return $st
 end

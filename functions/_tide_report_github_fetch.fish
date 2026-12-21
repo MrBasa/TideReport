@@ -27,6 +27,7 @@ function __tide_report_fetch_github --description "Fetch GitHub repo stats with 
     set -l temp_file "$cache_file.$fish_pid.tmp"
     set -l stats_file (__tide_report_github_stats_file "$cache_file")
     set -l stats_temp "$stats_file.$fish_pid.tmp"
+    set -l err_file (__tide_report_github_err_file "$cache_file")
 
     set -l json_data (__tide_report_run_gh "$timeout_sec" repo view "$api_slug" --json 'nameWithOwner,stargazerCount,forkCount,issues,pullRequests,watchers' 2>/dev/null)
     set -l fetch_status $status
@@ -40,10 +41,18 @@ function __tide_report_fetch_github --description "Fetch GitHub repo stats with 
         printf "%s\n" "$stats_line" >"$stats_temp"
         command mv -f "$temp_file" "$cache_file"
         command mv -f "$stats_temp" "$stats_file"
+        command rm -f "$err_file" 2>/dev/null
     else
         command rm -f "$temp_file" "$stats_temp" 2>/dev/null
+        set -l err_kind fetch
+        if not __tide_report_github_auth_ok "$timeout_sec"
+            set err_kind auth
+        end
+        mkdir -p (path dirname -- "$err_file") 2>/dev/null
+        printf "%s\n" "$err_kind" >"$err_file.$fish_pid.tmp"
+        and command mv -f "$err_file.$fish_pid.tmp" "$err_file"
         if functions -q _tide_report_log_expected
-            if not __tide_report_github_auth_ok
+            if test "$err_kind" = auth
                 _tide_report_log_expected github "gh not authenticated"
             else
                 _tide_report_log_expected github "fetch failed (network or gh error)"
@@ -85,7 +94,7 @@ function __tide_report_fetch_github_ci --description "Fetch latest workflow run 
     else
         command rm -f "$temp_file" "$state_temp" 2>/dev/null
         if functions -q _tide_report_log_expected
-            if not __tide_report_github_auth_ok
+            if not __tide_report_github_auth_ok "$timeout_sec"
                 _tide_report_log_expected github "gh not authenticated (CI fetch)"
             else
                 _tide_report_log_expected github "CI fetch failed (network or gh error)"

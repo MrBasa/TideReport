@@ -17,12 +17,12 @@ Single source of truth for active modernization work and deferred ideas.
 - [x] Repair `scripts/run_tests_isolated.fish` so Fishtape reports real `1..N` counts without `rg`, remove mid-test `XDG_CONFIG_HOME` overrides, and speed up SunCalc fixture parsing to a single `jq` stream.
 
 ### Phase 3 — Critical Bugs & Prompt-Path Blocking Fixes
-- [ ] Remove synchronous `gh auth status` from the GitHub prompt path; classify auth errors in timed background fetches via `$cache_file.err`.
-- [ ] Remove `git` subprocess fallback outside repos and cache GitHub context by exact `$PWD` (positive + negative results + worktree `commondir`).
-- [ ] Fix `__tide_report_spawn_config_lines` (`$argv` + list escaping + `-gx`/`-g`) and launch detached workers without temp `spawn-*.fish` files.
-- [ ] Fix `local` moon first-render unavailable bug, remove shell-level `--on-process-exit` lock leak, and drop `jq` from `local` moon writes.
-- [ ] Capture `(set_color ...)` into locals before concatenation across all items/renderers and remove `TIDE_REPORT_TEST` branching from `__tide_report_render_github`.
-- [ ] Fix `tide-report bug-report` health-check stdout arg, preview `-g tide_report_weather_format` leak, wizard item deselection, `__tide_report_lock_held` TTL/`and` bug, `ip-location` `$fish_pid` gate, and `wttr` overwriting `local` moon cache.
+- [x] Remove synchronous `gh auth status` from the GitHub prompt path; classify auth errors in timed background fetches via `$cache_file.err`.
+- [x] Remove `git` subprocess fallback outside repos and cache GitHub context by exact `$PWD` (positive + negative results + worktree `commondir`).
+- [x] Fix `__tide_report_spawn_config_lines` (`$argv` + list escaping + `-gx`/`-g`) and launch detached workers without temp `spawn-*.fish` files.
+- [x] Fix `local` moon first-render unavailable bug, remove shell-level `--on-process-exit` lock leak, and drop `jq` from `local` moon writes.
+- [x] Capture `(set_color ...)` into locals before concatenation across all items/renderers and remove `TIDE_REPORT_TEST` branching from `__tide_report_render_github`.
+- [x] Fix `tide-report bug-report` health-check stdout arg, preview `-g tide_report_weather_format` leak, wizard item deselection, `__tide_report_lock_held` TTL/`and` bug, `ip-location` `$fish_pid` gate, and `wttr` overwriting `local` moon cache.
 
 ### Phase 4 — Hybrid Symbol Migration & Static PangoCairo Previews
 - [ ] Add `_tide_report_has_nerd_font` (re-checked on install, update, configure, and doctor) with friendly Unicode fallback notice when missing.

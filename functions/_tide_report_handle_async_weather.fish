@@ -61,7 +61,8 @@ function _tide_report_handle_async_weather --description "Manage weather.json ca
     if $cache_valid
         return 0
     else
-        _tide_print_item $item_name (set_color $unavailable_color)$unavailable_text
+        set -l c_unavail (set_color $unavailable_color)
+        _tide_print_item $item_name "$c_unavail$unavailable_text"
         return 1
     end
 end

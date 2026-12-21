@@ -172,8 +172,8 @@ function _tide_report_run_wizard --description "Interactive TideReport configura
     $add_weather && set right_add $right_add weather
     $add_moon && set right_add $right_add moon
     $add_tide && set right_add $right_add tide
+    _tide_report_sync_prompt_items "$left_add" "$right_add"
     if test (count $left_add) -gt 0; or test (count $right_add) -gt 0
-        _tide_report_apply_prompt_items "$left_add" "$right_add"
         set -l right_list
         $add_weather && set right_list $right_list weather
         $add_moon && set right_list $right_list moon
@@ -187,7 +187,9 @@ function _tide_report_run_wizard --description "Interactive TideReport configura
         else
             set msg "Added: "(string join ", " $right_list)" (right)"
         end
-        echo (set_color brwhite)"$msg."(set_color normal)
+        set -l cw (set_color brwhite)
+        set -l cn (set_color normal)
+        echo "$cw$msg.$cn"
     end
     type -q tide && tide reload 2>/dev/null; or true
     echo (set_color brwhite)"You may need to run '"(set_color cyan)"tide reload"(set_color brwhite)"' or start a new session to see your prompt."(set_color normal)

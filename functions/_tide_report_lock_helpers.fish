@@ -43,7 +43,12 @@ function __tide_report_lock_release --description "Release a cache lock" --argum
     command rm -rf (__tide_report_lock_path "$lock_name") 2>/dev/null
 end
 
-function __tide_report_lock_held --description "Return success when a cache lock directory exists" --argument-names lock_name
-    test -n "$lock_name"
-    test -d (__tide_report_lock_path "$lock_name")
+function __tide_report_lock_held --description "Return success when a cache lock directory exists and is within TTL" --argument-names lock_name ttl_seconds
+    test -n "$lock_name"; or return 1
+    set -q ttl_seconds[1]; or set ttl_seconds 120
+    set -l lock_dir (__tide_report_lock_path "$lock_name")
+    test -d "$lock_dir"; or return 1
+    set -l lock_age (path mtime -R -- "$lock_dir" 2>/dev/null)
+    string match -qr '^[0-9]+$' -- "$lock_age"; or return 1
+    test "$lock_age" -le "$ttl_seconds"
 end

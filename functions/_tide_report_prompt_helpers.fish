@@ -28,7 +28,8 @@ function __tide_report_powerline_sep --description "set_color for a Powerline se
             set fg $tide_color_separator_same_color
         end
     end
-    echo (set_color $fg -b $current_bg)"$sep_glyph"
+    set -l c (set_color $fg -b $current_bg)
+    echo "$c$sep_glyph"
 end
 
 function _tide_report_install_show_preview --description "Echo sample output for one item or all items with separators" --argument-names which_item weather_format default_bg_color
@@ -82,10 +83,7 @@ function _tide_report_install_show_preview --description "Echo sample output for
         set -l w_fmt "%c %t %d%w"
         test "$weather_format" = "concise" && set w_fmt "%c %t"
         test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) %h %d%w"
-        set -l save_fmt $tide_report_weather_format
-        set -g tide_report_weather_format $w_fmt
-        set -l weather_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" | string collect)
-        set -g tide_report_weather_format $save_fmt
+        set -l weather_out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" "$w_fmt" | string collect)
         set -l moon_out (__tide_report_get_moon_emoji "Full Moon")
         set -l tide_out (__tide_report_render_tide H "14:30" 3.2 true | string collect)
 
@@ -148,10 +146,7 @@ function _tide_report_install_show_preview --description "Echo sample output for
             set -l w_fmt "%c %t %d%w"
             test "$weather_format" = "concise" && set w_fmt "%c %t"
             test "$weather_format" = "detailed" && set w_fmt "%c %t (%f) %h %d%w"
-            set -l save_fmt $tide_report_weather_format
-            set -g tide_report_weather_format $w_fmt
-            set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" | string collect)
-            set -g tide_report_weather_format $save_fmt
+            set -l out (__tide_report_render_weather "$temp_sample" "$feels_sample" "☀️" "Clear" "$wind_sample" "⬇" "65%" "" "" "" "$w_fmt" | string collect)
             set -l line ""
             if test -n "$right_prefix"
                 set line (__tide_report_powerline_sep "$right_prefix" $tide_weather_bg_color 000000)
@@ -199,6 +194,57 @@ function _tide_report_install_show_preview --description "Echo sample output for
             set line "$line"(set_color $tide_tide_color -b $tide_tide_bg_color)" $out "(set_color normal)
             echo (set_color brwhite)"$line"(set_color normal)
     end
+end
+
+function _tide_report_sync_prompt_items --description "Sync TideReport items to exact selected left/right sets (removing deselected ones)" --argument-names left_add right_add
+    set -q tide_left_prompt_items || return 0
+    set -q tide_right_prompt_items || return 0
+    set -l our_items github weather moon tide
+    set -l left
+    for item in $tide_left_prompt_items
+        contains -- $item $our_items; or set -a left $item
+    end
+    set -l right
+    for item in $tide_right_prompt_items
+        contains -- $item $our_items; or set -a right $item
+    end
+    set -l left_items (string split " " -- (string trim -- "$left_add"))
+    set -l right_items (string split " " -- (string trim -- "$right_add"))
+    set -l new_left $left
+    for item in $left_items
+        test -z "$item"; and continue
+        if not contains -- $item $new_left
+            if test "$item" = github
+                if contains -- git $new_left
+                    set -l out
+                    for i in $new_left
+                        set -a out $i
+                        test "$i" = git; and set -a out github
+                    end
+                    set new_left $out
+                else if contains -- pwd $new_left
+                    set -l out
+                    for i in $new_left
+                        test "$i" = pwd; and set -a out github
+                        set -a out $i
+                    end
+                    set new_left $out
+                else
+                    set -a new_left github
+                end
+            else
+                set -a new_left $item
+            end
+        end
+    end
+    set -l new_right $right
+    for item in $right_items
+        test -z "$item"; and continue
+        contains -- $item $new_right; or set -a new_right $item
+    end
+    set -U tide_left_prompt_items $new_left
+    set -U tide_right_prompt_items $new_right
+    _tide_report_warn_global_prompt_items (string join " " $new_left) (string join " " $new_right)
 end
 
 function _tide_report_apply_prompt_items --description "Add selected TideReport items to left/right prompt lists" --argument-names left_add right_add

@@ -66,5 +66,5 @@ function _tide_report_sub_bug-report --description "Print environment snapshot f
     if not functions -q _tide_report_run_health_checks
         source (status dirname)/_tide_report_health_checks.fish
     end
-    _tide_report_run_health_checks for_bug_report
+    _tide_report_run_health_checks "" for_bug_report
 end

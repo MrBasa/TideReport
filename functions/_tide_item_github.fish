@@ -117,7 +117,8 @@ function _tide_item_github --description "Displays GitHub stats"
             __tide_report_parse_github "$cache_file"
         end
     else
-        set -l unavail (__tide_report_github_unavailable_display | string collect)
-        _tide_print_item github (set_color $tide_report_github_unavailable_color)$unavail
+        set -l unavail (__tide_report_github_unavailable_display "$cache_file" | string collect)
+        set -l c_unavail (set_color $tide_report_github_unavailable_color)
+        _tide_print_item github "$c_unavail$unavail"
     end
 end

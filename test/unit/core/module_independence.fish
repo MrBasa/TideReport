@@ -30,7 +30,7 @@ source (dirname (dirname (status filename)))/../helpers/setup.fish
     set -l ok $status
     set -l no_weather (not functions -q __tide_report_provider_weather_wttr; and not functions -q __tide_report_fetch_weather; and echo 0; or echo 1)
     command rm -rf "$tmp"
-    test $ok -eq 1; and test $no_weather -eq 0
+    test $ok -eq 0; and test $no_weather -eq 0
     echo $status
 ) -eq 0
 

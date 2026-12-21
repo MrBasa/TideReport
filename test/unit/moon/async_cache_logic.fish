@@ -6,11 +6,14 @@ set -g HOME "$tmp/home"
 mkdir -p "$HOME/.cache/tide-report"
 set -l cache "$HOME/.cache/tide-report/moon.json"
 
-@test "handle_async_moon returns unavailable when cache missing" (
+@test "handle_async_moon local computes synchronously and returns valid when cache missing" (
+    command rm -f "$cache"
+    command rm -rf "$HOME/.cache/tide-report/locks"
     set -g tide_report_moon_provider local
     __tide_report_test_reset_print_capture
     _tide_report_handle_async_moon moon "$cache" 10 20 "NA" red 5
-    test $status -eq 1
+    set -l st $status
+    test $st -eq 0; and test -f "$cache"; and not test -d "$HOME/.cache/tide-report/locks/moon.lock"
     echo $status
 ) -eq 0
 
@@ -21,25 +24,25 @@ set -l cache "$HOME/.cache/tide-report/moon.json"
     echo $status
 ) -eq 0
 
-@test "handle_async_moon stale cache returns valid and acquires fetch lock" (
+@test "handle_async_moon stale local cache refreshes immediately and releases lock" (
     echo '{"phase":"Full Moon"}' > "$cache"
     __tide_report_test_set_cache_age "$cache" 15
     set -g tide_report_moon_provider local
     command rm -rf "$HOME/.cache/tide-report/locks"
     _tide_report_handle_async_moon moon "$cache" 10 20 "NA" red 5
-    set -l ok $status
-    test -d "$HOME/.cache/tide-report/locks/moon.lock"
-    echo $ok
+    set -l st $status
+    test $st -eq 0; and test -f "$cache"; and not test -d "$HOME/.cache/tide-report/locks/moon.lock"
+    echo $status
 ) -eq 0
 
-@test "handle_async_moon expired cache with file present shows unavailable" (
+@test "handle_async_moon expired local cache recomputes synchronously and returns valid" (
     echo '{"phase":"Full Moon"}' > "$cache"
     __tide_report_test_set_cache_age "$cache" 25
     set -g tide_report_moon_provider local
     command rm -rf "$HOME/.cache/tide-report/locks"
     _tide_report_handle_async_moon moon "$cache" 10 20 "NA" red 5
     set -l st $status
-    test $st -eq 1; and test -f "$cache"
+    test $st -eq 0; and test -f "$cache"
     echo $status
 ) -eq 0
 

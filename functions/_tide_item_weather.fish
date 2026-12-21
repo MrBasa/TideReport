@@ -31,7 +31,7 @@ function _tide_item_weather --description "Displays weather, fetches asynchronou
 end
 
 ## --- Render: display inputs → formatted string (no I/O). Uses tide_report_weather_format and symbol color from globals. ---
-function __tide_report_render_weather --description "Render weather segment from format placeholder values" --argument-names temp_str feels_like_str cond_emoji cond_text wind_str wind_arrow humidity_str uv_str sunrise_str sunset_str
+function __tide_report_render_weather --description "Render weather segment from format placeholder values" --argument-names temp_str feels_like_str cond_emoji cond_text wind_str wind_arrow humidity_str uv_str sunrise_str sunset_str format_override
     set -q temp_str || set temp_str ""
     set -q feels_like_str || set feels_like_str ""
     set -q cond_emoji || set cond_emoji ""
@@ -45,7 +45,11 @@ function __tide_report_render_weather --description "Render weather segment from
 
     ## --- Build the final output string ---
     # Normalize to a single string so replacements always run on one value (handles format set as multiple elements).
-    set -l output (string join ' ' $tide_report_weather_format)
+    set -l fmt_src $tide_report_weather_format
+    if set -q format_override[1]; and test -n "$format_override"
+        set fmt_src $format_override
+    end
+    set -l output (string join ' ' $fmt_src)
     set -l pairs '%t' $temp_str '%C' $cond_text '%c' $cond_emoji '%w' $wind_str '%h' $humidity_str '%f' $feels_like_str '%d' $wind_arrow '%u' $uv_str '%S' $sunrise_str '%s' $sunset_str
     set -l n (count $pairs)
     for i in (seq 1 2 $n)
@@ -102,7 +106,8 @@ function __tide_report_parse_weather --description "Parse normalized weather.jso
     jq -r "$jq_query" "$cache_file" 2>/dev/null | read -l -d \; temp feels_like cond_text code wind wind_dir humidity uv_index sunrise_utc sunset_utc
 
     if test -z "$temp"
-        _tide_print_item weather (set_color $tide_report_weather_unavailable_color)$tide_report_weather_unavailable_text
+        set -l c_unavail (set_color $tide_report_weather_unavailable_color)
+        _tide_print_item weather "$c_unavail$tide_report_weather_unavailable_text"
         return
     end
 

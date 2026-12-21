@@ -33,7 +33,8 @@ function __tide_report_parse_moon --description "Parse moon.json and print the c
     set -l moon_phase_text (jq -r '.phase // ""' "$cache_file" 2>/dev/null)
 
     if test $status -ne 0; or test -z "$moon_phase_text"
-        _tide_print_item moon (set_color $tide_report_moon_unavailable_color)$tide_report_moon_unavailable_text
+        set -l c_unavail (set_color $tide_report_moon_unavailable_color)
+        _tide_print_item moon "$c_unavail$tide_report_moon_unavailable_text"
         return
     end
 

@@ -95,19 +95,16 @@ function __tide_report_render_github --description "Render GitHub segment from s
     set -l icon "$tide_report_github_icon"
     test -z "$icon"; and set icon ""
     set -l output "$icon"
-    if not set -q TIDE_REPORT_TEST
-        test "$stars" != 0 && set output "$output"(set_color $tide_report_github_color_stars)" $tide_report_github_icon_stars$stars"
-        test "$forks" != 0 && set output "$output"(set_color $tide_report_github_color_forks)" $tide_report_github_icon_forks$forks"
-        test "$watchers" != 0 && set output "$output"(set_color $tide_report_github_color_watchers)" $tide_report_github_icon_watchers$watchers"
-        test "$issues" != 0 && set output "$output"(set_color $tide_report_github_color_issues)" $tide_report_github_icon_issues$issues"
-        test "$prs" != 0 && set output "$output"(set_color $tide_report_github_color_prs)" $tide_report_github_icon_prs$prs"
-    else
-        test "$stars" != 0 && set output "$output $tide_report_github_icon_stars$stars"
-        test "$forks" != 0 && set output "$output $tide_report_github_icon_forks$forks"
-        test "$watchers" != 0 && set output "$output $tide_report_github_icon_watchers$watchers"
-        test "$issues" != 0 && set output "$output $tide_report_github_icon_issues$issues"
-        test "$prs" != 0 && set output "$output $tide_report_github_icon_prs$prs"
-    end
+    set -l c_stars (set_color $tide_report_github_color_stars)
+    set -l c_forks (set_color $tide_report_github_color_forks)
+    set -l c_watchers (set_color $tide_report_github_color_watchers)
+    set -l c_issues (set_color $tide_report_github_color_issues)
+    set -l c_prs (set_color $tide_report_github_color_prs)
+    test "$stars" != 0; and set output "$output $c_stars$tide_report_github_icon_stars$stars"
+    test "$forks" != 0; and set output "$output $c_forks$tide_report_github_icon_forks$forks"
+    test "$watchers" != 0; and set output "$output $c_watchers$tide_report_github_icon_watchers$watchers"
+    test "$issues" != 0; and set output "$output $c_issues$tide_report_github_icon_issues$issues"
+    test "$prs" != 0; and set output "$output $c_prs$tide_report_github_icon_prs$prs"
 
     if test "$tide_report_github_show_ci" = true; and test -n "$ci_state"; and test "$ci_state" != "none"
         set -q tide_report_github_icon_ci_pass; or set -l tide_report_github_icon_ci_pass "✔"
@@ -116,25 +113,20 @@ function __tide_report_render_github --description "Render GitHub segment from s
         set -q tide_report_github_color_ci_pass; or set -l tide_report_github_color_ci_pass "green"
         set -q tide_report_github_color_ci_fail; or set -l tide_report_github_color_ci_fail "red"
         set -q tide_report_github_color_ci_pending; or set -l tide_report_github_color_ci_pending "yellow"
-        if not set -q TIDE_REPORT_TEST
-            switch "$ci_state"
-                case pass
-                    set output "$output "(set_color $tide_report_github_color_ci_pass)$tide_report_github_icon_ci_pass
-                case fail
-                    set output "$output "(set_color $tide_report_github_color_ci_fail)$tide_report_github_icon_ci_fail
-                case "*"
-                    set output "$output "(set_color $tide_report_github_color_ci_pending)$tide_report_github_icon_ci_pending
-            end
-        else
-            switch "$ci_state"
-                case pass
-                    set output "$output $tide_report_github_icon_ci_pass"
-                case fail
-                    set output "$output $tide_report_github_icon_ci_fail"
-                case "*"
-                    set output "$output $tide_report_github_icon_ci_pending"
-            end
+        set -l c_ci ""
+        set -l ci_icon ""
+        switch "$ci_state"
+            case pass
+                set c_ci (set_color $tide_report_github_color_ci_pass)
+                set ci_icon "$tide_report_github_icon_ci_pass"
+            case fail
+                set c_ci (set_color $tide_report_github_color_ci_fail)
+                set ci_icon "$tide_report_github_icon_ci_fail"
+            case "*"
+                set c_ci (set_color $tide_report_github_color_ci_pending)
+                set ci_icon "$tide_report_github_icon_ci_pending"
         end
+        set output "$output $c_ci$ci_icon"
     end
 
     if test -n "$output"
@@ -176,8 +168,9 @@ function __tide_report_parse_github --description "Parse cached GitHub repo stat
     end
 
     if test -z "$stars"
-        set -l unavail (__tide_report_github_unavailable_display | string collect)
-        _tide_print_item github (set_color $tide_report_github_unavailable_color)$unavail
+        set -l unavail (__tide_report_github_unavailable_display "$cache_file" | string collect)
+        set -l c_unavail (set_color $tide_report_github_unavailable_color)
+        _tide_print_item github "$c_unavail$unavail"
         return
     end
 

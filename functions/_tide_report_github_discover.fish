@@ -2,11 +2,22 @@
 
 function __tide_report_github_origin_from_config --description "Read remote.origin.url from git config file without invoking git" --argument-names git_dir
     set -l config_file "$git_dir/config"
+    if not test -f "$config_file"; and test -f "$git_dir/commondir"
+        set -l common ""
+        read -l common <? "$git_dir/commondir" 2>/dev/null
+        set common (string trim -- "$common")
+        if test -n "$common"
+            if not string match -q '/*' -- "$common"
+                set common (path normalize "$git_dir/$common")
+            end
+            set config_file "$common/config"
+        end
+    end
     test -f "$config_file"; or return 1
 
     set -l in_origin false
-    set -l origin_section (echo '[remote "origin"]')
-    for line in (cat "$config_file")
+    set -l origin_section '[remote "origin"]'
+    while read -l line
         set line (string trim -- "$line")
         test -n "$line"; or continue
         string match -qr '^\s*#' -- "$line"; and continue
@@ -23,7 +34,7 @@ function __tide_report_github_origin_from_config --description "Read remote.orig
             string replace -r '^url\s*=\s*' '' -- "$line" | string trim
             return 0
         end
-    end
+    end < "$config_file"
     return 1
 end
 
@@ -84,39 +95,13 @@ function __tide_report_github_discover_repo --description "Find repo_root and gi
     return 1
 end
 
-function __tide_report_github_context_resolve --description "Resolve repo_root, git_dir, and origin URL; prefer .git file reads" --argument-names start_dir
-    set -l repo_root ""
-    set -l git_dir ""
-    set -l remote_url ""
-
+function __tide_report_github_context_resolve --description "Resolve repo_root, git_dir, and origin URL via pure-Fish .git file reads (no git fork)" --argument-names start_dir
     set -l discovered (__tide_report_github_discover_repo "$start_dir")
-    if test (count $discovered) -ge 2
-        set repo_root $discovered[1]
-        set git_dir $discovered[2]
-        set remote_url (__tide_report_github_origin_from_config "$git_dir" | string collect)
-    end
+    test (count $discovered) -ge 2; or return 1
 
-    if test -z "$repo_root"
-        set repo_root (command git rev-parse --show-toplevel 2>/dev/null)
-        test -n "$repo_root"; or return 1
-        set repo_root (path resolve "$repo_root" 2>/dev/null | string collect)
-        test -n "$repo_root"; or set repo_root (path normalize "$repo_root")
-    end
-
-    if test -z "$git_dir"
-        set git_dir (command git rev-parse --git-dir 2>/dev/null)
-        test -n "$git_dir"; or return 1
-        if not string match -q '/*' -- "$git_dir"
-            set -q start_dir[1]; or set start_dir "$PWD"
-            set git_dir (path normalize "$start_dir/$git_dir")
-        else
-            set git_dir (path normalize "$git_dir")
-        end
-    end
-
-    if test -z "$remote_url"
-        set remote_url (command git config --get remote.origin.url 2>/dev/null)
-    end
+    set -l repo_root $discovered[1]
+    set -l git_dir $discovered[2]
+    set -l remote_url (__tide_report_github_origin_from_config "$git_dir" | string collect)
     test -n "$remote_url"; or return 1
 
     printf "%s\n" "$repo_root" "$git_dir" "$remote_url"

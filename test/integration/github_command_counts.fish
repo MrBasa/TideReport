@@ -12,7 +12,8 @@ function __tide_report_test_write_exec_wrapper --argument-names wrapper_path lab
 end
 
 function __tide_report_test_reset_github_context --description "Clear session GitHub context between tests"
-    set -e __tide_report_github_context_repo_root 2>/dev/null
+    set -e __tide_report_github_context_pwd 2>/dev/null
+    set -e __tide_report_github_context_ok 2>/dev/null
     set -e __tide_report_github_context_values 2>/dev/null
     set -e __tide_report_github_auth_ok 2>/dev/null
 end

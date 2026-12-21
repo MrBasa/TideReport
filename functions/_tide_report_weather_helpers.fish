@@ -2,22 +2,31 @@
 ##
 ## Open-Meteo location resolution and normalized weather.json builder.
 
-function __tide_report_read_ip_location_cache --description "Read cached IP geolocation when fresh and owned by current shell" --argument-names now max_age_seconds
+function __tide_report_read_ip_location_cache --description "Read cached IP geolocation when fresh (shared across shells)" --argument-names now max_age_seconds
     set -l ip_file "$HOME/.cache/tide-report/ip-location"
-    if not test -f "$ip_file"
+    test -f "$ip_file"; or return 1
+    set -l raw ""
+    read -l raw <? "$ip_file" 2>/dev/null
+    set -l line (string split '|' -- "$raw")
+    set -l lat ""
+    set -l lon ""
+    if test (count $line) -ge 3
+        set lat $line[2]
+        set lon $line[3]
+    else if test (count $line) -eq 2
+        set lat $line[1]
+        set lon $line[2]
+    else
         return 1
     end
-    set -l line (string split '|' (cat "$ip_file" 2>/dev/null; or echo ""))
-    if test (count $line) -lt 3; or test "$line[1]" != "$fish_pid"
-        return 1
-    end
+    test -n "$lat"; and test -n "$lon"; or return 1
     set -l mtime (__tide_report_file_mtime "$ip_file")
     test -n "$mtime"; or return 1
     set -l age (math $now - $mtime)
     if test $age -gt $max_age_seconds
         return 1
     end
-    echo "$line[2],$line[3]"
+    echo "$lat,$lon"
 end
 
 function __tide_report_openmeteo_ip_geo_response_valid --description "Return success when body is a JSON object" --argument-names body
@@ -106,11 +115,9 @@ function __tide_report_openmeteo_resolve_location --description "Resolve lat, lo
             set lat (printf "%s" "$ip_json" | jq -r '.latitude // .lat // empty' 2>/dev/null)
             set lon (printf "%s" "$ip_json" | jq -r '.longitude // .lon // empty' 2>/dev/null)
             if test "$write_ip_cache" = true; and test -n "$lat"; and test -n "$lon"
-                if set -q TIDE_REPORT_PARENT_PID; and test -n "$TIDE_REPORT_PARENT_PID"
-                    set -l ip_file "$HOME/.cache/tide-report/ip-location"
-                    mkdir -p (dirname "$ip_file")
-                    printf "%s|%s|%s\n" "$TIDE_REPORT_PARENT_PID" "$lat" "$lon" > "$ip_file"
-                end
+                set -l ip_file "$HOME/.cache/tide-report/ip-location"
+                mkdir -p (path dirname -- "$ip_file")
+                printf "%s|%s\n" "$lat" "$lon" > "$ip_file"
             end
         end
     else if set parsed (__tide_report_openmeteo_parse_lat_lon "$location")

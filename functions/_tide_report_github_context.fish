@@ -23,6 +23,10 @@ function __tide_report_github_state_file --description "Return CI sidecar file f
     echo "$ci_cache_file.state"
 end
 
+function __tide_report_github_err_file --description "Return error sidecar file for repo cache" --argument-names cache_file
+    echo "$cache_file.err"
+end
+
 function __tide_report_github_stats_line_valid --description "Validate compact GitHub stats line" --argument-names line
     set -l parts (string split " " -- (string trim -- "$line"))
     test (count $parts) -eq 5; or return 1
@@ -38,23 +42,23 @@ function __tide_report_github_ci_state_valid --description "Validate normalized 
     contains -- "$ci_state" pass fail pending none
 end
 
-function __tide_report_github_auth_ok --description "Return whether gh is authenticated for github.com (session-cached)"
-    if set -q __tide_report_github_auth_ok
-        test "$__tide_report_github_auth_ok" = 1
-        return $status
+function __tide_report_github_auth_ok --description "Return whether gh is authenticated for github.com (for timed background workers)" --argument-names timeout_sec
+    set -q timeout_sec[1]; or set timeout_sec 6
+    if test -n "$timeout_sec"; and test "$timeout_sec" -gt 0; and command -q timeout
+        command timeout "$timeout_sec"s gh auth status -h github.com >/dev/null 2>&1
+    else
+        gh auth status -h github.com >/dev/null 2>&1
     end
-    if gh auth status -h github.com >/dev/null 2>&1
-        set -g __tide_report_github_auth_ok 1
-        return 0
-    end
-    set -g __tide_report_github_auth_ok 0
-    return 1
 end
 
-function __tide_report_github_unavailable_display --description "Unavailable segment text; appends !auth when gh is not authenticated"
+function __tide_report_github_unavailable_display --description "Unavailable segment text; appends !auth from cached background error sidecar" --argument-names cache_file
     set -l text $tide_report_github_unavailable_text
-    if not __tide_report_github_auth_ok
-        set text "$text!auth"
+    if test -n "$cache_file"
+        set -l err ""
+        read -l err <? (__tide_report_github_err_file "$cache_file") 2>/dev/null
+        if test "$err" = auth
+            set text "$text!auth"
+        end
     end
     echo "$text"
 end
@@ -121,27 +125,32 @@ function __tide_report_github_branch_from_head --description "Read branch name f
 end
 
 
-function __tide_report_github_context --description "Resolve repo/cache metadata and cache it per repo root"
-    if set -q __tide_report_github_context_repo_root
-        set -l current_dir (path resolve "$PWD" 2>/dev/null | string collect)
-        test -n "$current_dir"; or set current_dir (path normalize "$PWD")
-        if __tide_report_github_path_within "$current_dir" "$__tide_report_github_context_repo_root"
+function __tide_report_github_context --description "Resolve repo/cache metadata and cache positive/negative results by exact PWD"
+    if set -q __tide_report_github_context_pwd; and test "$__tide_report_github_context_pwd" = "$PWD"
+        if set -q __tide_report_github_context_ok; and test "$__tide_report_github_context_ok" = 1
             printf "%s\n" $__tide_report_github_context_values
             return 0
         end
+        return 1
     end
 
     if not functions -q __tide_report_github_context_resolve
-        source (status filename | path dirname)/_tide_report_github_discover.fish
+        source (status dirname)/_tide_report_github_discover.fish
     end
     set -l resolved (__tide_report_github_context_resolve "$PWD")
     if test (count $resolved) -lt 3
+        set -g __tide_report_github_context_pwd "$PWD"
+        set -g __tide_report_github_context_ok 0
+        set -e __tide_report_github_context_values
         return 1
     end
     set -l repo_root $resolved[1]
     set -l git_dir $resolved[2]
     set -l remote_url $resolved[3]
     if not string match -qr 'github\.com[/:]' "$remote_url"
+        set -g __tide_report_github_context_pwd "$PWD"
+        set -g __tide_report_github_context_ok 0
+        set -e __tide_report_github_context_values
         return 1
     end
 
@@ -149,6 +158,9 @@ function __tide_report_github_context --description "Resolve repo/cache metadata
     set -l owner (string trim -- $repo_parts[1])
     set -l repo (string trim -- $repo_parts[2])
     if test -z "$owner"; or test -z "$repo"
+        set -g __tide_report_github_context_pwd "$PWD"
+        set -g __tide_report_github_context_ok 0
+        set -e __tide_report_github_context_values
         return 1
     end
 
@@ -157,7 +169,8 @@ function __tide_report_github_context --description "Resolve repo/cache metadata
     set -l cache_dir "$HOME/.cache/tide-report/github"
     set -l cache_file "$cache_dir/$cache_key.json"
 
-    set -g __tide_report_github_context_repo_root "$repo_root"
+    set -g __tide_report_github_context_pwd "$PWD"
+    set -g __tide_report_github_context_ok 1
     set -g __tide_report_github_context_values "$api_slug" "$cache_key" "$cache_dir" "$cache_file" "$repo_root" "$git_dir"
     printf "%s\n" $__tide_report_github_context_values
 end

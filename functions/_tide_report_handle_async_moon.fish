@@ -58,8 +58,10 @@ function _tide_report_handle_async_moon --description "Manage moon.json cache va
                 __tide_report_moon_load_spawn
                 __tide_report_spawn_moon_wttr_fetch "$cache_file" "$timeout_sec" "$lock_var"
             else
-                # Local offline provider: no network I/O; run synchronously on the prompt path.
-                __tide_report_provider_moon_local "$cache_file" "$timeout_sec" "$lock_var"
+                # Local offline provider: no network I/O; run synchronously and display immediately.
+                if __tide_report_provider_moon_local "$cache_file" "$timeout_sec" "$lock_var"
+                    test -f "$cache_file"; and set cache_valid true
+                end
             end
         end
     end
@@ -67,7 +69,8 @@ function _tide_report_handle_async_moon --description "Manage moon.json cache va
     if $cache_valid
         return 0
     else
-        _tide_print_item $item_name (set_color $unavailable_color)$unavailable_text
+        set -l c_unavail (set_color $unavailable_color)
+        _tide_print_item $item_name "$c_unavail$unavailable_text"
         return 1
     end
 end
