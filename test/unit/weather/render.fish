@@ -1,7 +1,21 @@
-## Unit tests for weather helpers and parser behavior.
+## Consolidated unit tests for weather helpers, renderer, and parser.
 
-source (dirname (dirname (status filename)))/helpers/setup.fish
-source "$REPO_ROOT/functions/_tide_item_weather.fish"
+source (dirname (dirname (status filename)))/../helpers/setup.fish
+
+set -g tide_report_weather_format "%c %t %d%w"
+set -l out (__tide_report_render_weather "+22°" "+21°" "☀️" "Clear" "12km/h" "󰁆" "65%" "" "" "" | string collect)
+set -l plain (string replace -ra '\e\[[0-9;]*m' '' -- "$out")
+
+@test "render_weather medium: non-empty output" -n "$out"
+@test "render_weather medium: contains temp" (string match -q '*+22°*' $plain; and echo 0; or echo 1) -eq 0
+@test "render_weather medium: contains emoji" (string match -q '*☀️*' $plain; and echo 0; or echo 1) -eq 0
+@test "render_weather medium: contains wind" (string match -q '*12km/h*' $plain; and echo 0; or echo 1) -eq 0
+@test "render_weather medium: contains wind arrow" (string match -q '*󰁆*' $plain; and echo 0; or echo 1) -eq 0
+
+set -g tide_report_weather_format "%c %t"
+set -l out_concise (__tide_report_render_weather "+15°" "" "🌤️" "" "" "" "" "" "" "" | string collect)
+set -l plain_concise (string replace -ra '\e\[[0-9;]*m' '' -- "$out_concise")
+@test "render_weather concise: contains temp and emoji" (string match -q '*+15°*' $plain_concise; and string match -q '*🌤️*' $plain_concise; and echo 0; or echo 1) -eq 0
 
 @test "weather code 113 returns sun emoji" (__tide_report_get_weather_emoji 113) = "☀️"
 @test "weather code 119 returns cloud emoji" (__tide_report_get_weather_emoji 119) = "☁️"
@@ -35,23 +49,17 @@ source "$REPO_ROOT/functions/_tide_item_weather.fish"
     test -z "$c"; or string match -q -r "^(gdate|date)\$" "$c"
     echo $status
 ) -eq 0
-# format_wttr_time: with "07:30 AM" and %H:%M we expect something (formatted or fallback)
 @test "format_wttr_time returns something for valid input" -n (__tide_report_format_wttr_time "07:30 AM" "%H:%M")
 @test "format_wttr_time returns empty for empty input" -z (__tide_report_format_wttr_time "" "%H:%M")
-
-# format_unix_time: Unix timestamp to display format
 @test "format_unix_time returns something for valid epoch" -n (__tide_report_format_unix_time "1727692200" "%H:%M")
 @test "format_unix_time returns empty for empty input" -z (__tide_report_format_unix_time "" "%H:%M")
 @test "format_unix_time returns empty for null input" -z (__tide_report_format_unix_time "null" "%H:%M")
-
 @test "time_string_to_unix returns empty for empty input" -z (__tide_report_time_string_to_unix "")
-
 @test "time_string_to_unix returns numeric epoch for valid input" (
     set -l out (__tide_report_time_string_to_unix "07:30 AM" | string collect)
     string match -q -r '^[0-9]+$' "$out"
     echo $status
 ) -eq 0
-
 @test "time_string_to_unix returns empty for malformed input" (
     set -l out (__tide_report_time_string_to_unix "not-a-time" | string collect)
     test -z "$out"

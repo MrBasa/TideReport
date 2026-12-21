@@ -8,12 +8,12 @@ function _tide_report_warn_global_prompt_items --description "Warn when a global
     set -l c_white (set_color brwhite)
     set -l c_cyan (set_color cyan)
     set -l c_norm (set_color normal)
-    echo "$c_warn""You have tide_left_prompt_items and/or tide_right_prompt_items set globally (e.g. in config.fish), which overrides the list we just updated."$c_norm
-    echo "$c_white""To see the change in this session, run:"$c_norm
-    echo "$c_cyan""  set -e -g tide_left_prompt_items ; set -e -g tide_right_prompt_items ; tide reload"$c_norm
-    echo "$c_white""To make it permanent, update the corresponding line(s) in your config.fish. Example:"$c_norm
-    test -n "$left_list"; and echo "$c_cyan""  set -g tide_left_prompt_items $left_list"$c_norm
-    test -n "$right_list"; and echo "$c_cyan""  set -g tide_right_prompt_items $right_list"$c_norm
+    echo "$c_warn""You have tide_left_prompt_items and/or tide_right_prompt_items set globally (e.g. in config.fish), which overrides the list we just updated.""$c_norm"
+    echo "$c_white""To see the change in this session, run:""$c_norm"
+    echo "$c_cyan""  set -e -g tide_left_prompt_items ; set -e -g tide_right_prompt_items ; tide reload""$c_norm"
+    echo "$c_white""To make it permanent, update the corresponding line(s) in your config.fish. Example:""$c_norm"
+    test -n "$left_list"; and echo "$c_cyan""  set -g tide_left_prompt_items $left_list""$c_norm"
+    test -n "$right_list"; and echo "$c_cyan""  set -g tide_right_prompt_items $right_list""$c_norm"
 end
 
 function __tide_report_preview_show_leading_ellipsis --description "True when preview/wizard should show the leading … placeholder segment"

@@ -54,6 +54,22 @@ end
     echo $status
 ) -eq 0
 
+@test "sync_prompt_items removes deselected TideReport items while preserving other items" (
+    source "$REPO_ROOT/functions/_tide_report_prompt_helpers.fish"
+    set -U tide_left_prompt_items os pwd git github
+    set -U tide_right_prompt_items status weather moon tide time
+    _tide_report_sync_prompt_items "" "weather moon"
+    set -l left "$tide_left_prompt_items"
+    set -l right "$tide_right_prompt_items"
+    not contains -- github $tide_left_prompt_items
+    and contains -- git $tide_left_prompt_items
+    and not contains -- tide $tide_right_prompt_items
+    and contains -- weather $tide_right_prompt_items
+    and contains -- moon $tide_right_prompt_items
+    and contains -- time $tide_right_prompt_items
+    echo $status
+) -eq 0
+
 @test "install wizard falls back to IP auto-detect after repeated invalid fixed locations" (
     set -gx TIDE_REPORT_TEST_CURL_IP_RESPONSE '{"lat":47.61,"lon":-122.33,"city":"Seattle","regionName":"Washington","country":"United States"}'
     set -gx TIDE_REPORT_TEST_CURL_GEOCODE_RESPONSE '{"results":[]}'

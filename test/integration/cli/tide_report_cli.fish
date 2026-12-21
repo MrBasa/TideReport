@@ -25,11 +25,15 @@ set -g fish_function_path "$REPO_ROOT/functions" $fish_function_path
     echo $status
 ) -eq 0
 
-@test "tide-report bug-report prints issue URL and version" (
-    set -l out (tide-report bug-report 2>/dev/null | string collect)
+@test "tide-report bug-report prints issue URL, version, and health checks on stdout with empty stderr" (
+    set -l err_file (mktemp)
+    set -l out (tide-report bug-report 2>"$err_file" | string collect)
+    set -l err_txt (command cat "$err_file" | string collect)
+    command rm -f "$err_file"
     string match -q '*github.com/MrBasa/TideReport/issues/new*' "$out"
     and string match -q '*9.9.9*' "$out"
     and string match -q '*configuration health*' "$out"
+    and test -z "$err_txt"
     echo $status
 ) -eq 0
 

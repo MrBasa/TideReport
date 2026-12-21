@@ -60,7 +60,7 @@ set -l tap_output "$tmp/test.tap"
 # Do not pass --no-config here: HOME and XDG_CONFIG_HOME already point to an empty temp dir,
 # and --no-config disables universal variable sync needed by Fishtape's counters.
 fish -c "source \"$fishtape_path\"
-    fishtape test/unit/*.fish test/unit/*/*.fish test/integration/*.fish test/integration/*/*.fish
+    fishtape test/unit/*/*.fish test/integration/*.fish test/integration/*/*.fish
     and if test \"\$RUN_NETWORK_TESTS\" = \"1\"
         fishtape test/network/*.fish
     end

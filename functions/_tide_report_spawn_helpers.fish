@@ -25,7 +25,8 @@ function __tide_report_spawn_common_config --description "Config vars passed to 
         tide_report_tide_station_id tide_time_format TZ _tide_report_version
 end
 
-function __tide_report_spawn_fish_inline --description "Run an inline fish script in a detached subprocess (no temp file)" --argument-names script_body
+function __tide_report_spawn_fish_inline --description "Run an inline fish script in a detached subprocess (no temp file)"
+    set -l script_body (string join \n -- $argv | string collect)
     command fish --no-config -c "$script_body" >/dev/null 2>&1 &
     disown 2>/dev/null
 end
@@ -35,13 +36,15 @@ function __tide_report_spawn_call --description "Run a TideReport function in a 
     set -l lines
     set -a lines "set -g fish_function_path "(string escape --style script -- "$dir")" \$fish_function_path"
     set -a lines (__tide_report_spawn_common_config)
-    set -a lines "source "(string escape --style script -- "$dir/$source_file")
+    set -l source_path "$dir/$source_file"
+    string match -q '/*' -- "$source_file"; and set source_path "$source_file"
+    set -a lines "source "(string escape --style script -- "$source_path")
     set -l call "$func_name"
     for arg in $argv[3..-1]
         set call "$call "(string escape --style script -- "$arg")
     end
     set -a lines $call
-    __tide_report_spawn_fish_inline (string join \n -- $lines)
+    __tide_report_spawn_fish_inline $lines
 end
 
 function __tide_report_spawn_weather_fetch --description "Refresh weather.json in a detached fish subprocess" --argument-names cache_file timeout_sec lock_var parent_pid resolved
@@ -57,7 +60,7 @@ function __tide_report_spawn_weather_fetch --description "Refresh weather.json i
         set -a lines "set -gx TIDE_REPORT_RESOLVED_LOCATION "(string escape --style script -- "$resolved")
     end
     set -a lines "__tide_report_fetch_weather "(string escape --style script -- "$cache_file")" $timeout_sec "(string escape --style script -- "$lock_var")
-    __tide_report_spawn_fish_inline (string join \n -- $lines)
+    __tide_report_spawn_fish_inline $lines
 end
 
 function __tide_report_spawn_github_fetch --description "Fetch GitHub repo stats in a detached fish subprocess" --argument-names api_slug cache_file timeout_sec lock_var

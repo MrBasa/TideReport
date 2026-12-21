@@ -1,11 +1,7 @@
-## Unit tests for moon helpers (emoji mapping and local phase model).
+## Consolidated unit tests for moon emoji mapping and local phase model.
 
-set -l root (dirname (dirname (dirname (status filename))))/functions
-## Stub _tide_print_item so moon tests can load plugin code without Tide.
-function _tide_print_item --description "Stub Tide's _tide_print_item for moon unit tests"
-end
-source "$root/_tide_item_moon.fish"
-source "$root/_tide_report_provider_moon_local.fish"
+source (dirname (dirname (status filename)))/../helpers/setup.fish
+source "$REPO_ROOT/functions/_tide_report_provider_moon_local.fish"
 
 @test "Full Moon returns full moon emoji" (__tide_report_get_moon_emoji "Full Moon") = "🌕"
 @test "New Moon returns new moon emoji" (__tide_report_get_moon_emoji "New Moon") = "🌑"

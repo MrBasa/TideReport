@@ -37,10 +37,10 @@ Single source of truth for active modernization work and deferred ideas.
 - [x] Remove all top-level imperative code from `functions/*.fish`, simplify autoloading (delete `__tide_report_*_load_*` wrappers and `-` sentinels), add `completions/tide-report.fish`, and update `README.md` for Fish 4.0+.
 
 ### Phase 6 — Test Suite Overhaul & CI Hardening
-- [ ] Fold legacy top-level `test/unit/{github,moon,tide,weather}.fish` and `render_*.fish` into `test/unit/<module>/`.
-- [ ] Replace hollow assertions in `global_prompt_warning.fish` and `install_show_preview.fish`.
-- [ ] Add regression tests for `TERM=dumb`, background worker env propagation, zero-fork warm renders, `local` moon first render, `bug-report` stdout, wizard deselection, Nerd Font detection/migration, and `README.md` config table parity.
-- [ ] Update `.github/workflows/test.yml` to lint with `fish -n`, run `RUN_SLOW_TESTS: 1` on push/PR, and move live network checks to scheduled/manual runs.
+- [x] Fold legacy top-level `test/unit/{github,moon,tide,weather}.fish` and `render_*.fish` into `test/unit/<module>/`.
+- [x] Replace hollow assertions in `global_prompt_warning.fish` and `install_show_preview.fish`.
+- [x] Add regression tests for `TERM=dumb`, background worker env propagation, zero-fork warm renders, `local` moon first render, `bug-report` stdout, wizard deselection, Nerd Font detection/migration, and `README.md` config table parity.
+- [x] Update `.github/workflows/test.yml` to lint with `fish -n`, run `RUN_SLOW_TESTS: 1` on push/PR, and move live network checks to scheduled/manual runs.
 
 ---
 
