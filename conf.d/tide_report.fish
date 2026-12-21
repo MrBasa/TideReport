@@ -1,7 +1,7 @@
 ## TideReport :: Plugin version and Fisher lifecycle events
 
 ## Plugin version (single source of truth for display and API client string)
-set -g _tide_report_version "2.0.0"
+set -g _tide_report_version "2.0.1"
 
 ## Install TideReport defaults and register prompt items on Fisher install event.
 function _tide_report_install --description "Install TideReport defaults and prompt items on fisher event" --on-event tide_report_install
